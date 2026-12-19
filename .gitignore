@@ -1,0 +1,30 @@
+﻿# Secrets
+.env
+*.env
+*API_KEY*
+.streamlit/secrets.toml
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Backups
+*.backup*
+*backup*.py
+*backup*.json
+
+# Logs and local vector databases
+logs/
+chroma_db/
+
+# Large databases - keep locally
+data/processed/national_geography/lgd_villages.sqlite
+data/processed/soil_measurements.sqlite
+
+# National directory exceeds GitHub's ordinary file limit
+data/processed/national_geography/lgd_villages_national.csv
+
+# Temporary discovery file
+bhuvan_capabilities.xml

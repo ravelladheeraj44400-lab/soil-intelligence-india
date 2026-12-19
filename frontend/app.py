@@ -1,0 +1,2032 @@
+
+import json
+import sqlite3
+import textwrap
+from pathlib import Path
+from datetime import datetime
+
+import streamlit as st
+import pandas as pd
+
+
+# ============================================================
+# CONFIGURATION
+# ============================================================
+
+ROOT = Path(__file__).resolve().parent.parent
+
+SOURCE_FILE = ROOT / "config" / "sources.json"
+KNOWLEDGE_FILE = (
+    ROOT / "data" / "processed" /
+    "CEEW_SOIL_KNOWLEDGE_RECORDS.json"
+)
+
+SOIL_CARBON_DIR = ROOT / "data" / "processed" / "nrsc_soil_carbon"
+SOIL_CARBON_CSV = SOIL_CARBON_DIR / "nrsc_soil_carbon_grid.csv"
+SOIL_CARBON_METADATA = SOIL_CARBON_DIR / "nrsc_soil_carbon_metadata.json"
+
+# National LGD administrative village directory
+LGD_DB = ROOT / "data" / "processed" / "national_geography" / "lgd_villages.sqlite"
+LGD_AP_CSV = ROOT / "data" / "processed" / "national_geography" / "lgd_villages_andhra_pradesh.csv"
+LGD_NATIONAL_CSV = ROOT / "data" / "processed" / "national_geography" / "lgd_villages_national.csv"
+PARAMETER_KNOWLEDGE_FILE = ROOT / "data" / "processed" / "soil_parameter_knowledge.json"
+SOIL_MEASUREMENTS_DB = ROOT / "data" / "processed" / "soil_measurements.sqlite"
+
+# Telangana Soil Atlas (Khammam district coverage only)
+TELANGANA_ATLAS_DB = (
+    ROOT / "data" / "raw" / "telangana_soil_atlas" /
+    "telangana_soil_atlas.sqlite"
+)
+
+st.set_page_config(
+    page_title="Soil Intelligence India",
+    page_icon="🌱",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
+
+
+# ============================================================
+# HTML RENDERING HELPER
+# ============================================================
+
+def render_html(content):
+    """Remove Python indentation before rendering HTML."""
+    st.markdown(
+        textwrap.dedent(content).strip(),
+        unsafe_allow_html=True
+    )
+
+
+# ============================================================
+# DATA LOADING
+# ============================================================
+
+def load_json(path):
+    if not path.exists():
+        return None
+
+    try:
+        with open(path, "r", encoding="utf-8") as file:
+            return json.load(file)
+    except (json.JSONDecodeError, OSError):
+        return None
+
+
+def get_records(data):
+    if isinstance(data, list):
+        return data
+
+    if isinstance(data, dict):
+        for key in ("records", "knowledge_records", "data", "sources"):
+            if isinstance(data.get(key), list):
+                return data[key]
+
+    return []
+
+
+@st.cache_data(show_spinner="Loading NRSC soil-carbon grid...")
+def load_soil_carbon_csv(path_string):
+    return pd.read_csv(path_string)
+
+
+@st.cache_data(show_spinner=False)
+def load_soil_carbon_metadata(path_string):
+    with open(path_string, "r", encoding="utf-8") as file:
+        return json.load(file)
+
+
+@st.cache_data(show_spinner="Checking soil classification database...")
+def get_classification_metadata(db_path):
+    """Read compact metadata only; never load all 10.8 million rows into pandas."""
+    db = Path(db_path)
+    if not db.exists():
+        return {"available": False, "total": 0, "years": [], "nutrients": []}
+    try:
+        with sqlite3.connect(str(db)) as conn:
+            exists = conn.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",
+                ("soil_nutrient_classification",)
+            ).fetchone()
+            if not exists:
+                return {"available": False, "total": 0, "years": [], "nutrients": []}
+            total = conn.execute(
+                "SELECT COUNT(*) FROM soil_nutrient_classification"
+            ).fetchone()[0]
+            years = [
+                row[0] for row in conn.execute(
+                    """SELECT DISTINCT observation_year
+                       FROM soil_nutrient_classification
+                       WHERE observation_year IS NOT NULL AND TRIM(observation_year) <> ''
+                       ORDER BY observation_year DESC"""
+                )
+            ]
+            nutrients = [
+                row[0] for row in conn.execute(
+                    """SELECT DISTINCT nutrient_name
+                       FROM soil_nutrient_classification
+                       WHERE nutrient_name IS NOT NULL AND TRIM(nutrient_name) <> ''
+                       ORDER BY nutrient_name"""
+                )
+            ]
+        return {
+            "available": True,
+            "total": int(total),
+            "years": [str(x) for x in years],
+            "nutrients": [str(x) for x in nutrients],
+        }
+    except sqlite3.Error:
+        return {"available": False, "total": 0, "years": [], "nutrients": []}
+
+
+@st.cache_data(show_spinner="Searching soil nutrient classifications...")
+def search_classification_records(
+    db_path, state_name, district_name, village_query,
+    nutrient_name, observation_year, nutrient_level, limit=500
+):
+    """Return compact SQL summaries and a capped page of source records."""
+    empty = {
+        "total": 0, "villages": 0,
+        "levels": pd.DataFrame(columns=["nutrient_level", "records"]),
+        "records": pd.DataFrame(),
+    }
+    db = Path(db_path)
+    if not db.exists():
+        return empty
+
+    where = []
+    params = []
+
+    if state_name and state_name != "All India":
+        where.append("LOWER(COALESCE(state_name, '')) = LOWER(?)")
+        params.append(state_name)
+    if district_name and district_name != "All districts":
+        where.append("LOWER(COALESCE(district_name, '')) = LOWER(?)")
+        params.append(district_name)
+    if village_query and village_query.strip():
+        where.append(
+            "(INSTR(LOWER(COALESCE(village_name, '')), LOWER(?)) > 0 "
+            "OR INSTR(LOWER(COALESCE(village_code, '')), LOWER(?)) > 0)"
+        )
+        params.extend([village_query.strip(), village_query.strip()])
+    if nutrient_name and nutrient_name != "All parameters":
+        where.append("LOWER(COALESCE(nutrient_name, '')) = LOWER(?)")
+        params.append(nutrient_name)
+    if observation_year and observation_year != "All available years":
+        where.append("CAST(observation_year AS TEXT) = ?")
+        params.append(observation_year)
+    if nutrient_level and nutrient_level != "All classifications":
+        where.append("LOWER(COALESCE(nutrient_level, '')) = LOWER(?)")
+        params.append(nutrient_level)
+
+    clause = (" WHERE " + " AND ".join(where)) if where else ""
+    try:
+        with sqlite3.connect(str(db)) as conn:
+            total = conn.execute(
+                "SELECT COUNT(*) FROM soil_nutrient_classification" + clause,
+                params
+            ).fetchone()[0]
+            villages = conn.execute(
+                "SELECT COUNT(DISTINCT village_code) "
+                "FROM soil_nutrient_classification" + clause,
+                params
+            ).fetchone()[0]
+            levels = pd.read_sql_query(
+                """SELECT nutrient_level, COUNT(*) AS records
+                   FROM soil_nutrient_classification""" + clause +
+                " GROUP BY nutrient_level ORDER BY records DESC",
+                conn, params=params
+            )
+            records = pd.read_sql_query(
+                """SELECT observation_year, state_name, district_name,
+                          block_name, village_name, village_code,
+                          nutrient_name, nutrient_type, nutrient_level,
+                          original_value, value_semantics_status, source_url
+                   FROM soil_nutrient_classification""" + clause +
+                " ORDER BY state_name, district_name, village_name LIMIT ?",
+                conn, params=params + [int(limit)]
+            )
+        return {
+            "total": int(total),
+            "villages": int(villages or 0),
+            "levels": levels,
+            "records": records,
+        }
+    except (sqlite3.Error, pd.errors.DatabaseError):
+        return empty
+
+
+def _normalise_column_name(value):
+    return "".join(ch.lower() for ch in str(value) if ch.isalnum())
+
+
+@st.cache_data(show_spinner="Loading national LGD village directory...")
+def load_lgd_villages(db_path, national_csv_path, ap_csv_path):
+    """Load the national LGD directory and standardise common field names.
+
+    The database schema is inspected at runtime; no table name is assumed.
+    The source rows are administrative records, not soil measurements or
+    village boundary polygons.
+    """
+    raw = None
+    source_label = None
+
+    db = Path(db_path)
+    if db.exists():
+        connection = sqlite3.connect(str(db))
+        try:
+            tables = pd.read_sql_query(
+                "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'",
+                connection
+            )["name"].tolist()
+            candidates = []
+            for table in tables:
+                escaped = table.replace('"', '""')
+                columns = pd.read_sql_query(f'PRAGMA table_info("{escaped}")', connection)
+                col_names = columns["name"].astype(str).tolist()
+                normalised = {_normalise_column_name(c) for c in col_names}
+                if "villagecode" in normalised:
+                    count = pd.read_sql_query(
+                        f'SELECT COUNT(*) AS n FROM "{escaped}"', connection
+                    )["n"].iloc[0]
+                    candidates.append((int(count), table))
+            if candidates:
+                _, selected_table = max(candidates)
+                escaped = selected_table.replace('"', '""')
+                raw = pd.read_sql_query(f'SELECT * FROM "{escaped}"', connection)
+                source_label = f"SQLite: {selected_table}"
+        finally:
+            connection.close()
+
+    if raw is None:
+        for candidate in (Path(national_csv_path), Path(ap_csv_path)):
+            if candidate.exists():
+                raw = pd.read_csv(candidate, low_memory=False)
+                source_label = str(candidate.name)
+                break
+
+    if raw is None or raw.empty:
+        return pd.DataFrame(), "Not found"
+
+    aliases = {
+        "village_code": ["villagecode", "lgdvillagecode"],
+        "village_name": ["villagenameenglish", "villagename", "village"],
+        "local_name": ["villagenamelocal"],
+        "district_code": ["districtcode", "lgddistrictcode"],
+        "district_name": ["districtnameenglish", "districtname", "district"],
+        "subdistrict_code": ["subdistrictcode", "talukcode", "blockcode", "mandalcode"],
+        "subdistrict_name": ["subdistrictnameenglish", "subdistrictname", "subdistrict", "talukname", "blockname", "mandalname"],
+        "state_code": ["statecode", "lgdstatecode"],
+        "state_name": ["statenameenglish", "statename", "state"],
+        "census_code": ["villagecensus2011code", "censusvillagecode"],
+        "updated_on": ["lastupdated", "updatedon", "lastupdateddate", "updateddate"],
+    }
+    lookup = {_normalise_column_name(c): c for c in raw.columns}
+    rename = {}
+    for standard, possible in aliases.items():
+        for candidate in possible:
+            if candidate in lookup:
+                rename[lookup[candidate]] = standard
+                break
+    data = raw.rename(columns=rename).copy()
+
+    for column in ("village_code", "village_name", "district_name", "subdistrict_name", "state_name"):
+        if column not in data.columns:
+            data[column] = ""
+        data[column] = data[column].fillna("").astype(str).str.strip()
+
+    for column in ("state_code", "district_code", "subdistrict_code", "census_code", "local_name", "updated_on"):
+        if column not in data.columns:
+            data[column] = ""
+        data[column] = data[column].fillna("").astype(str).str.strip()
+
+    # Keep one directory row per village code for browsing. Original source
+    # records remain untouched in the source database and CSV files.
+    data = data[data["village_code"] != ""].drop_duplicates(
+        subset=["village_code"], keep="first"
+    ).reset_index(drop=True)
+    return data, source_label
+
+
+source_data = load_json(SOURCE_FILE)
+knowledge_data = load_json(KNOWLEDGE_FILE)
+
+source_records = get_records(source_data)
+knowledge_records = get_records(knowledge_data)
+parameter_knowledge_data = load_json(PARAMETER_KNOWLEDGE_FILE)
+parameter_knowledge_records = get_records(parameter_knowledge_data)
+lgd_df, lgd_source = load_lgd_villages(
+    str(LGD_DB), str(LGD_NATIONAL_CSV), str(LGD_AP_CSV)
+)
+
+classification_meta = get_classification_metadata(str(SOIL_MEASUREMENTS_DB))
+
+
+
+# ============================================================
+# TELANGANA_SOIL_ATLAS_INTEGRATION_V1
+# TELANGANA SOIL ATLAS DATA ACCESS
+# ============================================================
+
+@st.cache_data(show_spinner="Loading Khammam soil-atlas coverage...")
+def load_telangana_atlas_options(db_path):
+    import sqlite3
+    from pathlib import Path
+    path = Path(db_path)
+    if not path.exists():
+        return {"available": False, "districts": [], "mandals": [], "villages": [], "soil_types": [], "count": 0}
+    try:
+        with sqlite3.connect(str(path)) as conn:
+            exists = conn.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='soil_atlas_features'"
+            ).fetchone()
+            if not exists:
+                return {"available": False, "districts": [], "mandals": [], "villages": [], "soil_types": [], "count": 0}
+            count = conn.execute("SELECT COUNT(*) FROM soil_atlas_features").fetchone()[0]
+            def distinct_json(expr):
+                sql = (
+                    "SELECT DISTINCT TRIM(COALESCE(json_extract(attributes_json, '"
+                    + expr +
+                    "'), '')) FROM soil_atlas_features "
+                    "WHERE TRIM(COALESCE(json_extract(attributes_json, '" + expr +
+                    "'), '')) <> '' ORDER BY 1"
+                )
+                return [r[0] for r in conn.execute(sql)]
+            return {
+                "available": True, "count": int(count),
+                "districts": distinct_json("$.District"),
+                "mandals": distinct_json("$.Mandal"),
+                "villages": distinct_json("$.Village"),
+                "soil_types": distinct_json("$.Soil_Type")
+            }
+    except Exception:
+        return {"available": False, "districts": [], "mandals": [], "villages": [], "soil_types": [], "count": 0}
+
+
+@st.cache_data(show_spinner="Reading selected soil-atlas polygons...")
+def load_telangana_atlas_features(db_path, district, mandal, village, soil_type, limit=2500):
+    import sqlite3
+    import json
+    from pathlib import Path
+    if not Path(db_path).exists():
+        return [], 0
+    clauses, params = [], []
+    for field, value in (("District", district), ("Mandal", mandal),
+                         ("Village", village), ("Soil_Type", soil_type)):
+        if value and value != "All":
+            clauses.append("TRIM(COALESCE(json_extract(attributes_json, '$." + field + "'), '')) = ?")
+            params.append(value)
+    where = (" WHERE " + " AND ".join(clauses)) if clauses else ""
+    try:
+        with sqlite3.connect(db_path) as conn:
+            total = conn.execute("SELECT COUNT(*) FROM soil_atlas_features" + where, params).fetchone()[0]
+            rows = conn.execute(
+                "SELECT fid, attributes_json, geometry_json FROM soil_atlas_features"
+                + where + " ORDER BY fid LIMIT ?", params + [int(limit)]
+            ).fetchall()
+    except Exception:
+        return [], 0
+
+    features = []
+    for fid, attributes_json, geometry_json in rows:
+        try:
+            attrs = json.loads(attributes_json or "{}")
+            geom = json.loads(geometry_json or "{}")
+            rings = geom.get("rings") if isinstance(geom, dict) else None
+            if not rings:
+                continue
+            features.append({
+                "type": "Feature", "id": int(fid),
+                "properties": {
+                    "FID": int(fid), "Village": attrs.get("Village") or "",
+                    "Mandal": attrs.get("Mandal") or "", "District": attrs.get("District") or "",
+                    "Soil_Type": attrs.get("Soil_Type") or "",
+                    "Soil_Descr": attrs.get("Soil_Descr") or "",
+                    "Land_capab": attrs.get("Land_capab") or "",
+                    "ROCK_TYPE": attrs.get("ROCK_TYPE") or "",
+                    "Physiograp": attrs.get("Physiograp") or "",
+                    "Area": attrs.get("Area")
+                },
+                "geometry": {"type": "Polygon", "coordinates": rings}
+            })
+        except (TypeError, ValueError, json.JSONDecodeError):
+            continue
+    return features, int(total)
+
+
+# ============================================================
+# DESIGN
+# ============================================================
+
+render_html("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+html, body, [class*="css"] {
+    font-family: 'DM Sans', sans-serif;
+}
+
+.stApp {
+    background-color: #f5f8f5;
+}
+
+[data-testid="stSidebar"] {
+    background-color: #123b2a;
+}
+
+[data-testid="stSidebar"] * {
+    color: white !important;
+}
+
+[data-testid="stSidebar"] hr {
+    border-color: #47745b;
+}
+
+h1, h2, h3,
+[data-testid="stMarkdownContainer"] h1,
+[data-testid="stMarkdownContainer"] h2,
+[data-testid="stMarkdownContainer"] h3 {
+    color: #174b31 !important;
+}
+
+[data-testid="stMarkdownContainer"] p {
+    color: #52665a;
+}
+
+.hero {
+    background: linear-gradient(120deg, #123b2a, #236b43);
+    padding: 38px;
+    border-radius: 18px;
+    color: white;
+    margin-bottom: 28px;
+}
+
+.hero h1 {
+    color: white !important;
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #dcefe2 !important;
+    font-size: 15px;
+    margin-bottom: 0;
+}
+
+.metric-card {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    border: 1px solid #e0eae1;
+    min-height: 125px;
+}
+
+.metric-label {
+    color: #65766a;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.metric-value {
+    color: #174b31;
+    font-size: 27px;
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+.section-title {
+    color: #174b31 !important;
+    font-size: 22px;
+    font-weight: 800;
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+.info-card {
+    background: white;
+    border: 1px solid #e0eae1;
+    padding: 22px;
+    border-radius: 14px;
+    min-height: 155px;
+    margin-bottom: 10px;
+}
+
+.info-card h3 {
+    color: #174b31 !important;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.info-card p {
+    color: #65766a !important;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.status {
+    display: inline-block;
+    background: #e8f4eb;
+    color: #24653b;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+div[data-testid="stMetric"] {
+    background: white;
+    padding: 18px;
+    border: 1px solid #e0eae1;
+    border-radius: 13px;
+}
+
+div[data-testid="stMetricLabel"] {
+    color: #65766a;
+}
+
+div[data-testid="stMetricValue"] {
+    color: #174b31;
+}
+
+.stDownloadButton button {
+    background-color: #174b31;
+    color: white;
+    border-radius: 8px;
+}
+
+.stDownloadButton button:hover {
+    background-color: #236b43;
+    color: white;
+}
+
+.footer {
+    text-align: center;
+    color: #819086;
+    font-size: 12px;
+    padding: 15px;
+}
+
+
+/* Readability fixes for Streamlit widgets and notices */
+.stApp, [data-testid="stAppViewContainer"] {
+    color: #24382b !important;
+}
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] li,
+[data-testid="stCaptionContainer"] {
+    color: #405548 !important;
+}
+.hero p {
+    color: #dcefe2 !important;
+}
+.stSelectbox label, .stMultiSelect label, .stTextInput label,
+.stTextArea label, .stNumberInput label, .stDateInput label,
+.stRadio label, .stCheckbox label, .stSlider label {
+    color: #234832 !important;
+    font-weight: 600 !important;
+}
+div[data-baseweb="select"] > div {
+    background-color: #ffffff !important;
+    border-color: #b8cbbd !important;
+}
+div[data-baseweb="select"] *,
+[data-baseweb="popover"] *,
+ul[role="listbox"] *,
+input, textarea {
+    color: #20392a !important;
+}
+input, textarea {
+    background-color: #ffffff !important;
+    border-color: #b8cbbd !important;
+}
+[data-testid="stAlert"] {
+    background-color: #f0f7f1 !important;
+}
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] li,
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"] {
+    color: #294b35 !important;
+}
+[data-testid="stExpander"] summary,
+[data-testid="stExpander"] summary p {
+    color: #234832 !important;
+}
+[data-testid="stDataFrame"], [data-testid="stTable"] {
+    color: #24382b !important;
+}
+[data-testid="stTabs"] button {
+    color: #315b40 !important;
+}
+.stButton button, .stDownloadButton button {
+    color: #ffffff !important;
+}
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+    color: #e6f1e9 !important;
+}
+
+</style>
+""")
+
+
+# ============================================================
+# REUSABLE COMPONENTS
+# ============================================================
+
+def metric_card(label, value):
+    render_html(f"""
+    <div class="metric-card">
+        <div class="metric-label">{label}</div>
+        <div class="metric-value">{value}</div>
+    </div>
+    """)
+
+
+def info_card(title, description):
+    render_html(f"""
+    <div class="info-card">
+        <h3>{title}</h3>
+        <p>{description}</p>
+    </div>
+    """)
+
+
+
+def format_source_evidence(value):
+    """Turn scraped HTML/Markdown table fragments into readable evidence."""
+    import re
+
+    text = str(value or "")
+    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", text)
+    text = re.sub(r"<img\b[^>]*>", " ", text, flags=re.IGNORECASE)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
+    text = text.replace("\xa0", " ")
+
+    # Crawl4AI sometimes flattens an entire HTML table into one pipe-delimited
+    # paragraph. Recover the nutrient/condition rows from that representation.
+    if "|" in text:
+        tokens = [re.sub(r"\s+", " ", x).strip(" \t\r\n|") for x in text.split("|")]
+        tokens = [
+            x for x in tokens
+            if x and not re.fullmatch(r"[-:\s]+", x)
+            and x.lower() not in {"home", "menu", "search", "soil water"}
+        ]
+
+        nutrient_symbols = {
+            "N": "Nitrogen", "P": "Phosphorus", "K": "Potassium",
+            "S": "Sulphur", "Ca": "Calcium", "Mg": "Magnesium",
+            "Zn": "Zinc", "Fe": "Iron", "Cu": "Copper",
+            "Mn": "Manganese", "B": "Boron", "Mo": "Molybdenum",
+            "Cl": "Chlorine", "Ni": "Nickel",
+        }
+        rows = []
+        i = 0
+        while i < len(tokens):
+            token = tokens[i]
+            if token in nutrient_symbols and i + 1 < len(tokens):
+                condition = tokens[i + 1]
+                if len(condition) > 12 and condition.lower() not in {
+                    "conditions inducing deficiency", "nutrient"
+                }:
+                    rows.append(f"**{nutrient_symbols[token]} ({token}):** {condition}")
+                    i += 2
+                    continue
+            i += 1
+
+        if rows:
+            return "\n\n".join(rows)
+
+        # Fallback: remove table syntax and navigation fragments, retaining text.
+        cleaned = [
+            x for x in tokens
+            if not x.lower().startswith(("plant nutrition ::", "table 1."))
+        ]
+        return "\n\n".join(cleaned)
+
+    lines = []
+    for line in text.splitlines():
+        line = re.sub(r"\s+", " ", line).strip(" |")
+        if not line or line.lower() in {"home", "menu", "search", "skip to main content"}:
+            continue
+        lines.append(line)
+    return "\n\n".join(lines)
+
+
+def page_heading(title, description):
+    st.markdown(f"## {title}")
+    st.caption(description)
+
+
+# ============================================================
+# SIDEBAR
+# ============================================================
+
+st.sidebar.markdown("# 🌱 Soil Intelligence")
+st.sidebar.caption("INDIA | NATIONAL SOIL RESEARCH PLATFORM")
+st.sidebar.divider()
+
+page = st.sidebar.radio(
+    "NAVIGATION",
+    [
+        "National Dashboard",
+        "Soil Health Map",
+        "Soil Intelligence Search",
+        "Soil Carbon Explorer",
+        "Soil Parameters",
+        "Agency Directory",
+        "Research Explorer",
+        "Data Sources",
+        "About the Project"
+    ]
+)
+
+st.sidebar.divider()
+
+st.sidebar.markdown("### Platform Status")
+
+st.sidebar.markdown(
+    '<span class="status">Development Version</span>',
+    unsafe_allow_html=True
+)
+
+st.sidebar.caption(
+    "Building India's national soil intelligence database."
+)
+
+
+# ============================================================
+# NATIONAL DASHBOARD
+# ============================================================
+
+if page == "National Dashboard":
+
+    render_html("""
+    <div class="hero">
+        <h1>Soil Intelligence India</h1>
+        <p>
+        A national platform for soil health research,
+        geographical intelligence, scientific evidence
+        and institutional information.
+        </p>
+    </div>
+    """)
+
+    render_html("""
+    <div class="section-title">
+        National Research Overview
+    </div>
+    """)
+
+    col1, col2, col3, col4 = st.columns(4)
+
+    with col1:
+        metric_card("Registered Sources", len(source_records))
+
+    with col2:
+        metric_card("Collected Research Records", len(knowledge_records))
+
+    with col3:
+        metric_card(
+            "Soil Classification Records",
+            f"{classification_meta['total']:,}" if classification_meta.get("available") else "Not connected"
+        )
+
+    with col4:
+        metric_card(
+            "Unique LGD Village Codes",
+            f"{len(lgd_df):,}" if not lgd_df.empty else "Not connected"
+        )
+
+    render_html("""
+    <div class="section-title">
+        Explore the Platform
+    </div>
+    """)
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        info_card(
+            "🗺️ National Soil Health Map",
+            "Explore soil information across states, districts, "
+            "blocks, mandals and villages."
+        )
+
+    with col2:
+        info_card(
+            "🧪 Soil Parameters",
+            "Study nutrients, chemical properties, physical "
+            "indicators and biological properties."
+        )
+
+    with col3:
+        info_card(
+            "🏛️ Agency Intelligence",
+            "Discover government departments, ICAR institutions, "
+            "universities, research bodies and NGOs."
+        )
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        info_card(
+            "📚 Research Explorer",
+            "Search reports, publications, research findings "
+            "and scientific evidence."
+        )
+
+    with col2:
+        info_card(
+            "🔗 Source Registry",
+            "Track original URLs, collection dates, source "
+            "reliability and provenance."
+        )
+
+    with col3:
+        info_card(
+            "📊 Data Intelligence",
+            "Build a structured national database of available "
+            "soil-health observations."
+        )
+
+    render_html("""
+    <div class="section-title">Current Data Status</div>
+    """)
+
+    if knowledge_records:
+        st.success(
+            f"{len(knowledge_records)} research records loaded "
+            "from the existing CEEW knowledge file."
+        )
+    else:
+        st.info("No research records were loaded.")
+
+    st.caption(
+        "Research mentions are not equivalent to verified "
+        "soil measurements or geographical coverage."
+    )
+
+
+# ============================================================
+# SOIL HEALTH MAP
+# ============================================================
+
+elif page == "Soil Health Map":
+
+    page_heading(
+        "National Soil Health Map",
+        "Browse India's LGD administrative village directory and explore available soil datasets."
+    )
+
+    if lgd_df.empty:
+        st.error("The national LGD directory could not be loaded.")
+        st.caption(f"Expected database: {LGD_DB}")
+        st.caption("Check that lgd_villages.sqlite is present in data/processed/national_geography.")
+    else:
+        st.success(f"National LGD directory connected: {len(lgd_df):,} unique village codes | Source: {lgd_source}")
+
+        m1, m2, m3, m4 = st.columns(4)
+        m1.metric("States / UTs", f"{lgd_df['state_name'].replace('', pd.NA).nunique():,}")
+        m2.metric("District names", f"{lgd_df['district_name'].replace('', pd.NA).nunique():,}")
+        m3.metric("Sub-district names", f"{lgd_df['subdistrict_name'].replace('', pd.NA).nunique():,}")
+        m4.metric("Unique village codes", f"{lgd_df['village_code'].nunique():,}")
+
+        st.markdown("### Explore the geographical hierarchy")
+        states = sorted(x for x in lgd_df["state_name"].unique() if x)
+        selected_state = st.selectbox("State / Union Territory", ["All India"] + states)
+        filtered = lgd_df if selected_state == "All India" else lgd_df[lgd_df["state_name"] == selected_state]
+
+        districts = sorted(x for x in filtered["district_name"].unique() if x)
+        selected_district = st.selectbox("District", ["All districts"] + districts)
+        if selected_district != "All districts":
+            filtered = filtered[filtered["district_name"] == selected_district]
+
+        subdistricts = sorted(x for x in filtered["subdistrict_name"].unique() if x)
+        selected_subdistrict = st.selectbox("Mandal / Block / Taluk / Sub-district", ["All sub-districts"] + subdistricts)
+        if selected_subdistrict != "All sub-districts":
+            filtered = filtered[filtered["subdistrict_name"] == selected_subdistrict]
+
+        village_options = sorted(x for x in filtered["village_name"].unique() if x)
+        selected_village = st.selectbox("Village", ["All villages"] + village_options)
+        if selected_village != "All villages":
+            filtered = filtered[filtered["village_name"] == selected_village]
+
+        st.markdown("### Matching administrative records")
+        st.write(f"Records displayed: **{len(filtered):,}**")
+        display_columns = [
+            "state_name", "state_code", "district_name", "district_code",
+            "subdistrict_name", "subdistrict_code", "village_name",
+            "village_code", "local_name", "census_code", "updated_on"
+        ]
+        display_columns = [c for c in display_columns if c in filtered.columns]
+        st.dataframe(
+            filtered[display_columns].head(500),
+            width="stretch",
+            hide_index=True
+        )
+        st.caption("The table is limited to the first 500 matching rows. Use the filters to narrow the results.")
+
+        if selected_state == "All India":
+            st.markdown("### Village directory records by state / UT")
+            state_summary = (
+                lgd_df[lgd_df["state_name"] != ""]
+                .groupby("state_name")["village_code"]
+                .nunique()
+                .sort_values(ascending=False)
+                .rename("Unique village codes")
+                .reset_index()
+            )
+            st.dataframe(state_summary, width="stretch", hide_index=True)
+
+        st.info(
+            "This is an administrative village directory, not a boundary map. "
+            "The LGD records do not contain village polygon coordinates. "
+            "Soil-carbon observations are available separately in the NRSC Soil Carbon Explorer "
+            "at 5 km × 5 km grid resolution; they must not be presented as measured village-level values."
+        )
+        st.warning(
+            "The raw LGD API download contains repeated village codes with conflicting "
+            "sub-district assignments. This browser keeps one row per code for navigation; "
+            "the original raw pages remain unchanged. Administrative assignments should be verified "
+            "before treating them as authoritative."
+        )
+
+
+
+
+    # ========================================================
+    # TELANGANA_SOIL_ATLAS_INTEGRATION_V1
+    # TELANGANA SOIL ATLAS — KHAMMAM (SEPARATE DATA LAYER)
+    # ========================================================
+    st.divider()
+    st.markdown("### Telangana Soil Atlas — Khammam")
+    st.caption(
+        "Polygon-level soil and land-characteristic mapping. "
+        "This downloaded layer covers Khammam district only; it is not a Telangana-wide layer."
+    )
+
+    atlas_meta = load_telangana_atlas_options(str(TELANGANA_ATLAS_DB))
+    if not atlas_meta.get("available"):
+        st.warning("Khammam Soil Atlas database was not found or could not be read.")
+        st.code(str(TELANGANA_ATLAS_DB))
+    else:
+        a1, a2, a3, a4 = st.columns(4)
+        a1.metric("Atlas features", f"{atlas_meta['count']:,}")
+        a2.metric("Districts in this layer", f"{len(atlas_meta['districts']):,}")
+        a3.metric("Mandals", f"{len(atlas_meta['mandals']):,}")
+        a4.metric("Village names", f"{len(atlas_meta['villages']):,}")
+
+        st.info(
+            "Coverage is Khammam district: five district–mandal combinations "
+            "and 57 district–mandal–village name combinations in the validated download. "
+            "Feature counts are not village counts or land-area totals."
+        )
+
+        f1, f2, f3, f4 = st.columns(4)
+        with f1:
+            atlas_district = st.selectbox(
+                "Atlas district", ["All"] + atlas_meta["districts"],
+                index=1 if "Khammam" in atlas_meta["districts"] else 0,
+                key="atlas_district_v1"
+            )
+        with f2:
+            atlas_mandal = st.selectbox(
+                "Atlas mandal", ["All"] + atlas_meta["mandals"], key="atlas_mandal_v1"
+            )
+        with f3:
+            atlas_village = st.selectbox(
+                "Atlas village", ["All"] + atlas_meta["villages"], key="atlas_village_v1"
+            )
+        with f4:
+            atlas_soil_type = st.selectbox(
+                "Soil classification", ["All"] + atlas_meta["soil_types"],
+                key="atlas_soil_type_v1"
+            )
+
+        atlas_features, atlas_total = load_telangana_atlas_features(
+            str(TELANGANA_ATLAS_DB), atlas_district, atlas_mandal,
+            atlas_village, atlas_soil_type, limit=2500
+        )
+        st.write(f"Matching features: **{atlas_total:,}**")
+        if atlas_total > 2500:
+            st.caption("Map displays the first 2,500 matching polygons for performance. Narrow filters to inspect a smaller area.")
+
+        if atlas_features:
+            try:
+                import pydeck as pdk
+                geojson = {"type": "FeatureCollection", "features": atlas_features}
+                layer = pdk.Layer(
+                    "GeoJsonLayer", data=geojson, opacity=0.72,
+                    stroked=True, filled=True, extruded=False,
+                    get_fill_color=[75, 145, 92, 150],
+                    get_line_color=[27, 77, 48, 220],
+                    get_line_width=1, line_width_min_pixels=1,
+                    pickable=True, auto_highlight=True
+                )
+                deck = pdk.Deck(
+                    layers=[layer],
+                    initial_view_state=pdk.ViewState(
+                        latitude=17.08, longitude=80.18, zoom=10, pitch=0
+                    ),
+                    tooltip={
+                        "html": (
+                            "<b>{Village}</b><br/>Mandal: {Mandal}<br/>"
+                            "District: {District}<br/>Soil type: {Soil_Type}<br/>"
+                            "Soil description: {Soil_Descr}<br/>"
+                            "Land capability: {Land_capab}<br/>Rock type: {ROCK_TYPE}"
+                        ),
+                        "style": {"backgroundColor": "#173f2b", "color": "white"}
+                    },
+                    map_style=None
+                )
+                st.pydeck_chart(deck, width="stretch")
+            except ImportError:
+                st.warning("PyDeck is required for polygon rendering. Install with: py -m pip install pydeck")
+            except Exception as exc:
+                st.error(f"Polygon map could not be rendered: {exc}")
+
+            table_rows = [{
+                "FID": f["properties"]["FID"],
+                "District": f["properties"]["District"],
+                "Mandal": f["properties"]["Mandal"],
+                "Village": f["properties"]["Village"],
+                "Soil_Type": f["properties"]["Soil_Type"],
+                "Soil_Descr": f["properties"]["Soil_Descr"],
+                "Land_capab": f["properties"]["Land_capab"],
+                "ROCK_TYPE": f["properties"]["ROCK_TYPE"],
+                "Area": f["properties"]["Area"]
+            } for f in atlas_features]
+            atlas_df = pd.DataFrame(table_rows)
+            st.markdown("#### Polygon records")
+            st.dataframe(atlas_df, width="stretch", hide_index=True)
+            st.download_button(
+                "Download displayed atlas records (CSV)",
+                data=atlas_df.to_csv(index=False).encode("utf-8-sig"),
+                file_name="khammam_soil_atlas_filtered_features.csv",
+                mime="text/csv", key="download_atlas_csv_v1"
+            )
+        else:
+            st.warning("No polygon features matched the selected filters.")
+
+        with st.expander("Dataset provenance and interpretation"):
+            st.markdown(
+                "- Source: Telangana Government ArcGIS Soil Atlas service.\n"
+                "- Layer: `Khammam_Mudigonda_Chintakani_Bonakal`.\n"
+                "- Downloaded features: 34,281; missing IDs: 0; failed batches: 0.\n"
+                "- Geometry: ArcGIS polygon rings; coordinates verified against EPSG:4326 extent.\n"
+                "- Coverage: Khammam district only.\n"
+                "- Attributes describe soil type and land characteristics, not laboratory nutrient concentrations.\n"
+                "- Feature counts are not area totals; do not interpret the `Area` field until its units and semantics are confirmed."
+            )
+
+
+# ============================================================
+# SOIL INTELLIGENCE SEARCH
+# ============================================================
+
+elif page == "Soil Intelligence Search":
+
+    page_heading(
+        "National Soil Intelligence Search",
+        "Search collected soil measurements, modelled datasets and source-backed research across India."
+    )
+
+    st.info(
+        "Search results are limited to information already collected into the platform. "
+        "A search does not automatically claim that every Indian location has measurements."
+    )
+
+    # Read the structured measurement database if it has been initialized.
+    measurement_df = pd.DataFrame()
+    if SOIL_MEASUREMENTS_DB.exists():
+        try:
+            with sqlite3.connect(str(SOIL_MEASUREMENTS_DB)) as conn:
+                tables = pd.read_sql_query(
+                    "SELECT name FROM sqlite_master WHERE type='table' AND name='soil_measurements'",
+                    conn
+                )
+                if not tables.empty:
+                    measurement_df = pd.read_sql_query(
+                        "SELECT * FROM soil_measurements", conn
+                    )
+        except Exception as exc:
+            st.warning(f"Measurement database could not be read: {exc}")
+
+    # Build filters from the actual national LGD directory.
+    states = []
+    districts = []
+    villages = []
+    if not lgd_df.empty:
+        if "state_name" in lgd_df.columns:
+            states = sorted(x for x in lgd_df["state_name"].dropna().astype(str).unique() if x.strip())
+        if "district_name" in lgd_df.columns:
+            districts = sorted(x for x in lgd_df["district_name"].dropna().astype(str).unique() if x.strip())
+        if "village_name" in lgd_df.columns:
+            villages = sorted(x for x in lgd_df["village_name"].dropna().astype(str).unique() if x.strip())
+
+    p1, p2, p3 = st.columns(3)
+    with p1:
+        selected_state = st.selectbox("State / Union Territory", ["All India"] + states, key="sis_state")
+    with p2:
+        selected_district = st.selectbox("District", ["All districts"] + districts, key="sis_district")
+    with p3:
+        village_query = st.text_input("Village name or LGD code", placeholder="Optional village / code", key="sis_village")
+
+    p4, p5, p6 = st.columns(3)
+    with p4:
+        parameter_options = [
+            "All parameters", "Nitrogen (N)", "Phosphorus (P)", "Potassium (K)",
+            "Sulphur (S)", "Zinc (Zn)", "Iron (Fe)", "Copper (Cu)",
+            "Manganese (Mn)", "Boron (B)", "Soil pH",
+            "Electrical Conductivity (EC)", "Organic Carbon",
+            "Organic Soil Carbon", "Inorganic Soil Carbon",
+            "Soil Texture", "Bulk Density", "Microbial Biomass"
+        ]
+        selected_parameter = st.selectbox("Soil parameter", parameter_options, key="sis_parameter")
+    with p5:
+        data_kind = st.selectbox(
+            "Evidence type",
+            ["All available", "Soil nutrient classifications", "Measured values", "Modelled / gridded data", "Research evidence"],
+            key="sis_kind"
+        )
+    with p6:
+        year_filter = st.selectbox(
+            "Collection / survey year",
+            ["Any available year", "2025–2026", "2023–2025", "2020–2023", "Before 2020"],
+            key="sis_year"
+        )
+
+    st.caption(
+        "Location filters use the national LGD administrative directory. "
+        "Village names are not proof that a soil measurement exists at that village."
+    )
+
+    if st.button("Search national soil database", type="primary", width="stretch"):
+        st.session_state["sis_submitted"] = True
+
+    if st.session_state.get("sis_submitted", False):
+        st.markdown("### Search results")
+
+        # 1) Source-provided nutrient classifications (not raw concentrations).
+        show_classifications = data_kind in ("All available", "Soil nutrient classifications")
+        if show_classifications:
+            st.markdown("#### Soil nutrient classification dataset")
+            if not classification_meta.get("available"):
+                st.info("The soil_nutrient_classification table is not available in the connected database.")
+            else:
+                nutrient_lookup = {
+                    "Nitrogen (N)": "Nitrogen",
+                    "Phosphorus (P)": "Phosphorus",
+                    "Potassium (K)": "Potassium",
+                    "Sulphur (S)": "Sulphur",
+                    "Zinc (Zn)": "Zinc",
+                    "Iron (Fe)": "Iron",
+                    "Copper (Cu)": "Copper",
+                    "Manganese (Mn)": "Manganese",
+                    "Boron (B)": "Boron",
+                    "Soil pH": "Soil Ph",
+                    "Electrical Conductivity (EC)": "Electrical Conductivity",
+                    "Organic Carbon": "Organic Carbon",
+                    "Organic Soil Carbon": "Organic Carbon",
+                }
+                classification_nutrient = nutrient_lookup.get(
+                    selected_parameter, selected_parameter
+                )
+                if selected_parameter in ("All parameters", "Inorganic Soil Carbon",
+                                          "Soil Texture", "Bulk Density", "Microbial Biomass"):
+                    classification_nutrient = "All parameters"
+
+                c1, c2 = st.columns(2)
+                with c1:
+                    classification_year = st.selectbox(
+                        "Classification observation year",
+                        ["All available years"] + classification_meta["years"],
+                        key="sis_classification_year"
+                    )
+                with c2:
+                    classification_level = st.selectbox(
+                        "Nutrient classification",
+                        [
+                            "All classifications", "Deficient", "Sufficient",
+                            "Low", "Medium", "High", "Acidic", "Neutral",
+                            "Alkaline", "Saline", "Non Saline"
+                        ],
+                        key="sis_classification_level"
+                    )
+
+                result = search_classification_records(
+                    str(SOIL_MEASUREMENTS_DB),
+                    selected_state,
+                    selected_district,
+                    village_query,
+                    classification_nutrient,
+                    classification_year,
+                    classification_level,
+                    500
+                )
+
+                a, b, c = st.columns(3)
+                a.metric("Matching classification records", f"{result['total']:,}")
+                b.metric("Villages represented", f"{result['villages']:,}")
+                c.metric("Rows displayed", f"{len(result['records']):,}")
+
+                if not result["levels"].empty:
+                    st.markdown("**Classification breakdown**")
+                    st.dataframe(result["levels"], width="stretch", hide_index=True)
+
+                if result["records"].empty:
+                    st.info("No classification records match these filters.")
+                else:
+                    st.dataframe(
+                        result["records"],
+                        width="stretch",
+                        hide_index=True
+                    )
+                    st.download_button(
+                        "Download matching classification rows (first 500)",
+                        result["records"].to_csv(index=False).encode("utf-8"),
+                        "soil_nutrient_classification_results.csv",
+                        "text/csv",
+                        key="download_classification_results"
+                    )
+
+                st.warning(
+                    "These are source-provided nutrient classifications (for example, "
+                    "Deficient / Sufficient or Low / Medium / High). The source's numeric "
+                    "'value' meaning and units are not yet verified. It is not displayed as "
+                    "a nutrient concentration, fertilizer quantity, or calculated surplus/deficit."
+                )
+                st.caption(
+                    "The table contains 10.85 million source records. Queries run directly "
+                    "against SQLite; the dashboard does not load the entire table into memory. "
+                    "Only the first 500 matching rows are displayed or downloadable here."
+                )
+
+        # 2) Actual sample / laboratory measurements
+        show_measurements = data_kind in ("All available", "Measured values")
+        if show_measurements:
+            st.markdown("#### Actual measured soil values")
+            if measurement_df.empty:
+                st.info(
+                    "No sample-level measurement records have been imported yet. "
+                    "The national measurement database is ready to receive source-backed records."
+                )
+            else:
+                result = measurement_df.copy()
+                for col, selected in [
+                    ("state_name", selected_state),
+                    ("district_name", selected_district),
+                ]:
+                    if selected not in ("All India", "All districts") and col in result.columns:
+                        result = result[result[col].astype(str).str.casefold() == selected.casefold()]
+                if village_query.strip():
+                    q = village_query.strip().casefold()
+                    search_cols = [c for c in ["village_name", "village_code", "sample_id"] if c in result.columns]
+                    if search_cols:
+                        mask = result[search_cols].astype(str).apply(
+                            lambda col: col.str.casefold().str.contains(q, regex=False)
+                        ).any(axis=1)
+                        result = result[mask]
+                if selected_parameter != "All parameters" and "parameter" in result.columns:
+                    aliases = {
+                        "Organic Carbon": ["organic carbon", "soc"],
+                        "Organic Soil Carbon": ["organic carbon"],
+                        "Inorganic Soil Carbon": ["inorganic carbon"],
+                    }
+                    names = aliases.get(selected_parameter, [selected_parameter])
+                    result = result[result["parameter"].astype(str).str.casefold().apply(
+                        lambda v: any(name.casefold() in v for name in names)
+                    )]
+                if year_filter != "Any available year" and "sample_date" in result.columns:
+                    years = pd.to_datetime(result["sample_date"], errors="coerce").dt.year
+                    if year_filter == "2025–2026":
+                        result = result[years.between(2025, 2026)]
+                    elif year_filter == "2023–2025":
+                        result = result[years.between(2023, 2025)]
+                    elif year_filter == "2020–2023":
+                        result = result[years.between(2020, 2023)]
+                    else:
+                        result = result[years < 2020]
+                st.metric("Matching measured records", f"{len(result):,}")
+                if not result.empty:
+                    st.dataframe(result, width="stretch", hide_index=True)
+                    st.download_button(
+                        "Download measured results CSV",
+                        result.to_csv(index=False).encode("utf-8"),
+                        "soil_measurement_search_results.csv",
+                        "text/csv"
+                    )
+
+        # 2) Modelled NRSC carbon grid; do not falsely assign it to village boundaries.
+        show_modelled = data_kind in ("All available", "Modelled / gridded data")
+        carbon_selected = selected_parameter in (
+            "All parameters", "Organic Carbon", "Organic Soil Carbon", "Inorganic Soil Carbon"
+        )
+        if show_modelled and carbon_selected and SOIL_CARBON_CSV.exists():
+            st.markdown("#### Modelled NRSC soil-carbon grid")
+            try:
+                carbon = load_soil_carbon_csv(str(SOIL_CARBON_CSV))
+                col = (
+                    "inorganic_carbon_raw"
+                    if selected_parameter == "Inorganic Soil Carbon"
+                    else "organic_carbon_raw"
+                )
+                if selected_state != "All India" or selected_district != "All districts" or village_query.strip():
+                    st.warning(
+                        "The available NRSC grid is national and has not yet been spatially joined "
+                        "to official state/district/village boundaries. Location-specific filtering is not applied."
+                    )
+                if col in carbon.columns:
+                    vals = pd.to_numeric(carbon[col], errors="coerce").dropna()
+                    a, b, c = st.columns(3)
+                    a.metric("Valid 5 km grid cells", f"{len(vals):,}")
+                    b.metric("Minimum raw value", f"{vals.min():.4f}")
+                    c.metric("Maximum raw value", f"{vals.max():.4f}")
+                    st.caption(
+                        "NRSC 2016 modelled dataset; reference period 2008–2012; "
+                        "5 km × 5 km resolution. Values are raw source values because unit/scaling clarification is pending."
+                    )
+            except Exception as exc:
+                st.warning(f"NRSC grid could not be searched: {exc}")
+
+        # 3) Research excerpts
+        show_research = data_kind in ("All available", "Research evidence")
+        if show_research:
+            st.markdown("#### Research evidence and source excerpts")
+            research = pd.DataFrame(parameter_knowledge_records)
+            if research.empty:
+                st.info("No nutrient research evidence has been collected yet.")
+            else:
+                if selected_parameter != "All parameters":
+                    parameter_aliases = {
+                        "Organic Carbon": ["organic carbon"],
+                        "Organic Soil Carbon": ["organic carbon"],
+                        "Inorganic Soil Carbon": ["inorganic carbon"],
+                    }
+                    names = parameter_aliases.get(selected_parameter, [selected_parameter])
+                    if "parameter" in research.columns:
+                        research = research[research["parameter"].astype(str).str.casefold().apply(
+                            lambda v: any(name.casefold() in v for name in names)
+                        )]
+                if selected_state != "All India" or selected_district != "All districts" or village_query.strip():
+                    st.caption(
+                        "Research excerpts are shown as national evidence unless their source record explicitly carries matching location fields."
+                    )
+                    if selected_state != "All India" and "state_name" in research.columns:
+                        research = research[research["state_name"].astype(str).str.casefold() == selected_state.casefold()]
+                    if selected_district != "All districts" and "district_name" in research.columns:
+                        research = research[research["district_name"].astype(str).str.casefold() == selected_district.casefold()]
+                if year_filter != "Any available year" and "publication_date" in research.columns:
+                    dates = pd.to_datetime(research["publication_date"], errors="coerce")
+                    if year_filter == "2025–2026":
+                        research = research[dates.dt.year.between(2025, 2026)]
+                    elif year_filter == "2023–2025":
+                        research = research[dates.dt.year.between(2023, 2025)]
+                    elif year_filter == "2020–2023":
+                        research = research[dates.dt.year.between(2020, 2023)]
+                    else:
+                        research = research[dates.dt.year < 2020]
+                st.metric("Matching research excerpts", f"{len(research):,}")
+                if not research.empty:
+                    for _, record in research.iterrows():
+                        heading = str(record.get("parameter") or "Research evidence")
+                        source = str(record.get("source_name") or "Source not specified")
+                        with st.expander(f"{heading} — {source}"):
+                            quote = record.get("evidence_quote")
+                            if pd.notna(quote) and str(quote).strip():
+                                st.markdown(format_source_evidence(quote))
+                            url = record.get("source_url")
+                            if pd.notna(url) and str(url).startswith(("http://", "https://")):
+                                st.markdown(f"[Open original source]({url})")
+                            st.caption(f"Review status: {record.get('review_status', 'not specified')}")
+
+    st.divider()
+    st.markdown("### Data availability")
+    st.write(
+        "The search combines the national administrative directory, source-provided nutrient "
+        "classifications, collected research evidence, any separately imported sample-level "
+        "measurements, and the NRSC modelled carbon grid. These evidence types are kept distinct. "
+        "Missing values remain missing; the search never invents them."
+    )
+
+
+# ============================================================
+# SOIL CARBON EXPLORER
+# ============================================================
+
+elif page == "Soil Carbon Explorer":
+
+    page_heading(
+        "NRSC Soil Carbon Explorer",
+        "Explore the processed 5 km national soil-carbon raster grid."
+    )
+
+    if not SOIL_CARBON_CSV.exists():
+        st.warning(
+            "The processed soil-carbon CSV was not found. "
+            "Run src/process_nrsc_soil_carbon.py first."
+        )
+        st.code(str(SOIL_CARBON_CSV))
+    else:
+        try:
+            carbon_df = load_soil_carbon_csv(str(SOIL_CARBON_CSV))
+            metadata = (
+                load_soil_carbon_metadata(str(SOIL_CARBON_METADATA))
+                if SOIL_CARBON_METADATA.exists() else {}
+            )
+
+            required_columns = {
+                "latitude", "longitude", "organic_carbon_raw",
+                "inorganic_carbon_raw", "combined_carbon_raw"
+            }
+            missing_columns = required_columns - set(carbon_df.columns)
+
+            if missing_columns:
+                st.error(
+                    "The soil-carbon CSV is missing required columns: "
+                    + ", ".join(sorted(missing_columns))
+                )
+            else:
+                layer_options = {
+                    "Organic carbon — raw source values": "organic_carbon_raw",
+                    "Inorganic carbon — raw source values": "inorganic_carbon_raw",
+                    "Combined organic + inorganic — raw sum": "combined_carbon_raw",
+                }
+
+                selected_label = st.selectbox(
+                    "Select soil-carbon layer",
+                    list(layer_options.keys())
+                )
+                value_column = layer_options[selected_label]
+
+                valid_df = carbon_df.dropna(
+                    subset=["latitude", "longitude", value_column]
+                ).copy()
+
+                values = pd.to_numeric(
+                    valid_df[value_column], errors="coerce"
+                )
+                valid_df = valid_df.loc[values.notna()].copy()
+                valid_df[value_column] = values.loc[values.notna()]
+
+                if valid_df.empty:
+                    st.warning("No valid grid-cell values are available.")
+                else:
+                    min_value = float(valid_df[value_column].min())
+                    max_value = float(valid_df[value_column].max())
+                    mean_value = float(valid_df[value_column].mean())
+                    median_value = float(valid_df[value_column].median())
+
+                    m1, m2, m3, m4 = st.columns(4)
+                    m1.metric("Valid grid cells", f"{len(valid_df):,}")
+                    m2.metric("Minimum raw value", f"{min_value:.4f}")
+                    m3.metric("Maximum raw value", f"{max_value:.4f}")
+                    m4.metric("Mean raw value", f"{mean_value:.4f}")
+
+                    st.caption(
+                        f"Median raw value: {median_value:.4f} | "
+                        "Grid resolution: 5 km × 5 km"
+                    )
+
+                    st.warning(
+                        "Values are displayed as raw source values. "
+                        "The NRSC XML and accompanying XLSX specification "
+                        "describe units inconsistently. Do not interpret "
+                        "these values as confirmed kg/m² until NRSC clarifies "
+                        "the unit and scaling. The combined layer is an "
+                        "arithmetic sum of raw values, not a verified "
+                        "physical carbon-density product."
+                    )
+
+                    st.markdown("### Interactive national grid map")
+                    st.caption(
+                        "For responsiveness, the map displays a deterministic "
+                        "sample of up to 20,000 valid 5 km grid cells. "
+                        "The complete dataset remains available in the CSV."
+                    )
+
+                    max_map_points = min(20000, len(valid_df))
+                    if len(valid_df) > max_map_points:
+                        map_df = valid_df.sample(
+                            n=max_map_points, random_state=42
+                        ).copy()
+                    else:
+                        map_df = valid_df.copy()
+
+                    spread = max_value - min_value
+                    if spread == 0:
+                        normalized = pd.Series(
+                            0.5, index=map_df.index
+                        )
+                    else:
+                        normalized = (
+                            (map_df[value_column] - min_value) / spread
+                        ).clip(0, 1)
+
+                    # Neutral-to-green ramp; color encodes relative raw value.
+                    map_df["point_color"] = normalized.apply(
+                        lambda v: [
+                            int(235 - 175 * v),
+                            int(245 - 65 * v),
+                            int(235 - 175 * v),
+                            190,
+                        ]
+                    )
+
+                    try:
+                        import pydeck as pdk
+
+                        view_state = pdk.ViewState(
+                            latitude=float(map_df["latitude"].median()),
+                            longitude=float(map_df["longitude"].median()),
+                            zoom=3,
+                            pitch=0,
+                        )
+
+                        layer = pdk.Layer(
+                            "ScatterplotLayer",
+                            data=map_df,
+                            get_position="[longitude, latitude]",
+                            get_fill_color="point_color",
+                            get_radius=2200,
+                            radius_min_pixels=2,
+                            radius_max_pixels=7,
+                            pickable=True,
+                            auto_highlight=True,
+                        )
+
+                        deck = pdk.Deck(
+                            layers=[layer],
+                            initial_view_state=view_state,
+                            tooltip={
+                                "html": (
+                                    "<b>Grid cell</b><br/>"
+                                    "Latitude: {latitude}<br/>"
+                                    "Longitude: {longitude}<br/>"
+                                    "Raw value: {" + value_column + "}"
+                                ),
+                                "style": {
+                                    "backgroundColor": "#173f2b",
+                                    "color": "white",
+                                },
+                            },
+                            map_style=None,
+                        )
+                        st.pydeck_chart(deck, width="stretch")
+                    except ImportError:
+                        st.info(
+                            "PyDeck is not installed. Install it with "
+                            "`py -m pip install pydeck`, then restart Streamlit."
+                        )
+                        st.map(
+                            map_df[["latitude", "longitude"]],
+                            latitude="latitude",
+                            longitude="longitude",
+                        )
+
+                    st.markdown("### Inspect grid-cell records")
+                    st.dataframe(
+                        valid_df[
+                            [
+                                "grid_row_from_north",
+                                "grid_column_from_west",
+                                "latitude",
+                                "longitude",
+                                "organic_carbon_raw",
+                                "inorganic_carbon_raw",
+                                "combined_carbon_raw",
+                            ]
+                        ].head(100),
+                        width="stretch",
+                        hide_index=True,
+                    )
+
+                    st.download_button(
+                        "Download complete soil-carbon grid CSV",
+                        data=carbon_df.to_csv(index=False).encode("utf-8"),
+                        file_name="nrsc_soil_carbon_grid.csv",
+                        mime="text/csv",
+                    )
+
+                    with st.expander("Dataset provenance and technical metadata"):
+                        st.write(
+                            "Source: NRSC (2016) Indian Soil Carbon Dataset"
+                        )
+                        st.write(
+                            "Observation period: 1 September 2008 – "
+                            "31 May 2012"
+                        )
+                        st.write("Evidence type: Modelled geospatial dataset")
+                        st.write("Spatial resolution: 5 km × 5 km")
+                        st.write(
+                            "Coordinate reference: Albers Conical Equal Area, "
+                            "WGS84 datum"
+                        )
+                        if metadata:
+                            st.json(metadata)
+                        else:
+                            st.info(
+                                "Metadata JSON not found. The map and CSV "
+                                "can still be explored."
+                            )
+
+        except Exception as error:
+            st.error(f"Unable to load the soil-carbon dataset: {error}")
+            st.exception(error)
+
+
+# ============================================================
+# SOIL PARAMETERS
+# ============================================================
+
+elif page == "Soil Parameters":
+
+    page_heading(
+        "Soil Parameter Explorer",
+        "Understand essential nutrients and soil properties, then explore evidence collected by the web crawler."
+    )
+
+    # Concise educational reference. These are general descriptions, not
+    # measured values or crop-specific fertilizer recommendations.
+    parameter_catalogue = {
+        "Macronutrients": [
+            {"name": "Nitrogen (N)", "role": "Supports leafy and vegetative growth and is a core component of proteins and chlorophyll.", "low": "Older leaves may become pale or yellow and plant growth may be stunted.", "note": "Excess nitrogen can encourage excessive vegetative growth and delay maturity in some crops."},
+            {"name": "Phosphorus (P)", "role": "Supports energy transfer, root development, flowering and seed formation.", "low": "Plants may show slow growth; some crops develop dark green or purplish foliage.", "note": "Availability is strongly affected by soil pH and phosphorus fixation."},
+            {"name": "Potassium (K)", "role": "Helps regulate water balance, enzyme activity, stress tolerance and crop quality.", "low": "Older leaf edges may yellow or scorch; plants can become less resilient to stress.", "note": "High potassium can interfere with magnesium or calcium uptake in some conditions."},
+        ],
+        "Secondary nutrients": [
+            {"name": "Calcium (Ca)", "role": "Important for cell walls, growing points and root development.", "low": "Symptoms often affect young leaves and growing tissues; disorders vary by crop.", "note": "Calcium availability and movement depend on soil conditions and water flow."},
+            {"name": "Magnesium (Mg)", "role": "Central component of chlorophyll and involved in enzyme activation.", "low": "Interveinal yellowing commonly begins on older leaves.", "note": "Excess potassium can contribute to magnesium imbalance."},
+            {"name": "Sulphur (S)", "role": "Required for certain amino acids, proteins and enzyme functions.", "low": "Young leaves may become uniformly pale; symptoms can resemble nitrogen deficiency.", "note": "Interpret alongside crop, soil texture and organic matter."},
+        ],
+        "Micronutrients": [
+            {"name": "Zinc (Zn)", "role": "Supports enzyme activity, growth regulation and internode development.", "low": "Small leaves, shortened internodes and interveinal chlorosis may occur in susceptible crops.", "note": "Availability often decreases in high-pH or calcareous soils."},
+            {"name": "Iron (Fe)", "role": "Needed for chlorophyll formation processes and electron transport.", "low": "Young leaves may show interveinal chlorosis, with veins remaining greener.", "note": "Iron deficiency is often related to soil chemistry and high pH, not simply total iron content."},
+            {"name": "Manganese (Mn)", "role": "Involved in photosynthesis and several enzyme systems.", "low": "Interveinal chlorosis and small necrotic spots can occur, depending on crop.", "note": "Availability can rise in acidic or poorly drained soils."},
+            {"name": "Copper (Cu)", "role": "Supports enzyme activity, lignification and reproductive growth.", "low": "Young leaves may wilt or distort; reproductive development can be affected.", "note": "The margin between deficiency and toxicity can be relatively narrow."},
+            {"name": "Boron (B)", "role": "Important for cell-wall formation, growing points, flowering and reproductive development.", "low": "Growing points may die back; brittle tissues and poor fruit or seed set may occur.", "note": "Boron has a narrow deficiency-to-toxicity range; avoid diagnosis from symptoms alone."},
+            {"name": "Molybdenum (Mo)", "role": "Required by enzymes involved in nitrogen metabolism.", "low": "Can cause nitrogen-metabolism symptoms; legumes may show poor nodulation or nitrogen fixation.", "note": "Availability generally increases as soil pH rises."},
+            {"name": "Chlorine (Cl)", "role": "Involved in plant water relations and photosynthesis; required in small amounts.", "low": "True deficiency is uncommon in most field conditions.", "note": "Excess chloride or salinity can be harmful to sensitive crops."},
+            {"name": "Nickel (Ni)", "role": "Required in trace amounts for the enzyme urease and normal nitrogen metabolism.", "low": "Deficiency is uncommon but can affect seed viability and nitrogen metabolism.", "note": "Routine testing depends on crop and local evidence."},
+        ],
+        "Chemical indicators": [
+            {"name": "Soil pH", "role": "Indicates soil acidity or alkalinity and influences nutrient availability and biological activity.", "low": "Not a nutrient; unusually acidic conditions can restrict roots and alter nutrient availability.", "note": "Always record the test method and soil-to-water or salt ratio."},
+            {"name": "Electrical Conductivity (EC)", "role": "Indicates the concentration of soluble salts in a soil extract or saturation paste.", "low": "Low EC generally indicates fewer soluble salts; it is not itself a deficiency diagnosis.", "note": "EC interpretation depends on extraction method, units and crop salt tolerance."},
+            {"name": "Cation Exchange Capacity (CEC)", "role": "Describes the soil's capacity to retain and exchange positively charged ions.", "low": "Low CEC soils generally retain fewer exchangeable nutrient cations.", "note": "CEC is a soil property, not a direct nutrient concentration."},
+            {"name": "Organic Carbon (SOC)", "role": "A key component of soil organic matter and an indicator used to understand soil condition.", "low": "Low SOC can be associated with weaker aggregation and lower nutrient and water retention.", "note": "Report depth, method, units and whether the value is measured or modelled."},
+        ],
+        "Physical indicators": [
+            {"name": "Soil texture", "role": "Describes the proportions of sand, silt and clay and influences water and nutrient behaviour.", "low": "Not classified as low or high nutrient status.", "note": "Record the classification system and measurement method."},
+            {"name": "Bulk density", "role": "Relates dry soil mass to bulk soil volume and helps assess compaction and porosity.", "low": "Interpretation depends on texture, structure, depth and crop rooting conditions.", "note": "Record units, sampling depth and whether coarse fragments were excluded."},
+            {"name": "Infiltration rate", "role": "Describes how quickly water enters the soil surface.", "low": "Slow infiltration can increase runoff or waterlogging risk.", "note": "Results depend on moisture conditions, method and land management."},
+        ],
+        "Biological indicators": [
+            {"name": "Microbial biomass carbon", "role": "Estimates carbon held in living soil microorganisms and helps describe biological activity.", "low": "A lower value may indicate reduced microbial biomass, but interpretation needs local context.", "note": "Method, season, moisture and sampling depth strongly affect results."},
+            {"name": "Microbial respiration", "role": "Measures carbon dioxide production associated with microbial activity.", "low": "A low rate may reflect limited activity, but can also reflect dry or cold conditions.", "note": "Always retain incubation conditions and method."},
+            {"name": "Earthworms", "role": "Can indicate soil biological activity and contribute to soil structure and organic matter cycling.", "low": "Low counts may reflect disturbance or unsuitable moisture, temperature or soil conditions.", "note": "Counts vary seasonally and with sampling method."},
+        ],
+    }
+
+    category = st.selectbox("Select parameter group", list(parameter_catalogue.keys()))
+    st.markdown(f"### {category}")
+    st.caption("General educational descriptions. They are not laboratory results or fertilizer recommendations.")
+
+    for item in parameter_catalogue[category]:
+        with st.expander(item["name"], expanded=(category == "Macronutrients")):
+            st.markdown(f"**Role / importance**\n\n{item['role']}")
+            st.markdown(f"**Possible low-status symptoms**\n\n{item['low']}")
+            st.markdown(f"**Interpretation note**\n\n{item['note']}")
+
+    st.divider()
+    st.markdown("### Research collected by the web scraper")
+    st.write(
+        "This is where crawler-extracted, source-backed information about each nutrient or soil indicator will appear. "
+        "The dashboard reads the structured output file automatically when it exists."
+    )
+
+    if parameter_knowledge_records:
+        scraped_df = pd.DataFrame(parameter_knowledge_records)
+        if "category" in scraped_df.columns:
+            category_aliases = {
+                "Macronutrients": ["macronutrient", "macro", "primary nutrient"],
+                "Secondary nutrients": ["secondary nutrient", "secondary"],
+                "Micronutrients": ["micronutrient", "micro", "trace element"],
+                "Chemical indicators": ["chemical", "soil chemistry"],
+                "Physical indicators": ["physical", "soil physics"],
+                "Biological indicators": ["biological", "biology", "soil biology"],
+            }
+            terms = category_aliases.get(category, [category.lower()])
+            selected_rows = scraped_df[
+                scraped_df["category"].astype(str).str.lower().apply(
+                    lambda value: any(term in value for term in terms)
+                )
+            ]
+        else:
+            selected_rows = scraped_df
+
+        st.metric("Scraped records in this category", len(selected_rows))
+        display_columns = [
+            c for c in ["parameter", "summary", "role_in_soil_or_plant", "deficiency_symptoms", "excess_or_risk", "units", "method", "source_name", "publication_date", "review_status"]
+            if c in selected_rows.columns
+        ]
+        if not selected_rows.empty:
+            # Group all excerpts for a nutrient into one expandable profile.
+            group_column = "parameter" if "parameter" in selected_rows.columns else None
+            grouped_rows = (
+                selected_rows.groupby(group_column, dropna=False, sort=False)
+                if group_column else [("Extracted soil research", selected_rows)]
+            )
+
+            for parameter_name, nutrient_rows in grouped_rows:
+                heading = str(parameter_name or "Extracted soil research")
+                with st.expander(heading):
+                    for record_number, (_, row) in enumerate(nutrient_rows.iterrows(), start=1):
+                        if len(nutrient_rows) > 1:
+                            st.markdown(f"**Evidence item {record_number}**")
+
+                        for field, label in [
+                            ("summary", "Finding"),
+                            ("role_in_soil_or_plant", "Role / importance"),
+                            ("deficiency_symptoms", "Deficiency information"),
+                            ("excess_or_risk", "Excess / risk information"),
+                            ("units", "Reported units"),
+                            ("method", "Measurement method"),
+                            ("evidence_quote", "Source evidence"),
+                        ]:
+                            value = row.get(field)
+                            if pd.notna(value) and str(value).strip():
+                                if field == "evidence_quote":
+                                    st.markdown(f"**{label}:**")
+                                    st.markdown(format_source_evidence(value))
+                                else:
+                                    st.markdown(f"**{label}:** {value}")
+
+                        source_name = row.get("source_name")
+                        source_url = row.get("source_url")
+                        publication_date = row.get("publication_date")
+                        if pd.notna(source_name) and str(source_name).strip():
+                            st.caption(f"Source: {source_name}")
+                        if pd.notna(publication_date) and str(publication_date).strip():
+                            st.caption(f"Publication date: {publication_date}")
+                        if pd.notna(source_url) and str(source_url).startswith(("http://", "https://")):
+                            st.markdown(f"[Open original source]({source_url})")
+                        if "review_status" in row and pd.notna(row.get("review_status")):
+                            st.caption(f"Review status: {row.get('review_status')}")
+
+                        if record_number < len(nutrient_rows):
+                            st.divider()
+        else:
+            st.info("No scraped records are available for this category yet.")
+
+        with st.expander("View extracted records as a table"):
+            st.dataframe(selected_rows, width="stretch", hide_index=True)
+    else:
+        st.info(
+            "No structured parameter research has been collected yet. "
+            f"Expected crawler output: {PARAMETER_KNOWLEDGE_FILE}"
+        )
+
+    st.markdown("### How the web-scraper connects to this page")
+    st.markdown("""
+    1. Crawl trusted sources such as ICAR, state agricultural universities, soil-testing manuals and peer-reviewed research.
+    2. Extract one structured record per nutrient or indicator, keeping its original source URL, publication date, units and method.
+    3. Save the records to `data/processed/soil_parameter_knowledge.json`.
+    4. Restart or refresh the dashboard; the records will appear above, grouped by parameter category.
+    """)
+    st.warning(
+        "Do not let the scraper turn general descriptions into measured soil values. "
+        "A nutrient concentration must retain its location, sampling depth, unit, test method, date and source."
+    )
+
+
+# ============================================================
+# AGENCY DIRECTORY
+# ============================================================
+
+elif page == "Agency Directory":
+
+    page_heading(
+        "Institutional and Agency Directory",
+        "Research India's soil and agricultural institutions."
+    )
+
+    agency_records = [
+        record for record in knowledge_records
+        if isinstance(record, dict)
+        and record.get("record_type") == "agency_mention"
+    ]
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.metric("Extracted Agency Mentions", len(agency_records))
+
+    with col2:
+        st.metric("Verified Institutional Profiles", "Not yet assessed")
+
+    st.markdown("### Research Categories")
+
+    for category in [
+        "Central Government Departments",
+        "State Government Departments",
+        "ICAR Institutions",
+        "Agricultural Universities",
+        "Research Institutions",
+        "Non-Governmental Organisations",
+        "Other Research Organisations"
+    ]:
+        st.markdown(f"- {category}")
+
+    st.info(
+        "Extracted agency mentions are research candidates, "
+        "not automatically verified institutional profiles."
+    )
+
+
+# ============================================================
+# RESEARCH EXPLORER
+# ============================================================
+
+elif page == "Research Explorer":
+
+    page_heading(
+        "Research Explorer",
+        "Search and inspect the research records currently collected."
+    )
+
+    if knowledge_records:
+
+        df = pd.DataFrame(knowledge_records)
+
+        search = st.text_input(
+            "Search Research Records",
+            placeholder="Search agencies, soil, geography or keywords..."
+        )
+
+        record_type = st.selectbox(
+            "Filter by Record Type",
+            [
+                "All Records",
+                "agency_mention",
+                "soil_health_statement",
+                "geography_mention"
+            ]
+        )
+
+        filtered_df = df.copy()
+
+        if record_type != "All Records" and "record_type" in df.columns:
+            filtered_df = filtered_df[
+                filtered_df["record_type"] == record_type
+            ]
+
+        if search:
+            matches = filtered_df.astype(str).apply(
+                lambda column: column.str.contains(
+                    search,
+                    case=False,
+                    na=False,
+                    regex=False
+                )
+            ).any(axis=1)
+
+            filtered_df = filtered_df[matches]
+
+        st.markdown("### Search Results")
+
+        st.write(f"Matching records: {len(filtered_df)}")
+
+        st.dataframe(
+            filtered_df,
+            width="stretch",
+            hide_index=True
+        )
+
+        st.download_button(
+            "Download Research Records CSV",
+            data=filtered_df.to_csv(index=False).encode("utf-8"),
+            file_name="soil_research_records.csv",
+            mime="text/csv"
+        )
+
+    else:
+        st.warning("No research records found.")
+
+
+# ============================================================
+# DATA SOURCES
+# ============================================================
+
+elif page == "Data Sources":
+
+    page_heading(
+        "National Data Source Registry",
+        "Track websites and publications used for research collection."
+    )
+
+    if source_records:
+
+        df = pd.DataFrame(source_records)
+
+        st.success(
+            f"{len(source_records)} registered sources loaded."
+        )
+
+        st.dataframe(
+            df,
+            width="stretch",
+            hide_index=True
+        )
+
+    else:
+        st.warning("The source registry is empty or unavailable.")
+
+    st.markdown("### Source Collection Principles")
+
+    for principle in [
+        "Preserve original source URLs.",
+        "Record publication and collection dates.",
+        "Retain document and page references.",
+        "Track source reliability and verification.",
+        "Respect website access policies and collection limits.",
+        "Never convert missing measurements into assumed values."
+    ]:
+        st.markdown(f"- {principle}")
+
+
+# ============================================================
+# ABOUT THE PROJECT
+# ============================================================
+
+elif page == "About the Project":
+
+    page_heading(
+        "About Soil Intelligence India",
+        "A national soil research and institutional intelligence initiative."
+    )
+
+    st.markdown("### Vision")
+
+    st.write(
+        "Develop a publicly accessible platform that brings together "
+        "reliable soil-health information and institutional knowledge "
+        "from across India."
+    )
+
+    st.markdown("### Core Use Cases")
+
+    st.markdown("""
+    **1. National Soil Health Mapping**
+
+    India → State → District → Mandal / Block / Taluk → Village
+
+    **2. Nodal Agency Intelligence**
+
+    Research central and state government departments, ICAR institutions,
+    agricultural universities, research bodies and NGOs.
+    """)
+
+    st.markdown("### Data Integrity")
+
+    st.markdown("""
+    - Original source and URL
+    - Publication and collection dates
+    - Geographical resolution
+    - Measurement unit and testing method
+    - Soil depth and context
+    - Supporting evidence and provenance
+
+    Missing information remains missing until reliable evidence
+    becomes available.
+    """)
+
+    st.markdown("### Development Roadmap")
+
+    roadmap = [
+        "National source discovery",
+        "Automated web research and scraping",
+        "Government and research dataset collection",
+        "Soil measurement extraction and validation",
+        "Geographical data integration",
+        "National interactive soil map",
+        "Public platform deployment"
+    ]
+
+    for index, item in enumerate(roadmap, start=1):
+        st.markdown(f"**{index}.** {item}")
+
+
+# ============================================================
+# FOOTER
+# ============================================================
+
+render_html(f"""
+<div class="footer">
+    Soil Intelligence India |
+    National Soil Research Platform |
+    Development Version |
+    {datetime.now().strftime("%d %B %Y")}
+</div>
+""")

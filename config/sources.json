@@ -1,0 +1,694 @@
+{
+    "sources": [
+        {
+            "source_id": "CEEW_SOIL_001",
+            "name": "Council on Energy, Environment and Water",
+            "short_name": "CEEW",
+            "source_type": "research_organisation",
+            "category": [
+                "soil_health",
+                "soil_degradation",
+                "soil_organic_carbon",
+                "government_agencies",
+                "soil_management"
+            ],
+            "url": "https://www.ceew.in/publications/how-can-india-scale-sustainable-soil-practices-and-health-management-system",
+            "country": "India",
+            "priority": "high",
+            "collection_enabled": true,
+            "update_frequency_days": 30,
+            "trust_level": "research_source",
+            "description": "Healthy Soil for a Prosperous India: A Roadmap for Sustainable Soil Management",
+            "collection_method": "web_scraping",
+            "last_checked": "2026-12-10T03:27:47.147993+00:00"
+        },
+        {
+            "source_id": "NBSSLUP_BHOOMI_001",
+            "name": "ICAR National Bureau of Soil Survey and Land Use Planning",
+            "short_name": "NBSS&LUP BHOOMI",
+            "source_type": "government_research_institution",
+            "category": [
+                "soil_maps",
+                "soil_texture",
+                "soil_ph",
+                "soil_organic_carbon",
+                "soil_nutrients",
+                "geospatial_data",
+                "administrative_boundaries"
+            ],
+            "url": "https://bhoomigeoportal-nbsslup.in/",
+            "country": "India",
+            "priority": "critical",
+            "collection_enabled": true,
+            "update_frequency_days": 90,
+            "trust_level": "government_research_source",
+            "description": "National soil geospatial information and thematic layers.",
+            "collection_method": "portal_inspection",
+            "access_status": "to_be_assessed",
+            "data_formats": [],
+            "geographical_coverage": [
+                "India"
+            ],
+            "last_checked": null
+        },
+        {
+            "source_id": "ICFRE_FOREST_SOIL_001",
+            "name": "Indian Council of Forestry Research and Education",
+            "short_name": "ICFRE Forest Soil Health Card",
+            "source_type": "government_research_institution",
+            "category": [
+                "forest_soil_health",
+                "soil_samples",
+                "soil_nutrients",
+                "soil_testing"
+            ],
+            "url": "https://forestsoilhealthcards.icfre.gov.in/",
+            "country": "India",
+            "priority": "high",
+            "collection_enabled": true,
+            "update_frequency_days": 90,
+            "trust_level": "government_research_source",
+            "description": "Forest soil-health cards and forest division soil sample information.",
+            "collection_method": "portal_inspection",
+            "access_status": "public_portal_access_to_be_assessed",
+            "data_formats": [],
+            "geographical_coverage": [
+                "India"
+            ],
+            "last_checked": null
+        },
+        {
+            "source_id": "NRSC_BHUVAN_001",
+            "name": "National Remote Sensing Centre",
+            "short_name": "ISRO Bhuvan",
+            "source_type": "government_geospatial_portal",
+            "category": [
+                "soil_maps",
+                "geospatial_data",
+                "land_resources",
+                "soil_erosion",
+                "administrative_boundaries"
+            ],
+            "url": "https://bhuvan.nrsc.gov.in/bhuvan_links.html",
+            "country": "India",
+            "priority": "high",
+            "collection_enabled": true,
+            "update_frequency_days": 90,
+            "trust_level": "government_source",
+            "description": "Indian geoportal providing thematic maps and geospatial services.",
+            "collection_method": "portal_inspection",
+            "access_status": "terms_and_permissions_to_be_assessed",
+            "data_formats": [
+                "OGC services"
+            ],
+            "geographical_coverage": [
+                "India"
+            ],
+            "last_checked": null
+        },
+        {
+            "source_id": "NRSC_THEMATIC_001",
+            "name": "National Remote Sensing Centre Thematic Maps",
+            "short_name": "NRSC Thematic Maps",
+            "source_type": "government_geospatial_dataset",
+            "category": [
+                "soil_erosion",
+                "salt_affected_soils",
+                "waterlogging",
+                "land_degradation",
+                "geospatial_data"
+            ],
+            "url": "https://www.nrsc.gov.in/nrscnew/Dataproducts_Thematic_overview.php?lang_code=en",
+            "country": "India",
+            "priority": "high",
+            "collection_enabled": true,
+            "update_frequency_days": 180,
+            "trust_level": "government_source",
+            "description": "NRSC thematic map products and geospatial services.",
+            "collection_method": "portal_inspection",
+            "access_status": "terms_and_permissions_to_be_assessed",
+            "data_formats": [
+                "OGC services"
+            ],
+            "geographical_coverage": [
+                "India"
+            ],
+            "last_checked": null
+        },
+        {
+            "source_id": "DATA_GOV_IN_001",
+            "name": "Open Government Data Platform India",
+            "short_name": "data.gov.in",
+            "source_type": "government_open_data_portal",
+            "category": [
+                "government_datasets",
+                "soil_health",
+                "agriculture",
+                "environment",
+                "geography"
+            ],
+            "url": "https://data.gov.in/",
+            "country": "India",
+            "priority": "high",
+            "collection_enabled": true,
+            "update_frequency_days": 30,
+            "trust_level": "government_source",
+            "description": "Government datasets and web services/API catalogue.",
+            "collection_method": "portal_inspection",
+            "access_status": "public_portal_access_to_be_assessed",
+            "data_formats": [
+                "CSV",
+                "JSON",
+                "API"
+            ],
+            "geographical_coverage": [
+                "India"
+            ],
+            "last_checked": null
+        },
+        {
+            "source_id": "ICAR_KNOWLEDGE_001",
+            "name": "Indian Council of Agricultural Research",
+            "short_name": "ICAR Knowledge Resources",
+            "source_type": "government_research_institution",
+            "category": [
+                "soil_research",
+                "agricultural_research",
+                "publications",
+                "research_institutions"
+            ],
+            "url": "https://icar.org.in/en/knowledge-resources-2",
+            "country": "India",
+            "priority": "high",
+            "collection_enabled": true,
+            "update_frequency_days": 90,
+            "trust_level": "government_research_source",
+            "description": "ICAR publications, journals, books, reports and digital resources.",
+            "collection_method": "portal_inspection",
+            "access_status": "public_portal_access_to_be_assessed",
+            "data_formats": [
+                "HTML",
+                "PDF"
+            ],
+            "geographical_coverage": [
+                "India"
+            ],
+            "last_checked": null
+        },
+        {
+            "source_id": "ICFRE_PUBLIC_CARDS_001",
+            "name": "ICFRE Forest Soil Health Card Public Portal",
+            "short_name": "ICFRE Forest Soil Cards",
+            "source_type": "government_data_portal",
+            "category": [
+                "soil_health",
+                "forest_soils",
+                "soil_measurements"
+            ],
+            "url": "https://forestsoilhealthcards.icfre.gov.in/LoginRedirect?action=HealthCardPublic",
+            "country": "India",
+            "priority": "high",
+            "collection_enabled": false,
+            "update_frequency_days": 90,
+            "trust_level": "government_source",
+            "description": "Public lookup portal for forest soil health cards. State and forest-division-based access to soil health information.",
+            "collection_method": "manual_portal_review",
+            "evidence_type": "measurement_portal",
+            "parameters": [
+                "12 soil health parameters; individual parameter names require portal verification"
+            ],
+            "geographic_resolution": "State and forest division; sampling-site level where displayed",
+            "observation_period": "Not yet established",
+            "data_access_status": "Public lookup page identified; bulk raw-data access not verified",
+            "access_method": "Public web portal",
+            "download_verified": false,
+            "policy_review": "Required before automated collection",
+            "registered_at": "2026-12-11T11:21:59.144221+00:00"
+        },
+        {
+            "source_id": "ICFRE_PORTAL_INDEX_001",
+            "name": "ICFRE Forest Soil Health Card Portal",
+            "short_name": "ICFRE Forest Soil Portal",
+            "source_type": "government_data_portal",
+            "category": [
+                "forest_soils",
+                "soil_sampling",
+                "soil_health"
+            ],
+            "url": "https://forestsoilhealthcards.icfre.gov.in/index.jsp",
+            "country": "India",
+            "priority": "high",
+            "collection_enabled": false,
+            "update_frequency_days": 90,
+            "trust_level": "government_source",
+            "description": "Portal information about forest soil health card activities, sampling coverage and participating institutions.",
+            "collection_method": "manual_portal_review",
+            "evidence_type": "measurement_portal",
+            "parameters": [
+                "Soil health parameters; exact list to be verified"
+            ],
+            "geographic_resolution": "State, forest division and sampling site",
+            "observation_period": "Not yet established",
+            "data_access_status": "Portal page identified; underlying records not yet extracted",
+            "access_method": "Web portal",
+            "download_verified": false,
+            "policy_review": "Required before automated collection",
+            "registered_at": "2026-12-11T11:21:59.144221+00:00"
+        },
+        {
+            "source_id": "NRSC_SOILS_OVERVIEW_001",
+            "name": "NRSC Soil Applications Overview",
+            "short_name": "NRSC Soil Overview",
+            "source_type": "government_research_portal",
+            "category": [
+                "soil_mapping",
+                "soil_properties",
+                "geospatial_data"
+            ],
+            "url": "https://www.nrsc.gov.in/nrscnew/Apps_Soils_Overview.php",
+            "country": "India",
+            "priority": "high",
+            "collection_enabled": false,
+            "update_frequency_days": 180,
+            "trust_level": "government_source",
+            "description": "NRSC information on soil mapping, soil carbon dynamics and selected high-resolution soil mapping projects.",
+            "collection_method": "manual_resource_review",
+            "evidence_type": "geospatial_dataset",
+            "parameters": [
+                "Soil properties",
+                "Soil carbon",
+                "Salt-affected soils",
+                "Waterlogging",
+                "Soil erosion"
+            ],
+            "geographic_resolution": "Selected project areas; mapping scales vary",
+            "observation_period": "Project-specific; to be verified for each dataset",
+            "data_access_status": "Dataset descriptions identified; individual data access to be verified",
+            "access_method": "NRSC website and linked geospatial services",
+            "download_verified": false,
+            "policy_review": "Required before automated collection",
+            "registered_at": "2026-12-11T11:21:59.144221+00:00"
+        },
+        {
+            "source_id": "NRSC_SOIL_APPS_001",
+            "name": "NRSC Soil Applications and Soil Health Mapping",
+            "short_name": "NRSC Soil Applications",
+            "source_type": "government_research_portal",
+            "category": [
+                "soil_health",
+                "soil_mapping",
+                "nutrient_mapping"
+            ],
+            "url": "https://www.nrsc.gov.in/nrscnew/Apps_Soils_Apps.php?lang_code=en",
+            "country": "India",
+            "priority": "high",
+            "collection_enabled": false,
+            "update_frequency_days": 180,
+            "trust_level": "government_source",
+            "description": "Information on soil health mapping, land degradation mapping and nutrient maps developed through NRSC projects.",
+            "collection_method": "manual_resource_review",
+            "evidence_type": "geospatial_dataset",
+            "parameters": [
+                "Nutrients",
+                "Soil degradation",
+                "Salt-affected soils",
+                "Waterlogging"
+            ],
+            "geographic_resolution": "District and project-area products; varies by dataset",
+            "observation_period": "Multiple project cycles; individual dates must be captured",
+            "data_access_status": "Project descriptions available; downloadable datasets not yet verified",
+            "access_method": "NRSC website and linked portals",
+            "download_verified": false,
+            "policy_review": "Required before automated collection",
+            "registered_at": "2026-12-11T11:21:59.144221+00:00"
+        },
+        {
+            "source_id": "NRSC_SOIL_SENSORS_001",
+            "name": "NRSC Soil Mapping Sensors and Methodology",
+            "short_name": "NRSC Soil Sensors",
+            "source_type": "government_research_portal",
+            "category": [
+                "soil_remote_sensing",
+                "soil_mapping",
+                "soil_properties"
+            ],
+            "url": "https://www.nrsc.gov.in/nrscnew/Apps_Soils_Sensors.php",
+            "country": "India",
+            "priority": "medium",
+            "collection_enabled": false,
+            "update_frequency_days": 180,
+            "trust_level": "government_source",
+            "description": "Information on satellite and remote-sensing inputs used in soil mapping and soil-property estimation.",
+            "collection_method": "manual_resource_review",
+            "evidence_type": "methodology",
+            "parameters": [
+                "Soil texture",
+                "Organic carbon",
+                "Inorganic carbon",
+                "Bulk density",
+                "Nutrient status"
+            ],
+            "geographic_resolution": "Mapping scales vary from approximately 1:250,000 to 1:12,500 in described projects",
+            "observation_period": "Project-specific",
+            "data_access_status": "Methodology page identified; underlying datasets to be located",
+            "access_method": "NRSC website",
+            "download_verified": false,
+            "policy_review": "Required before automated collection",
+            "registered_at": "2026-12-11T11:21:59.144221+00:00"
+        },
+        {
+            "source_id": "NRSC_INDIAN_SOIL_DATASETS_001",
+            "name": "NRSC Indian Soil Datasets",
+            "short_name": "Indian Soil Datasets",
+            "source_type": "government_geospatial_dataset",
+            "category": [
+                "soil_carbon",
+                "soil_depth",
+                "soil_texture",
+                "geospatial_data"
+            ],
+            "url": "https://www.nrsc.gov.in/nrscnew/Apps_Earth_terre_More.php?lang_code=en",
+            "country": "India",
+            "priority": "high",
+            "collection_enabled": false,
+            "update_frequency_days": 365,
+            "trust_level": "government_source",
+            "description": "NRSC-described national soil products including soil depth, texture and soil carbon density grids.",
+            "collection_method": "manual_dataset_review",
+            "evidence_type": "geospatial_dataset",
+            "parameters": [
+                "Soil depth",
+                "Soil texture",
+                "Mean soil carbon density"
+            ],
+            "geographic_resolution": "National gridded products; some described at approximately 5 km resolution",
+            "observation_period": "Product-specific historical reference years",
+            "data_access_status": "Dataset descriptions identified; direct downloads and service endpoints require verification",
+            "access_method": "NRSC and Bhuvan-linked resources",
+            "download_verified": false,
+            "policy_review": "Required before automated collection",
+            "registered_at": "2026-12-11T11:21:59.144221+00:00"
+        },
+        {
+            "source_id": "BHUVAN_KYR_001",
+            "name": "Bhuvan Know Your Resources",
+            "short_name": "Bhuvan KYR",
+            "source_type": "government_geospatial_portal",
+            "category": [
+                "soil_maps",
+                "land_resources",
+                "geospatial_data"
+            ],
+            "url": "https://bhuvanlite.nrsc.gov.in/kyrdemo/",
+            "country": "India",
+            "priority": "high",
+            "collection_enabled": false,
+            "update_frequency_days": 180,
+            "trust_level": "government_source",
+            "description": "Bhuvan guide to natural-resource layers and thematic applications, including soil maps and land-degradation resources.",
+            "collection_method": "manual_resource_review",
+            "evidence_type": "geospatial_catalogue",
+            "parameters": [
+                "Soil map layers; individual layer attributes require verification"
+            ],
+            "geographic_resolution": "Layer-dependent",
+            "observation_period": "Layer-dependent",
+            "data_access_status": "Resource guide identified; individual layer access must be checked",
+            "access_method": "Bhuvan web applications and map services",
+            "download_verified": false,
+            "policy_review": "Required before automated collection",
+            "registered_at": "2026-12-11T11:21:59.144221+00:00"
+        },
+        {
+            "source_id": "BHUVAN_NBSSLUP_SOILMAP_001",
+            "name": "Bhuvan NBSS&LUP Soil Map Application",
+            "short_name": "Bhuvan Soil Maps",
+            "source_type": "government_geospatial_portal",
+            "category": [
+                "soil_maps",
+                "soil_classification",
+                "geospatial_data"
+            ],
+            "url": "https://bhuvan-app1.nrsc.gov.in/jsa/",
+            "country": "India",
+            "priority": "high",
+            "collection_enabled": false,
+            "update_frequency_days": 180,
+            "trust_level": "government_source",
+            "description": "Bhuvan soil-map application referenced by the NRSC Know Your Resources guide.",
+            "collection_method": "manual_resource_review",
+            "evidence_type": "geospatial_dataset",
+            "parameters": [
+                "Soil map attributes to be verified from application layers"
+            ],
+            "geographic_resolution": "Layer-dependent",
+            "observation_period": "Not yet established",
+            "data_access_status": "Application URL identified; layer access and download not verified",
+            "access_method": "Bhuvan map application",
+            "download_verified": false,
+            "policy_review": "Required before automated collection",
+            "registered_at": "2026-12-11T11:21:59.144221+00:00"
+        },
+        {
+            "source_id": "ICAR_ANNUAL_REPORT_2025_26_001",
+            "name": "ICAR Annual Report 2025-26",
+            "short_name": "ICAR Annual Report",
+            "source_type": "government_research_publication",
+            "category": [
+                "soil_spectral_library",
+                "soil_research",
+                "soil_properties"
+            ],
+            "url": "https://www.icar.gov.in/sites/default/files/2026-11/ICAR%20Annual%20Report%202025-26%20English.pdf",
+            "country": "India",
+            "priority": "high",
+            "collection_enabled": false,
+            "update_frequency_days": 365,
+            "trust_level": "government_source",
+            "description": "ICAR annual report containing evidence about national soil research initiatives, including the National Soil Spectral Library.",
+            "collection_method": "pdf_extraction",
+            "evidence_type": "research_evidence",
+            "parameters": [
+                "Vis-NIR spectra",
+                "MIR spectra",
+                "Soil properties referenced in the report"
+            ],
+            "geographic_resolution": "National research resource; individual sample locations require verification",
+            "observation_period": "Report year 2025-26",
+            "data_access_status": "Report URL identified; direct spectral-library portal endpoint not yet verified",
+            "access_method": "PDF publication",
+            "download_verified": false,
+            "policy_review": "Review publication and linked resources before extraction",
+            "registered_at": "2026-12-11T11:21:59.144221+00:00"
+        },
+        {
+            "source_id": "SHC_OFFICIAL_PORTAL_001",
+            "name": "Soil Health Card Portal",
+            "short_name": "Government Soil Health Card",
+            "source_type": "government_data_portal",
+            "category": [
+                "soil_health",
+                "soil_measurements",
+                "soil_nutrients",
+                "soil_testing",
+                "agriculture"
+            ],
+            "url": "https://soilhealth.dac.gov.in/",
+            "country": "India",
+            "priority": "critical",
+            "collection_enabled": false,
+            "update_frequency_days": 90,
+            "trust_level": "government_source",
+            "description": "Ministry of Agriculture and Farmers Welfare Soil Health Card portal. Potential source of soil sample and nutrient information; bulk export/API and permitted access method have not been verified.",
+            "collection_method": "authorised_export_or_api_only",
+            "evidence_type": "measurement_portal",
+            "parameters": [
+                "pH",
+                "Electrical Conductivity",
+                "Organic Carbon",
+                "Nitrogen",
+                "Phosphorus",
+                "Potassium",
+                "Sulphur",
+                "Zinc",
+                "Boron",
+                "Iron",
+                "Manganese",
+                "Copper"
+            ],
+            "geographic_resolution": "Soil sample / location as exposed by authorised records",
+            "observation_period": "Record-specific; to be captured per observation",
+            "data_access_status": "Portal identified; bulk access not verified",
+            "access_method": "Official portal; request authorised bulk export/API",
+            "policy_url": "https://support.soilhealth.dac.gov.in/privacy-policy/",
+            "policy_review": "Required. Published portal policy prohibits robot/spider/automatic access; do not scrape. Use only an authorised export or API.",
+            "download_verified": false,
+            "registered_at": "2026-12-13T10:33:07.785131+00:00"
+        },
+        {
+            "source_id": "DATAFUL_AP_SOIL_HEALTH_001",
+            "name": "Soil Health Data: District and Village wise Soil Health Information for Andhra Pradesh",
+            "short_name": "Dataful AP Soil Health Dataset",
+            "source_type": "third_party_dataset_catalogue",
+            "category": [
+                "soil_health",
+                "soil_measurements",
+                "soil_nutrients",
+                "village_level_data",
+                "geospatial_data"
+            ],
+            "url": "https://dataful.in/datasets/24060/",
+            "country": "India",
+            "priority": "high",
+            "collection_enabled": false,
+            "update_frequency_days": 365,
+            "trust_level": "third_party_catalogue_requires_source_verification",
+            "description": "Dataful catalogue entry attributed to the Ministry of Agriculture and Farmers Welfare. Catalogue reports 991,074 rows and 22 columns, with fiscal year, district, village, coordinates and soil parameters. This is a discovery lead, not yet an imported or independently verified government source file.",
+            "collection_method": "manual_access_and_provenance_review",
+            "evidence_type": "candidate_sample_measurements",
+            "parameters": [
+                "Nitrogen",
+                "Phosphorus",
+                "Potassium",
+                "Sulphur",
+                "Organic Carbon",
+                "pH",
+                "Electrical Conductivity",
+                "Boron",
+                "Iron",
+                "Zinc",
+                "Copper",
+                "Manganese"
+            ],
+            "geographic_resolution": "Catalogue claims village and sampling-point coordinates",
+            "observation_period": [
+                "2015-17",
+                "2017-19",
+                "2019-21",
+                "2023-24",
+                "2024-25",
+                "2025-26"
+            ],
+            "data_access_status": "Catalogue page accessible; dataset marked Exclusive. Download entitlement, licence and original Ministry file provenance must be verified.",
+            "access_method": "Dataful dataset page; obtain authorised download and provenance",
+            "download_verified": false,
+            "policy_review": "Required before download, redistribution or automated collection",
+            "catalogue_metadata": {
+                "reported_rows": 991074,
+                "reported_columns": 22,
+                "reported_last_updated": "2026-10-27",
+                "attributed_organisation": "Ministry of Agriculture and Farmers Welfare"
+            },
+            "registered_at": "2026-12-13T10:33:07.785171+00:00"
+        },
+        {
+            "source_id": "SHC_DASHBOARD_001",
+            "name": "Soil Health Card Official Dashboard",
+            "short_name": "SHC Dashboard",
+            "source_type": "government_dashboard",
+            "category": [
+                "soil_health",
+                "soil_statistics",
+                "agriculture"
+            ],
+            "url": "https://soilhealth.dac.gov.in/dashboard",
+            "country": "India",
+            "priority": "high",
+            "collection_enabled": false,
+            "update_frequency_days": 90,
+            "trust_level": "government_source",
+            "description": "Official SHC dashboard; statistics, filters, definitions and exports must be inspected before use.",
+            "collection_method": "manual_review_or_authorised_export_only",
+            "evidence_type": "dashboard_statistics",
+            "geographic_resolution": "To be verified",
+            "observation_period": "To be verified",
+            "data_access_status": "URL registered; content and export/API access not verified",
+            "access_method": "Manual review; authorised export/API only",
+            "download_verified": false,
+            "policy_review": "Required before automated access or reuse",
+            "registered_at": "2026-12-15T10:22:56.365002+00:00"
+        },
+        {
+            "source_id": "SHC_SCHOOL_LIBRARY_001",
+            "name": "Soil Health Card School Library",
+            "short_name": "SHC School Library",
+            "source_type": "government_educational_resource",
+            "category": [
+                "soil_education",
+                "soil_health",
+                "learning_resources"
+            ],
+            "url": "https://soilhealth.dac.gov.in/SchoolLibrary",
+            "country": "India",
+            "priority": "medium",
+            "collection_enabled": false,
+            "update_frequency_days": 180,
+            "trust_level": "government_source",
+            "description": "Official SHC School Library; resource titles, formats, authorship and reuse permissions require inspection.",
+            "collection_method": "manual_resource_review",
+            "evidence_type": "educational_material",
+            "geographic_resolution": "India-wide educational resource",
+            "observation_period": "Not applicable; publication dates to be captured per item",
+            "data_access_status": "URL registered; library contents not verified",
+            "access_method": "Manual review of public resources",
+            "download_verified": false,
+            "policy_review": "Check copyright and reuse terms for each item",
+            "registered_at": "2026-12-15T10:22:56.365002+00:00"
+        },
+        {
+            "source_id": "SHC_CARD_REFERENCE_IMAGE_001",
+            "name": "Official Soil Health Card Reference Image",
+            "short_name": "SHC Card Image",
+            "source_type": "government_reference_image",
+            "category": [
+                "soil_health_card",
+                "reference_image",
+                "soil_education"
+            ],
+            "url": "https://soilhealth.dac.gov.in/files/images/shccard.jpeg",
+            "country": "India",
+            "priority": "medium",
+            "collection_enabled": false,
+            "update_frequency_days": 365,
+            "trust_level": "government_source",
+            "description": "Official SHC image for visual reference; verify contents, attribution and reuse permission before publishing.",
+            "collection_method": "manual_image_review",
+            "evidence_type": "reference_image",
+            "geographic_resolution": "Not applicable",
+            "observation_period": "Not applicable",
+            "data_access_status": "Image URL registered; file and reuse rights not verified",
+            "access_method": "Direct public image URL, subject to access and reuse terms",
+            "download_verified": false,
+            "policy_review": "Check copyright and reuse terms before redistribution",
+            "registered_at": "2026-12-15T10:22:56.365002+00:00"
+        },
+        {
+            "source_id": "SHC_LEGACY_MAP_TELANGANA_CYCLE_II_001",
+            "name": "Soil Health Card Legacy Map - Telangana Cycle II",
+            "short_name": "Telangana Cycle II Legacy Map",
+            "source_type": "government_legacy_soil_map",
+            "category": [
+                "soil_mapping",
+                "soil_nutrients",
+                "historical_soil_data",
+                "geospatial_data"
+            ],
+            "url": "https://soilhealth.dac.gov.in/legacy-maps/Cycle_II/TELANGANA/36?view=STATE",
+            "country": "India",
+            "priority": "high",
+            "collection_enabled": false,
+            "update_frequency_days": 365,
+            "trust_level": "government_source",
+            "description": "Official Telangana Cycle II legacy map; layers, legend, nutrient classes, resolution, survey period and export availability require inspection.",
+            "collection_method": "manual_map_review_or_authorised_export_only",
+            "evidence_type": "historical_geospatial_classification",
+            "geographic_resolution": "State map view; underlying resolution to be verified",
+            "observation_period": "Cycle II; exact survey period to be verified",
+            "data_access_status": "URL registered; map layers and export not verified",
+            "access_method": "Manual map review; authorised GIS export/API only",
+            "download_verified": false,
+            "policy_review": "Required before automated access, extraction or redistribution",
+            "registered_at": "2026-12-15T10:22:56.365002+00:00"
+        }
+    ]
+}
