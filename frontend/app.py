@@ -1423,6 +1423,22 @@ elif page == "Soil Carbon Explorer":
         "Explore the processed 5 km national soil-carbon raster grid."
     )
 
+    st.markdown("### Official NRSC Soil Map")
+    st.write(
+        "View the official Indian Soil Datasets on ISRO-NRSC's Bhuvan geoportal. "
+        "The national product includes soil depth, soil texture and mean soil-carbon "
+        "density layers at approximately 5 km grid resolution."
+    )
+    st.link_button(
+        "Open Interactive NRSC / Bhuvan Soil Map",
+        "https://bhuvan-app3.nrsc.gov.in/data/download/index.php?c=p&g=TS&p=isd&s=NICES",
+        use_container_width=True
+    )
+    st.caption(
+        "The interactive map is hosted by NRSC. It opens on the official Bhuvan portal; "
+        "it is not a village-level laboratory soil test map."
+    )
+
     st.markdown("### Official NRSC Data Resources")
     st.caption(
         "Access the original soil-carbon datasets, product catalogue "
