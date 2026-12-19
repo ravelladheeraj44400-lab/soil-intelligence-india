@@ -1423,6 +1423,37 @@ elif page == "Soil Carbon Explorer":
         "Explore the processed 5 km national soil-carbon raster grid."
     )
 
+    st.markdown("### Official NRSC Data Resources")
+    st.caption(
+        "Access the original soil-carbon datasets, product catalogue "
+        "and technical documentation."
+    )
+
+    c1, c2, c3 = st.columns(3)
+
+    with c1:
+        st.link_button(
+            "NRSC Soil Datasets",
+            "https://www.nrsc.gov.in/nrscnew/Apps_Earth_terre_More.php?lang_code=en",
+            use_container_width=True
+        )
+
+    with c2:
+        st.link_button(
+            "NICES Product Catalogue",
+            "https://nices.nrsc.gov.in/products/terrestrial.php",
+            use_container_width=True
+        )
+
+    with c3:
+        st.link_button(
+            "Technical Report (PDF)",
+            "https://www.nrsc.gov.in/sites/default/files/pdf/landproducts/soil_nices.pdf",
+            use_container_width=True
+        )
+
+    st.divider()
+
     if not SOIL_CARBON_CSV.exists():
         st.warning(
             "The processed soil-carbon CSV was not found. "
