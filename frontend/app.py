@@ -1,4 +1,4 @@
-
+﻿
 import json
 import sqlite3
 import textwrap
@@ -40,7 +40,7 @@ TELANGANA_ATLAS_DB = (
 
 st.set_page_config(
     page_title="Soil Intelligence India",
-    page_icon="🌱",
+    page_icon="ðŸŒ±",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -723,7 +723,7 @@ def page_heading(title, description):
 # SIDEBAR
 # ============================================================
 
-st.sidebar.markdown("# 🌱 Soil Intelligence")
+st.sidebar.markdown("# ðŸŒ± Soil Intelligence")
 st.sidebar.caption("INDIA | NATIONAL SOIL RESEARCH PLATFORM")
 st.sidebar.divider()
 
@@ -809,21 +809,21 @@ if page == "National Dashboard":
 
     with col1:
         info_card(
-            "🗺️ National Soil Health Map",
+            "ðŸ—ºï¸ National Soil Health Map",
             "Explore soil information across states, districts, "
             "blocks, mandals and villages."
         )
 
     with col2:
         info_card(
-            "🧪 Soil Parameters",
+            "ðŸ§ª Soil Parameters",
             "Study nutrients, chemical properties, physical "
             "indicators and biological properties."
         )
 
     with col3:
         info_card(
-            "🏛️ Agency Intelligence",
+            "ðŸ›ï¸ Agency Intelligence",
             "Discover government departments, ICAR institutions, "
             "universities, research bodies and NGOs."
         )
@@ -832,21 +832,21 @@ if page == "National Dashboard":
 
     with col1:
         info_card(
-            "📚 Research Explorer",
+            "ðŸ“š Research Explorer",
             "Search reports, publications, research findings "
             "and scientific evidence."
         )
 
     with col2:
         info_card(
-            "🔗 Source Registry",
+            "ðŸ”— Source Registry",
             "Track original URLs, collection dates, source "
             "reliability and provenance."
         )
 
     with col3:
         info_card(
-            "📊 Data Intelligence",
+            "ðŸ“Š Data Intelligence",
             "Build a structured national database of available "
             "soil-health observations."
         )
@@ -876,16 +876,16 @@ if page == "National Dashboard":
 elif page == "Soil Health Map":
 
     page_heading(
-        "National Soil Health Map",
-        "Browse India's LGD administrative village directory and explore available soil datasets."
+        "Soil Health Map",
+        "Browse the connected administrative village directory and explore available soil datasets."
     )
 
     if lgd_df.empty:
-        st.error("The national LGD directory could not be loaded.")
+        st.error("The connected LGD village directory could not be loaded.")
         st.caption(f"Expected database: {LGD_DB}")
         st.caption("Check that lgd_villages.sqlite is present in data/processed/national_geography.")
     else:
-        st.success(f"National LGD directory connected: {len(lgd_df):,} unique village codes | Source: {lgd_source}")
+        st.success(f"Andhra Pradesh LGD directory connected: {len(lgd_df):,} unique village codes | Source: {lgd_source}")
 
         m1, m2, m3, m4 = st.columns(4)
         m1.metric("States / UTs", f"{lgd_df['state_name'].replace('', pd.NA).nunique():,}")
@@ -944,7 +944,7 @@ elif page == "Soil Health Map":
             "This is an administrative village directory, not a boundary map. "
             "The LGD records do not contain village polygon coordinates. "
             "Soil-carbon observations are available separately in the NRSC Soil Carbon Explorer "
-            "at 5 km × 5 km grid resolution; they must not be presented as measured village-level values."
+            "at 5 km Ã— 5 km grid resolution; they must not be presented as measured village-level values."
         )
         st.warning(
             "The raw LGD API download contains repeated village codes with conflicting "
@@ -958,10 +958,10 @@ elif page == "Soil Health Map":
 
     # ========================================================
     # TELANGANA_SOIL_ATLAS_INTEGRATION_V1
-    # TELANGANA SOIL ATLAS — KHAMMAM (SEPARATE DATA LAYER)
+    # TELANGANA SOIL ATLAS â€” KHAMMAM (SEPARATE DATA LAYER)
     # ========================================================
     st.divider()
-    st.markdown("### Telangana Soil Atlas — Khammam")
+    st.markdown("### Telangana Soil Atlas â€” Khammam")
     st.caption(
         "Polygon-level soil and land-characteristic mapping. "
         "This downloaded layer covers Khammam district only; it is not a Telangana-wide layer."
@@ -979,8 +979,8 @@ elif page == "Soil Health Map":
         a4.metric("Village names", f"{len(atlas_meta['villages']):,}")
 
         st.info(
-            "Coverage is Khammam district: five district–mandal combinations "
-            "and 57 district–mandal–village name combinations in the validated download. "
+            "Coverage is Khammam district: five districtâ€“mandal combinations "
+            "and 57 districtâ€“mandalâ€“village name combinations in the validated download. "
             "Feature counts are not village counts or land-area totals."
         )
 
@@ -1154,7 +1154,7 @@ elif page == "Soil Intelligence Search":
     with p6:
         year_filter = st.selectbox(
             "Collection / survey year",
-            ["Any available year", "2025–2026", "2023–2025", "2020–2023", "Before 2020"],
+            ["Any available year", "2025â€“2026", "2023â€“2025", "2020â€“2023", "Before 2020"],
             key="sis_year"
         )
 
@@ -1301,11 +1301,11 @@ elif page == "Soil Intelligence Search":
                     )]
                 if year_filter != "Any available year" and "sample_date" in result.columns:
                     years = pd.to_datetime(result["sample_date"], errors="coerce").dt.year
-                    if year_filter == "2025–2026":
+                    if year_filter == "2025â€“2026":
                         result = result[years.between(2025, 2026)]
-                    elif year_filter == "2023–2025":
+                    elif year_filter == "2023â€“2025":
                         result = result[years.between(2023, 2025)]
-                    elif year_filter == "2020–2023":
+                    elif year_filter == "2020â€“2023":
                         result = result[years.between(2020, 2023)]
                     else:
                         result = result[years < 2020]
@@ -1345,8 +1345,8 @@ elif page == "Soil Intelligence Search":
                     b.metric("Minimum raw value", f"{vals.min():.4f}")
                     c.metric("Maximum raw value", f"{vals.max():.4f}")
                     st.caption(
-                        "NRSC 2016 modelled dataset; reference period 2008–2012; "
-                        "5 km × 5 km resolution. Values are raw source values because unit/scaling clarification is pending."
+                        "NRSC 2016 modelled dataset; reference period 2008â€“2012; "
+                        "5 km Ã— 5 km resolution. Values are raw source values because unit/scaling clarification is pending."
                     )
             except Exception as exc:
                 st.warning(f"NRSC grid could not be searched: {exc}")
@@ -1380,11 +1380,11 @@ elif page == "Soil Intelligence Search":
                         research = research[research["district_name"].astype(str).str.casefold() == selected_district.casefold()]
                 if year_filter != "Any available year" and "publication_date" in research.columns:
                     dates = pd.to_datetime(research["publication_date"], errors="coerce")
-                    if year_filter == "2025–2026":
+                    if year_filter == "2025â€“2026":
                         research = research[dates.dt.year.between(2025, 2026)]
-                    elif year_filter == "2023–2025":
+                    elif year_filter == "2023â€“2025":
                         research = research[dates.dt.year.between(2023, 2025)]
-                    elif year_filter == "2020–2023":
+                    elif year_filter == "2020â€“2023":
                         research = research[dates.dt.year.between(2020, 2023)]
                     else:
                         research = research[dates.dt.year < 2020]
@@ -1393,7 +1393,7 @@ elif page == "Soil Intelligence Search":
                     for _, record in research.iterrows():
                         heading = str(record.get("parameter") or "Research evidence")
                         source = str(record.get("source_name") or "Source not specified")
-                        with st.expander(f"{heading} — {source}"):
+                        with st.expander(f"{heading} â€” {source}"):
                             quote = record.get("evidence_quote")
                             if pd.notna(quote) and str(quote).strip():
                                 st.markdown(format_source_evidence(quote))
@@ -1450,9 +1450,9 @@ elif page == "Soil Carbon Explorer":
                 )
             else:
                 layer_options = {
-                    "Organic carbon — raw source values": "organic_carbon_raw",
-                    "Inorganic carbon — raw source values": "inorganic_carbon_raw",
-                    "Combined organic + inorganic — raw sum": "combined_carbon_raw",
+                    "Organic carbon â€” raw source values": "organic_carbon_raw",
+                    "Inorganic carbon â€” raw source values": "inorganic_carbon_raw",
+                    "Combined organic + inorganic â€” raw sum": "combined_carbon_raw",
                 }
 
                 selected_label = st.selectbox(
@@ -1487,14 +1487,14 @@ elif page == "Soil Carbon Explorer":
 
                     st.caption(
                         f"Median raw value: {median_value:.4f} | "
-                        "Grid resolution: 5 km × 5 km"
+                        "Grid resolution: 5 km Ã— 5 km"
                     )
 
                     st.warning(
                         "Values are displayed as raw source values. "
                         "The NRSC XML and accompanying XLSX specification "
                         "describe units inconsistently. Do not interpret "
-                        "these values as confirmed kg/m² until NRSC clarifies "
+                        "these values as confirmed kg/mÂ² until NRSC clarifies "
                         "the unit and scaling. The combined layer is an "
                         "arithmetic sum of raw values, not a verified "
                         "physical carbon-density product."
@@ -1615,11 +1615,11 @@ elif page == "Soil Carbon Explorer":
                             "Source: NRSC (2016) Indian Soil Carbon Dataset"
                         )
                         st.write(
-                            "Observation period: 1 September 2008 – "
+                            "Observation period: 1 September 2008 â€“ "
                             "31 May 2012"
                         )
                         st.write("Evidence type: Modelled geospatial dataset")
-                        st.write("Spatial resolution: 5 km × 5 km")
+                        st.write("Spatial resolution: 5 km Ã— 5 km")
                         st.write(
                             "Coordinate reference: Albers Conical Equal Area, "
                             "WGS84 datum"
@@ -1980,7 +1980,7 @@ elif page == "About the Project":
     st.markdown("""
     **1. National Soil Health Mapping**
 
-    India → State → District → Mandal / Block / Taluk → Village
+    India â†’ State â†’ District â†’ Mandal / Block / Taluk â†’ Village
 
     **2. Nodal Agency Intelligence**
 
@@ -2030,3 +2030,4 @@ render_html(f"""
     {datetime.now().strftime("%d %B %Y")}
 </div>
 """)
+
