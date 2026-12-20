@@ -735,6 +735,7 @@ page = st.sidebar.radio(
         "Soil Health Map",
         "Soil Intelligence Search",
         "Nutrient Intelligence",
+        "Village Nutrient Explorer",
         "Soil Carbon Explorer",
         "Soil Parameters",
         "Agency Directory",
@@ -2165,6 +2166,117 @@ elif page == "About the Project":
     for index, item in enumerate(roadmap, start=1):
         st.markdown(f"**{index}.** {item}")
 
+
+# ============================================================
+# VILLAGE NUTRIENT EXPLORER — ON-DEMAND STATE FILE
+# ============================================================
+
+elif page == "Village Nutrient Explorer":
+
+    from huggingface_hub import hf_hub_download
+
+    REPO_ID = "ravella-research26/soil-intelligence-india-villages"
+    DATASET_DIR = "village_parquet"
+    STATE_NAMES = [
+        "Andaman And Nicobar Islands", "Andhra Pradesh", "Arunachal Pradesh",
+        "Assam", "Bihar", "Chhattisgarh", "Goa", "Gujarat", "Haryana",
+        "Himachal Pradesh", "Jammu And Kashmir", "Jharkhand", "Karnataka",
+        "Kerala", "Ladakh", "Madhya Pradesh", "Maharashtra", "Manipur",
+        "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Puducherry",
+        "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana",
+        "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal"
+    ]
+
+    page_heading(
+        "Village-level Nutrient Explorer",
+        "Search source-provided nutrient classifications by state, district, block and village."
+    )
+    st.warning(
+        "These are source-provided classification labels marked as unverified; "
+        "they are not independently verified laboratory measurements or official deficiency rates."
+    )
+    selected_state = st.selectbox(
+        "Select State / Union Territory", STATE_NAMES,
+        index=STATE_NAMES.index("Andhra Pradesh"),
+        key="village_explorer_state_v2"
+    )
+
+    @st.cache_data(show_spinner="Downloading selected state's village data...")
+    def _load_one_state(state_name):
+        # Each uploaded Parquet partition is one state; do not fetch the full repository.
+        filename = f"{DATASET_DIR}/state_name={state_name}/data_0.parquet"
+        local_file = hf_hub_download(
+            repo_id=REPO_ID,
+            repo_type="dataset",
+            filename=filename
+        )
+        return pd.read_parquet(local_file, engine="pyarrow")
+
+    try:
+        data = _load_one_state(selected_state)
+        if data.empty:
+            st.info("No classification rows are available for this state.")
+        else:
+            st.success(f"Loaded {len(data):,} source classification rows for {selected_state}.")
+            # Use only columns that exist in the uploaded file.
+            for col in data.columns:
+                if data[col].dtype == "object":
+                    data[col] = data[col].fillna("").astype(str)
+
+            def _filter_select(frame, column, label, all_label):
+                if column not in frame.columns:
+                    return frame
+                values = sorted(v for v in frame[column].dropna().astype(str).unique() if v.strip())
+                choice = st.selectbox(label, [all_label] + values, key=f"village_{column}_v2")
+                return frame if choice == all_label else frame[frame[column].astype(str) == choice]
+
+            view = data
+            view = _filter_select(view, "district_name", "District", "All districts")
+            view = _filter_select(view, "block_name", "Block / Mandal", "All blocks")
+            view = _filter_select(view, "village_name", "Village", "All villages")
+            view = _filter_select(view, "nutrient_name", "Nutrient / Parameter", "All nutrients")
+            view = _filter_select(view, "nutrient_level", "Classification", "All classifications")
+
+            search_term = st.text_input(
+                "Optional village-name or village-code search",
+                placeholder="Type part of a village name or code...",
+                key="village_free_search_v2"
+            ).strip().lower()
+            if search_term:
+                mask = pd.Series(False, index=view.index)
+                for col in ("village_name", "village_code"):
+                    if col in view.columns:
+                        mask |= view[col].astype(str).str.lower().str.contains(search_term, regex=False)
+                view = view[mask]
+
+            st.metric("Matching classification rows", f"{len(view):,}")
+            preferred = [
+                "state_name", "district_name", "block_name", "village_name",
+                "village_code", "nutrient_name", "nutrient_type", "nutrient_level",
+                "observation_year", "value_semantics_status", "source_id", "source_url"
+            ]
+            columns = [c for c in preferred if c in view.columns]
+            if not columns:
+                columns = list(view.columns)
+            st.dataframe(view[columns].head(1000), width="stretch", hide_index=True)
+            st.caption("The table displays up to 1,000 matching rows. Narrow the filters to inspect a smaller result set.")
+            st.download_button(
+                "Download filtered village classifications (CSV)",
+                data=view.to_csv(index=False).encode("utf-8-sig"),
+                file_name=f"{selected_state.lower().replace(' ', '_')}_village_nutrient_classifications.csv",
+                mime="text/csv",
+                key="download_village_classifications_v2"
+            )
+            if "source_url" in view.columns:
+                urls = sorted(u for u in view["source_url"].dropna().astype(str).unique() if u.startswith(("http://", "https://")))
+                if urls:
+                    with st.expander("Source links"):
+                        for url in urls[:30]:
+                            st.markdown(f"- {url}")
+    except Exception as exc:
+        st.error("The selected state's data could not be loaded from Hugging Face.")
+        st.code(str(exc))
+        st.caption("The national dashboard and other pages remain available. Please retry shortly.")
 
 # ============================================================
 # FOOTER
