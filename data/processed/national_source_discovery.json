@@ -1,0 +1,985 @@
+{
+    "project": "Soil Intelligence India",
+    "engine": "National Source Discovery Engine",
+    "version": "2.0",
+    "generated_at": "2026-12-11T11:17:29.358520+00:00",
+    "summary": {
+        "total_sources": 7,
+        "successful_sources": 4,
+        "not_fetched_sources": 3,
+        "other_errors": 0,
+        "discovered_links": 129
+    },
+    "results": [
+        {
+            "source_id": "CEEW_SOIL_001",
+            "source_name": "Council on Energy, Environment and Water",
+            "source_url": "https://www.ceew.in/publications/how-can-india-scale-sustainable-soil-practices-and-health-management-system",
+            "checked_at": "2026-12-11T11:17:04.137677+00:00",
+            "status": "success",
+            "access_status": "public_response_received",
+            "robots_status": "robots_checked_allowed",
+            "http_status": 200,
+            "page_title": "How can India Scale Soil Health Management for Sustainable Soil?",
+            "content_type": "text/html; charset=utf-8",
+            "headings": [
+                "Overview",
+                "Key Findings",
+                "HAVE A QUERY?",
+                "Executive Summary",
+                "Frequently Asked Questions",
+                "What are the different best practices for scaling healthy soils?",
+                "Why should India focus on Healthy Soils?",
+                "What is the current condition of Indian soils?",
+                "What are the different government departments which directly and indirectly impact/work on soil?",
+                "HAVE A QUERY?",
+                "Sign up for the latest on our pioneering research",
+                "Explore Related Publications"
+            ],
+            "metadata": {
+                "keywords": "sustainable soil management, sustainable soil, sustainable soil management practices, soil health management, organic farming and soil health, sustainable soil practices",
+                "robots": "follow, index",
+                "og:site_name": "CEEW",
+                "og:type": "article",
+                "og:url": "https://www.ceew.in/publications/how-can-india-scale-sustainable-soil-practices-and-health-management-system",
+                "og:title": "Healthy Soil for a Prosperous India",
+                "og:updated_time": "2025-02-18T11:06:12+05:30",
+                "og:image": "https://www.ceew.in/sites/default/files/healthy-soil-for-a-prosperous-india.png",
+                "article:published_time": "2024-10-21T13:16:36+05:30",
+                "article:modified_time": "2025-02-18T11:06:12+05:30",
+                "viewport": "width=device-width, initial-scale=1",
+                "ahrefs-site-verification": "ed9c410a1f2ad7b7e5ed05a3971f04edf0ee69451fd6f20226370fde734e05f0"
+            },
+            "discovered_links": [
+                {
+                    "url": "https://www.ceew.in/research/low-carbon-economy",
+                    "label": "Low-carbon Economy",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/research/energy-transitions",
+                    "label": "Energy Transitions",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/research/power-markets",
+                    "label": "Power Markets",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/research/industrial-sustainability",
+                    "label": "Industrial Sustainability",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/research/sustainable-livelihoods",
+                    "label": "sustainable livelihoods",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/research/clean-air",
+                    "label": "Clean Air",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/research/sustainable-water",
+                    "label": "Sustainable Water",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/research/sustainable-food-systems",
+                    "label": "Sustainable Food Systems",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/research/sustainable-cooling",
+                    "label": "Sustainable Cooling",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/research/sustainable-mobility",
+                    "label": "Sustainable Mobility",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/research/sustainable-finance",
+                    "label": "Sustainable Finance",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/research/technology-futures",
+                    "label": "Technology Futures",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/research/circular-economy",
+                    "label": "Circular Economy",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/research/climate-resilience",
+                    "label": "Climate Resilience",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/research/international-cooperation",
+                    "label": "International Cooperation",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/gfc/",
+                    "label": "CEEW Green Finance Centre",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://poweringlivelihoods.org/",
+                    "label": "Powering Livelihoods",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/emerging-economies",
+                    "label": "Emerging Economies",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/climate-resilience",
+                    "label": "climate change mitigation",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/publications",
+                    "label": "Publications",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/our-story",
+                    "label": "Our Story",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/our-team",
+                    "label": "Meet our Team",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/events",
+                    "label": "Join our Events",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/blogs",
+                    "label": "Blogs",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/press-releases/home",
+                    "label": "Press Releases",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/careers",
+                    "label": "Work with Us",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/contact-us",
+                    "label": "View Map",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/donate",
+                    "label": "Donate",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/",
+                    "label": "",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/sites/default/files/ceewgizfinal-healthy-soils-roadmap.pdf",
+                    "label": "Download PDF",
+                    "format": "PDF",
+                    "is_download_candidate": true
+                },
+                {
+                    "url": "https://www.ceew.in/apoorve-khandelwal",
+                    "label": "Apoorve Khandelwal",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/cdn-cgi/l/email-protection",
+                    "label": "[email protected]",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/publications/sustainable-agriculture-india/organic-farming",
+                    "label": "organic farming",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/publications/how-can-india-scale-sustainable-soil-practices-and-health-management-system",
+                    "label": "FAQ's",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/publications/diversifying-india-institutional-food-procurement",
+                    "label": "Diversifying What India Eats and Grows",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/publications/how-can-indian-policymakers-support-natural-farming-and-sustainable-agriculture-adoption-strategies",
+                    "label": "What Drives Natural Farming Adoption in Andhra Pradesh?",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/publications/water-nature-progress-solutions-new-india",
+                    "label": "Water, Nature, Progress: Solutions for a New India",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/publications/how-can-ai-in-agriculture-drive-crop-diversification-in-india",
+                    "label": "AI in agriculture:",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/publications/what-is-the-impact-of-climate-change-on-india-milk-production",
+                    "label": "Cattle and Community in a Changing Climate",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/data/dashboards-and-tools",
+                    "label": "Data @ CEEW",
+                    "format": "Possible API or data service",
+                    "is_download_candidate": true
+                },
+                {
+                    "url": "https://www.ceew.in/what-on-earth",
+                    "label": "What On Earth!®",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/james-abraham",
+                    "label": "Meet our CEO",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.ceew.in/frequently-asked-questions",
+                    "label": "FAQs",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.facebook.com/CEEWIndia/",
+                    "label": "",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://x.com/CEEWIndia",
+                    "label": "",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.linkedin.com/company/council-on-energy-environment-and-water/",
+                    "label": "",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.youtube.com/channel/UCNF-vGnm1jdA_jhrIpk84Tg",
+                    "label": "",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.instagram.com/ceewindia/",
+                    "label": "",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                }
+            ],
+            "formats_found": [
+                "PDF",
+                "Possible API or data service"
+            ],
+            "text_length": 25231,
+            "page_hash": "03056dae3032ad697d47c2839800b855e897b5f2e8fdd742aa2d601798b007be",
+            "error": null,
+            "final_url": "https://www.ceew.in/publications/how-can-india-scale-sustainable-soil-practices-and-health-management-system"
+        },
+        {
+            "source_id": "NBSSLUP_BHOOMI_001",
+            "source_name": "ICAR National Bureau of Soil Survey and Land Use Planning",
+            "source_url": "https://bhoomigeoportal-nbsslup.in/",
+            "checked_at": "2026-12-11T11:17:07.636011+00:00",
+            "status": "not_fetched_robots_or_permission",
+            "access_status": "manual_permission_review_required",
+            "robots_status": "robots_inaccessible_403_manual_review_required",
+            "http_status": null,
+            "page_title": null,
+            "content_type": null,
+            "headings": [],
+            "metadata": {},
+            "discovered_links": [],
+            "formats_found": [],
+            "text_length": 0,
+            "page_hash": null,
+            "error": null
+        },
+        {
+            "source_id": "ICFRE_FOREST_SOIL_001",
+            "source_name": "Indian Council of Forestry Research and Education",
+            "source_url": "https://forestsoilhealthcards.icfre.gov.in/",
+            "checked_at": "2026-12-11T11:17:10.471570+00:00",
+            "status": "success",
+            "access_status": "public_response_received",
+            "robots_status": "robots_file_not_found_manual_policy_check",
+            "http_status": 200,
+            "page_title": "Forest Soil Health Card",
+            "content_type": "text/html;charset=UTF-8",
+            "headings": [
+                "Forest Soil Health Card Portal",
+                "36",
+                "848",
+                "43,341+",
+                "5,18,004+",
+                "About the Project",
+                "Key Features"
+            ],
+            "metadata": {
+                "viewport": "width=device-width, initial-scale=1.0"
+            },
+            "discovered_links": [
+                {
+                    "url": "https://forestsoilhealthcards.icfre.gov.in/",
+                    "label": "Number of Sampling Locations (Forest Divisions)",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://forestsoilhealthcards.icfre.gov.in/LoginRedirect",
+                    "label": "Login",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://forestsoilhealthcards.icfre.gov.in/LoginRedirect?action=HealthCardPublic",
+                    "label": "Forest Soil Health Cards",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://forestsoilhealthcards.icfre.gov.in/Gallery.jsp",
+                    "label": "Gallery",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                }
+            ],
+            "formats_found": [],
+            "text_length": 2516,
+            "page_hash": "7fb41e38d2aa8b440887df595f74c545de69ccba836dd5efb155637f9d572d5d",
+            "error": null,
+            "final_url": "https://forestsoilhealthcards.icfre.gov.in/"
+        },
+        {
+            "source_id": "NRSC_BHUVAN_001",
+            "source_name": "National Remote Sensing Centre",
+            "source_url": "https://bhuvan.nrsc.gov.in/bhuvan_links.html",
+            "checked_at": "2026-12-11T11:17:14.097864+00:00",
+            "status": "success",
+            "access_status": "public_response_received",
+            "robots_status": "robots_file_not_found_manual_policy_check",
+            "http_status": 200,
+            "page_title": null,
+            "content_type": "text/html; charset=UTF-8",
+            "headings": [],
+            "metadata": {},
+            "discovered_links": [],
+            "formats_found": [],
+            "text_length": 0,
+            "page_hash": "4fbe51323df60d8cf618b42ebe6d93f6458a46b8f286dac029440975e3df253c",
+            "error": null,
+            "final_url": "https://bhuvan.nrsc.gov.in/bhuvan_links.html"
+        },
+        {
+            "source_id": "NRSC_THEMATIC_001",
+            "source_name": "National Remote Sensing Centre Thematic Maps",
+            "source_url": "https://www.nrsc.gov.in/nrscnew/Dataproducts_Thematic_overview.php?lang_code=en",
+            "checked_at": "2026-12-11T11:17:19.508666+00:00",
+            "status": "success",
+            "access_status": "public_response_received",
+            "robots_status": "robots_file_not_found_manual_policy_check",
+            "http_status": 200,
+            "page_title": "National Remote Sensing Centre",
+            "content_type": "text/html; charset=UTF-8",
+            "headings": [
+                "Thematic Maps",
+                "Thematic Maps",
+                "Overview",
+                "THEMATIC PRODUCTS",
+                "Hidden Title",
+                "Support",
+                "Organization",
+                "Others",
+                "Connect With Us"
+            ],
+            "metadata": {
+                "viewport": "width=device-width, initial-scale=1.0",
+                "description": "Thematic Maps",
+                "keywords": "Thematic Maps"
+            },
+            "discovered_links": [
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/Dataproducts_Thematic_overview.php?lang_code=en",
+                    "label": "Urban Sprawl",
+                    "format": "Possible API or data service",
+                    "is_download_candidate": true
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/contactus_new.php",
+                    "label": "Contact Us",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/rti.php",
+                    "label": "RTI",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/Career_ApplyOnline.php",
+                    "label": "Career",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/Tenders_overview.php",
+                    "label": "Tenders",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/IC_POSH.php",
+                    "label": "Internal Committee",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/sitemap.php",
+                    "label": "Sitemap",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://api.whatsapp.com/send?text=National%20Remote%20Sensing%20Centre%20https%3A%2F%2Fwww.nrsc.gov.in%2Fnrscnew%2FDataproducts_Thematic_overview.php",
+                    "label": "WhatsApp (opens in a new tab)",
+                    "format": "Possible API or data service",
+                    "is_download_candidate": true
+                },
+                {
+                    "url": "https://x.com/intent/post?url=https%3A%2F%2Fwww.nrsc.gov.in%2Fnrscnew%2FDataproducts_Thematic_overview.php&text=National%20Remote%20Sensing%20Centre",
+                    "label": "X (Twitter) (opens in a new tab)",
+                    "format": "Possible API or data service",
+                    "is_download_candidate": true
+                },
+                {
+                    "url": "https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.nrsc.gov.in%2Fnrscnew%2FDataproducts_Thematic_overview.php",
+                    "label": "Facebook (opens in a new tab)",
+                    "format": "Possible API or data service",
+                    "is_download_candidate": true
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/cdn-cgi/l/email-protection",
+                    "label": "feedback[at]nrsc[dot]gov[dot]in",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/Dataproducts_Thematic_overview.php?lang_code=hi",
+                    "label": "हिंदी",
+                    "format": "Possible API or data service",
+                    "is_download_candidate": true
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/index.php",
+                    "label": "Home",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.india.gov.in/",
+                    "label": "",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/about.php",
+                    "label": "About Us",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/about_org_structure.php",
+                    "label": "Organisation Structure",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/ourfounder.php",
+                    "label": "Our Founder",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/ourChairman.php",
+                    "label": "Our Chairman",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/ourDirector.php",
+                    "label": "Our Director",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/formersDirectors.php",
+                    "label": "Former Directors",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/nrsc_vision.php",
+                    "label": "NRSC Vision",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/nrsc_iso.php",
+                    "label": "ISO Certification",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/about_AandA_year2026.php",
+                    "label": "Achievements & Awards",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/about_campuses.php",
+                    "label": "Campuses",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/Data_Products.php",
+                    "label": "Indian Missions",
+                    "format": "Possible API or data service",
+                    "is_download_candidate": true
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/Dataproducts_geophysical_overview.php",
+                    "label": "Geo Physical",
+                    "format": "Possible API or data service",
+                    "is_download_candidate": true
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/Dataproducts_Thematic_overview.php",
+                    "label": "Overview",
+                    "format": "Possible API or data service",
+                    "is_download_candidate": true
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/services_pnp.php",
+                    "label": "Planning and Programming",
+                    "format": "Possible API or data service",
+                    "is_download_candidate": true
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/archive_order_buy_irs_data.php",
+                    "label": "Archived Data Order",
+                    "format": "Possible API or data service",
+                    "is_download_candidate": true
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/Services_Bhuvan_overview.php",
+                    "label": "Bhuvan Services",
+                    "format": "Possible API or data service",
+                    "is_download_candidate": true
+                },
+                {
+                    "url": "https://nices.nrsc.gov.in/",
+                    "label": "NICES Services",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/Services_AerialServices_Digital_Mapping_overview.php",
+                    "label": "Aerial Services & Data Management",
+                    "format": "Possible API or data service",
+                    "is_download_candidate": true
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/Services_Int_Disaster_Support.php",
+                    "label": "International Disaster Support",
+                    "format": "Possible API or data service",
+                    "is_download_candidate": true
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/Services_EOCalibrationServices.php",
+                    "label": "EO Calibration Services",
+                    "format": "Possible API or data service",
+                    "is_download_candidate": true
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/Services_Satellite_Ground_Station_Services.php",
+                    "label": "Satellite Ground Station Services",
+                    "format": "Possible API or data service",
+                    "is_download_candidate": true
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/Satellite_Handbooks.php",
+                    "label": "Types of Data Products",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/Applications_Agri_overview.php",
+                    "label": "Agriculture",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/Apps_DMS_overview.php",
+                    "label": "Disaster Management Support",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/Apps_Forestry_Ecology_Overview.php",
+                    "label": "Forestry & Ecology",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/Apps_Geosciences_overview.php",
+                    "label": "Geosciences",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/Apps_LULC_overview.php",
+                    "label": "Land Use-Land Cover",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/Apps_Rural_Overview.php",
+                    "label": "RURAL DEVELOPMENT",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/Apps_Soils_Overview.php",
+                    "label": "Soils",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/Apps_Urban_Overview.php",
+                    "label": "Urban and Infrastructure",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/Apps_Water_Overview.php",
+                    "label": "Water Resources",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/Apps_Earth_Overview.php",
+                    "label": "Earth and Climatic Studies",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/Handbooks.php",
+                    "label": "Satellite Handbooks",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/resources_atlas.php",
+                    "label": "Atlas",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/resources_iproperty.php",
+                    "label": "Intellectual Property",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/resources_ebooks.php",
+                    "label": "E-books",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/utility_softwares.php",
+                    "label": "Utility Software",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://nices.nrsc.gov.in/newsletters/index.php",
+                    "label": "NICES NewsLetter",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/resources_newsletters.php",
+                    "label": "NewsLetters",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/resources_tt_overview.php",
+                    "label": "Technology Transfers",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/resources_brochures.php",
+                    "label": "Brochures",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/assets/pdf/calendar/NRSC%20Desktop%20Calendar%202026.pdf",
+                    "label": "NRSC Calendar - 2026",
+                    "format": "PDF",
+                    "is_download_candidate": true
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/rnd_applications.php",
+                    "label": "Applications",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/Respond_Projects.php",
+                    "label": "Respond Projects",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/Training_TC_Overview.php",
+                    "label": "Training Courses",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/OutReach_Overview.php",
+                    "label": "Outreach",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/Training_Student_Eligibility.php",
+                    "label": "Student Projects/Internships",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/UNCSSTEAP_Overview.php",
+                    "label": "UN-CSSTEAP@NRSC",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/Dataproducts_Thematic_cartodem.php",
+                    "label": "Carto DEM",
+                    "format": "Possible API or data service",
+                    "is_download_candidate": true
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/Dataproducts_Thematic_query.php",
+                    "label": "Any Query",
+                    "format": "Possible API or data service",
+                    "is_download_candidate": true
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/termsConditions.php",
+                    "label": "Terms and Conditions",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/feedback.php",
+                    "label": "Feedback",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://eproc.isro.gov.in/home.html",
+                    "label": "Eprocurement (external website, opens in a new window)",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/disclaimer.php",
+                    "label": "Disclaimer",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/privacypolicy.php",
+                    "label": "Privacy Policy",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/vigilenceAdmin.php",
+                    "label": "Vigilance Administration",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/webmaster.php",
+                    "label": "Web Information Manager",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://chss.nrsc.gov.in/CHSSPortal/",
+                    "label": "CHSS Portal (external website, opens in a new window)",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.nrsc.gov.in/nrscnew/isro_centers.php",
+                    "label": "ISRO Centres",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.facebook.com/isro",
+                    "label": "",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.twitter.com/isro",
+                    "label": "",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.instagram.com/isro.dos/",
+                    "label": "",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                },
+                {
+                    "url": "https://www.isro.gov.in/",
+                    "label": "",
+                    "format": "HTML page",
+                    "is_download_candidate": false
+                }
+            ],
+            "formats_found": [
+                "PDF",
+                "Possible API or data service"
+            ],
+            "text_length": 4318,
+            "page_hash": "0b31bb4f3187dc4513150f36a169a71de997fc2466488e5f0a088dc26cc986fa",
+            "error": null,
+            "final_url": "https://www.nrsc.gov.in/nrscnew/Dataproducts_Thematic_overview.php?lang_code=en"
+        },
+        {
+            "source_id": "DATA_GOV_IN_001",
+            "source_name": "Open Government Data Platform India",
+            "source_url": "https://data.gov.in/",
+            "checked_at": "2026-12-11T11:17:23.233993+00:00",
+            "status": "not_fetched_robots_or_permission",
+            "access_status": "manual_permission_review_required",
+            "robots_status": "robots_inaccessible_403_manual_review_required",
+            "http_status": null,
+            "page_title": null,
+            "content_type": null,
+            "headings": [],
+            "metadata": {},
+            "discovered_links": [],
+            "formats_found": [],
+            "text_length": 0,
+            "page_hash": null,
+            "error": null
+        },
+        {
+            "source_id": "ICAR_KNOWLEDGE_001",
+            "source_name": "Indian Council of Agricultural Research",
+            "source_url": "https://icar.org.in/en/knowledge-resources-2",
+            "checked_at": "2026-12-11T11:17:26.675086+00:00",
+            "status": "not_fetched_robots_or_permission",
+            "access_status": "manual_permission_review_required",
+            "robots_status": "robots_inaccessible_403_manual_review_required",
+            "http_status": null,
+            "page_title": null,
+            "content_type": null,
+            "headings": [],
+            "metadata": {},
+            "discovered_links": [],
+            "formats_found": [],
+            "text_length": 0,
+            "page_hash": null,
+            "error": null
+        }
+    ]
+}

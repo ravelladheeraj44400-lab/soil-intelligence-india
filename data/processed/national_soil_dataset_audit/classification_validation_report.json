@@ -1,0 +1,743 @@
+{
+  "validated_at_utc": "2026-12-13T12:07:29.414000+00:00",
+  "database": "C:\\Users\\Dheeraj\\Soil-Intelligence-India\\data\\processed\\soil_measurements.sqlite",
+  "table": "soil_nutrient_classification",
+  "total_records": 10853209,
+  "distinct_source_record_ids": 10853209,
+  "missing_source_ids": 0,
+  "duplicate_source_id_groups": 0,
+  "column_names": [
+    "source_record_id",
+    "observation_year",
+    "state_name",
+    "state_code",
+    "district_name",
+    "district_code",
+    "block_name",
+    "block_code",
+    "village_name",
+    "village_code",
+    "nutrient_type",
+    "nutrient_name",
+    "nutrient_level",
+    "original_value",
+    "value_numeric",
+    "value_semantics_status",
+    "source_id",
+    "source_url",
+    "download_url",
+    "imported_at_utc"
+  ],
+  "nutrient_summary": [
+    {
+      "nutrient_name": "Boron",
+      "nutrient_type": "Micro",
+      "records": 748479,
+      "distinct_levels": 2,
+      "min_value": 0.0,
+      "max_value": 9305.0
+    },
+    {
+      "nutrient_name": "Copper",
+      "nutrient_type": "Micro",
+      "records": 748490,
+      "distinct_levels": 2,
+      "min_value": 0.0,
+      "max_value": 9303.0
+    },
+    {
+      "nutrient_name": "Electrical Conductivity",
+      "nutrient_type": "Macro",
+      "records": 748475,
+      "distinct_levels": 2,
+      "min_value": 0.0,
+      "max_value": 10205.0
+    },
+    {
+      "nutrient_name": "Iron",
+      "nutrient_type": "Micro",
+      "records": 748501,
+      "distinct_levels": 2,
+      "min_value": 0.0,
+      "max_value": 10036.0
+    },
+    {
+      "nutrient_name": "Manganese",
+      "nutrient_type": "Micro",
+      "records": 748516,
+      "distinct_levels": 2,
+      "min_value": 0.0,
+      "max_value": 5843.0
+    },
+    {
+      "nutrient_name": "Nitrogen",
+      "nutrient_type": "Macro",
+      "records": 1122703,
+      "distinct_levels": 3,
+      "min_value": 0.0,
+      "max_value": 8434.0
+    },
+    {
+      "nutrient_name": "Organic Carbon",
+      "nutrient_type": "Macro",
+      "records": 1122793,
+      "distinct_levels": 3,
+      "min_value": 0.0,
+      "max_value": 6729.0
+    },
+    {
+      "nutrient_name": "Phosphorus",
+      "nutrient_type": "Macro",
+      "records": 1122778,
+      "distinct_levels": 3,
+      "min_value": 0.0,
+      "max_value": 6213.0
+    },
+    {
+      "nutrient_name": "Potassium",
+      "nutrient_type": "Macro",
+      "records": 1122777,
+      "distinct_levels": 3,
+      "min_value": 0.0,
+      "max_value": 6372.0
+    },
+    {
+      "nutrient_name": "Soil Ph",
+      "nutrient_type": "Macro",
+      "records": 1122664,
+      "distinct_levels": 3,
+      "min_value": 0.0,
+      "max_value": 9297.0
+    },
+    {
+      "nutrient_name": "Sulphur",
+      "nutrient_type": "Micro",
+      "records": 748491,
+      "distinct_levels": 2,
+      "min_value": 0.0,
+      "max_value": 9817.0
+    },
+    {
+      "nutrient_name": "Zinc",
+      "nutrient_type": "Micro",
+      "records": 748542,
+      "distinct_levels": 2,
+      "min_value": 0.0,
+      "max_value": 5312.0
+    }
+  ],
+  "classification_level_counts": [
+    {
+      "nutrient_name": "Boron",
+      "nutrient_level": "Deficient",
+      "records": 374231
+    },
+    {
+      "nutrient_name": "Boron",
+      "nutrient_level": "Sufficient",
+      "records": 374248
+    },
+    {
+      "nutrient_name": "Copper",
+      "nutrient_level": "Deficient",
+      "records": 374201
+    },
+    {
+      "nutrient_name": "Copper",
+      "nutrient_level": "Sufficient",
+      "records": 374289
+    },
+    {
+      "nutrient_name": "Electrical Conductivity",
+      "nutrient_level": "Non Saline",
+      "records": 374293
+    },
+    {
+      "nutrient_name": "Electrical Conductivity",
+      "nutrient_level": "Saline",
+      "records": 374182
+    },
+    {
+      "nutrient_name": "Iron",
+      "nutrient_level": "Deficient",
+      "records": 374217
+    },
+    {
+      "nutrient_name": "Iron",
+      "nutrient_level": "Sufficient",
+      "records": 374284
+    },
+    {
+      "nutrient_name": "Manganese",
+      "nutrient_level": "Deficient",
+      "records": 374231
+    },
+    {
+      "nutrient_name": "Manganese",
+      "nutrient_level": "Sufficient",
+      "records": 374285
+    },
+    {
+      "nutrient_name": "Nitrogen",
+      "nutrient_level": "High",
+      "records": 374191
+    },
+    {
+      "nutrient_name": "Nitrogen",
+      "nutrient_level": "Low",
+      "records": 374260
+    },
+    {
+      "nutrient_name": "Nitrogen",
+      "nutrient_level": "Medium",
+      "records": 374252
+    },
+    {
+      "nutrient_name": "Organic Carbon",
+      "nutrient_level": "High",
+      "records": 374255
+    },
+    {
+      "nutrient_name": "Organic Carbon",
+      "nutrient_level": "Low",
+      "records": 374269
+    },
+    {
+      "nutrient_name": "Organic Carbon",
+      "nutrient_level": "Medium",
+      "records": 374269
+    },
+    {
+      "nutrient_name": "Phosphorus",
+      "nutrient_level": "High",
+      "records": 374269
+    },
+    {
+      "nutrient_name": "Phosphorus",
+      "nutrient_level": "Low",
+      "records": 374231
+    },
+    {
+      "nutrient_name": "Phosphorus",
+      "nutrient_level": "Medium",
+      "records": 374278
+    },
+    {
+      "nutrient_name": "Potassium",
+      "nutrient_level": "High",
+      "records": 374270
+    },
+    {
+      "nutrient_name": "Potassium",
+      "nutrient_level": "Low",
+      "records": 374220
+    },
+    {
+      "nutrient_name": "Potassium",
+      "nutrient_level": "Medium",
+      "records": 374287
+    },
+    {
+      "nutrient_name": "Soil Ph",
+      "nutrient_level": "Acidic",
+      "records": 374208
+    },
+    {
+      "nutrient_name": "Soil Ph",
+      "nutrient_level": "Alkaline",
+      "records": 374164
+    },
+    {
+      "nutrient_name": "Soil Ph",
+      "nutrient_level": "Neutral",
+      "records": 374292
+    },
+    {
+      "nutrient_name": "Sulphur",
+      "nutrient_level": "Deficient",
+      "records": 374219
+    },
+    {
+      "nutrient_name": "Sulphur",
+      "nutrient_level": "Sufficient",
+      "records": 374272
+    },
+    {
+      "nutrient_name": "Zinc",
+      "nutrient_level": "Deficient",
+      "records": 374271
+    },
+    {
+      "nutrient_name": "Zinc",
+      "nutrient_level": "Sufficient",
+      "records": 374271
+    }
+  ],
+  "year_counts": [
+    {
+      "observation_year": "2023-24",
+      "records": 3753298
+    },
+    {
+      "observation_year": "2024-25",
+      "records": 7099911
+    }
+  ],
+  "state_summary": [
+    {
+      "state_name": "Andaman And Nicobar Islands",
+      "state_code": "35",
+      "records": 7611,
+      "distinct_villages": 224
+    },
+    {
+      "state_name": "Andhra Pradesh",
+      "state_code": "28",
+      "records": 706298,
+      "distinct_villages": 14021
+    },
+    {
+      "state_name": "Arunachal Pradesh",
+      "state_code": "12",
+      "records": 108837,
+      "distinct_villages": 3218
+    },
+    {
+      "state_name": "Assam",
+      "state_code": "18",
+      "records": 284395,
+      "distinct_villages": 8977
+    },
+    {
+      "state_name": "Bihar",
+      "state_code": "10",
+      "records": 1165274,
+      "distinct_villages": 37473
+    },
+    {
+      "state_name": "Chhattisgarh",
+      "state_code": "22",
+      "records": 88071,
+      "distinct_villages": 2919
+    },
+    {
+      "state_name": "Goa",
+      "state_code": "30",
+      "records": 12006,
+      "distinct_villages": 269
+    },
+    {
+      "state_name": "Gujarat",
+      "state_code": "24",
+      "records": 1035050,
+      "distinct_villages": 18009
+    },
+    {
+      "state_name": "Haryana",
+      "state_code": "6",
+      "records": 77488,
+      "distinct_villages": 2388
+    },
+    {
+      "state_name": "Himachal Pradesh",
+      "state_code": "2",
+      "records": 148454,
+      "distinct_villages": 4374
+    },
+    {
+      "state_name": "Jammu And Kashmir",
+      "state_code": "1",
+      "records": 116472,
+      "distinct_villages": 3080
+    },
+    {
+      "state_name": "Jharkhand",
+      "state_code": "20",
+      "records": 429178,
+      "distinct_villages": 12029
+    },
+    {
+      "state_name": "Karnataka",
+      "state_code": "29",
+      "records": 363080,
+      "distinct_villages": 10127
+    },
+    {
+      "state_name": "Kerala",
+      "state_code": "32",
+      "records": 41122,
+      "distinct_villages": 1418
+    },
+    {
+      "state_name": "Ladakh",
+      "state_code": "37",
+      "records": 1044,
+      "distinct_villages": 31
+    },
+    {
+      "state_name": "Madhya Pradesh",
+      "state_code": "23",
+      "records": 1533859,
+      "distinct_villages": 37408
+    },
+    {
+      "state_name": "Maharashtra",
+      "state_code": "27",
+      "records": 551955,
+      "distinct_villages": 16317
+    },
+    {
+      "state_name": "Manipur",
+      "state_code": "14",
+      "records": 725,
+      "distinct_villages": 25
+    },
+    {
+      "state_name": "Meghalaya",
+      "state_code": "17",
+      "records": 49329,
+      "distinct_villages": 1418
+    },
+    {
+      "state_name": "Mizoram",
+      "state_code": "15",
+      "records": 17236,
+      "distinct_villages": 444
+    },
+    {
+      "state_name": "Nagaland",
+      "state_code": "13",
+      "records": 13550,
+      "distinct_villages": 459
+    },
+    {
+      "state_name": "Odisha",
+      "state_code": "21",
+      "records": 710782,
+      "distinct_villages": 24184
+    },
+    {
+      "state_name": "Puducherry",
+      "state_code": "34",
+      "records": 3750,
+      "distinct_villages": 88
+    },
+    {
+      "state_name": "Punjab",
+      "state_code": "3",
+      "records": 43384,
+      "distinct_villages": 1453
+    },
+    {
+      "state_name": "Rajasthan",
+      "state_code": "8",
+      "records": 1078501,
+      "distinct_villages": 26742
+    },
+    {
+      "state_name": "Sikkim",
+      "state_code": "11",
+      "records": 18354,
+      "distinct_villages": 410
+    },
+    {
+      "state_name": "Tamil Nadu",
+      "state_code": "33",
+      "records": 484059,
+      "distinct_villages": 14238
+    },
+    {
+      "state_name": "Telangana",
+      "state_code": "36",
+      "records": 17342,
+      "distinct_villages": 598
+    },
+    {
+      "state_name": "Tripura",
+      "state_code": "16",
+      "records": 33611,
+      "distinct_villages": 716
+    },
+    {
+      "state_name": "Uttar Pradesh",
+      "state_code": "9",
+      "records": 382162,
+      "distinct_villages": 13152
+    },
+    {
+      "state_name": "Uttarakhand",
+      "state_code": "5",
+      "records": 72036,
+      "distinct_villages": 2407
+    },
+    {
+      "state_name": "West Bengal",
+      "state_code": "19",
+      "records": 1258194,
+      "distinct_villages": 28716
+    }
+  ],
+  "sample_records": [
+    {
+      "observation_year": "2023-24",
+      "state_name": "Andaman And Nicobar Islands",
+      "district_name": "Nicobars",
+      "block_name": "Campbell Bay",
+      "village_name": "Govinda Nagar",
+      "village_code": "645199",
+      "nutrient_name": "Electrical Conductivity",
+      "nutrient_level": "Non Saline",
+      "original_value": "15",
+      "value_numeric": 15.0,
+      "value_semantics_status": "unverified_classification_statistic"
+    },
+    {
+      "observation_year": "2023-24",
+      "state_name": "Andaman And Nicobar Islands",
+      "district_name": "Nicobars",
+      "block_name": "Campbell Bay",
+      "village_name": "Govinda Nagar",
+      "village_code": "645199",
+      "nutrient_name": "Phosphorus",
+      "nutrient_level": "Low",
+      "original_value": "9",
+      "value_numeric": 9.0,
+      "value_semantics_status": "unverified_classification_statistic"
+    },
+    {
+      "observation_year": "2023-24",
+      "state_name": "Andaman And Nicobar Islands",
+      "district_name": "Nicobars",
+      "block_name": "Car Nicobar",
+      "village_name": "Chuckchucha",
+      "village_code": "645023",
+      "nutrient_name": "Potassium",
+      "nutrient_level": "Low",
+      "original_value": "5",
+      "value_numeric": 5.0,
+      "value_semantics_status": "unverified_classification_statistic"
+    },
+    {
+      "observation_year": "2023-24",
+      "state_name": "Andaman And Nicobar Islands",
+      "district_name": "South Andamans",
+      "block_name": "Ferrargunj",
+      "village_name": "Namunaghar (Rv)",
+      "village_code": "645466",
+      "nutrient_name": "Potassium",
+      "nutrient_level": "Medium",
+      "original_value": "1",
+      "value_numeric": 1.0,
+      "value_semantics_status": "unverified_classification_statistic"
+    },
+    {
+      "observation_year": "2023-24",
+      "state_name": "Andhra Pradesh",
+      "district_name": "Alluri Sitharama Raju",
+      "block_name": "Chintoor",
+      "village_name": "Chatti",
+      "village_code": "579177",
+      "nutrient_name": "Manganese",
+      "nutrient_level": "Deficient",
+      "original_value": "2",
+      "value_numeric": 2.0,
+      "value_semantics_status": "unverified_classification_statistic"
+    },
+    {
+      "observation_year": "2023-24",
+      "state_name": "Andhra Pradesh",
+      "district_name": "Dr. B.R. Ambedkar Konaseema",
+      "block_name": "Rayavaram",
+      "village_name": "Kurmapuram",
+      "village_code": "587592",
+      "nutrient_name": "Organic Carbon",
+      "nutrient_level": "Medium",
+      "original_value": "7",
+      "value_numeric": 7.0,
+      "value_semantics_status": "unverified_classification_statistic"
+    },
+    {
+      "observation_year": "2023-24",
+      "state_name": "Gujarat",
+      "district_name": "Surat",
+      "block_name": "Olpad",
+      "village_name": "Thothab",
+      "village_code": "523690",
+      "nutrient_name": "Soil Ph",
+      "nutrient_level": "Alkaline",
+      "original_value": "0",
+      "value_numeric": 0.0,
+      "value_semantics_status": "unverified_classification_statistic"
+    },
+    {
+      "observation_year": "2024-25",
+      "state_name": "Uttar Pradesh",
+      "district_name": "Bara Banki",
+      "block_name": "Dariyabad",
+      "village_name": "Mehaura",
+      "village_code": "165010",
+      "nutrient_name": "Zinc",
+      "nutrient_level": "Sufficient",
+      "original_value": "58",
+      "value_numeric": 58.0,
+      "value_semantics_status": "unverified_classification_statistic"
+    },
+    {
+      "observation_year": "2024-25",
+      "state_name": "Uttar Pradesh",
+      "district_name": "Bara Banki",
+      "block_name": "Dariyabad",
+      "village_name": "Min Nagar",
+      "village_code": "165042",
+      "nutrient_name": "Electrical Conductivity",
+      "nutrient_level": "Non Saline",
+      "original_value": "100",
+      "value_numeric": 100.0,
+      "value_semantics_status": "unverified_classification_statistic"
+    },
+    {
+      "observation_year": "2024-25",
+      "state_name": "Uttar Pradesh",
+      "district_name": "Bara Banki",
+      "block_name": "Dariyabad",
+      "village_name": "Min Nagar",
+      "village_code": "165042",
+      "nutrient_name": "Electrical Conductivity",
+      "nutrient_level": "Saline",
+      "original_value": "0",
+      "value_numeric": 0.0,
+      "value_semantics_status": "unverified_classification_statistic"
+    },
+    {
+      "observation_year": "2024-25",
+      "state_name": "Uttar Pradesh",
+      "district_name": "Bara Banki",
+      "block_name": "Dariyabad",
+      "village_name": "Min Nagar",
+      "village_code": "165042",
+      "nutrient_name": "Nitrogen",
+      "nutrient_level": "High",
+      "original_value": "0",
+      "value_numeric": 0.0,
+      "value_semantics_status": "unverified_classification_statistic"
+    },
+    {
+      "observation_year": "2024-25",
+      "state_name": "Uttar Pradesh",
+      "district_name": "Bara Banki",
+      "block_name": "Dariyabad",
+      "village_name": "Min Nagar",
+      "village_code": "165042",
+      "nutrient_name": "Nitrogen",
+      "nutrient_level": "Low",
+      "original_value": "100",
+      "value_numeric": 100.0,
+      "value_semantics_status": "unverified_classification_statistic"
+    },
+    {
+      "observation_year": "2024-25",
+      "state_name": "Uttar Pradesh",
+      "district_name": "Bara Banki",
+      "block_name": "Dariyabad",
+      "village_name": "Min Nagar",
+      "village_code": "165042",
+      "nutrient_name": "Nitrogen",
+      "nutrient_level": "Medium",
+      "original_value": "0",
+      "value_numeric": 0.0,
+      "value_semantics_status": "unverified_classification_statistic"
+    },
+    {
+      "observation_year": "2024-25",
+      "state_name": "Uttar Pradesh",
+      "district_name": "Bara Banki",
+      "block_name": "Dariyabad",
+      "village_name": "Min Nagar",
+      "village_code": "165042",
+      "nutrient_name": "Organic Carbon",
+      "nutrient_level": "High",
+      "original_value": "0",
+      "value_numeric": 0.0,
+      "value_semantics_status": "unverified_classification_statistic"
+    },
+    {
+      "observation_year": "2024-25",
+      "state_name": "Uttar Pradesh",
+      "district_name": "Bara Banki",
+      "block_name": "Dariyabad",
+      "village_name": "Min Nagar",
+      "village_code": "165042",
+      "nutrient_name": "Organic Carbon",
+      "nutrient_level": "Low",
+      "original_value": "68",
+      "value_numeric": 68.0,
+      "value_semantics_status": "unverified_classification_statistic"
+    },
+    {
+      "observation_year": "2024-25",
+      "state_name": "Uttar Pradesh",
+      "district_name": "Bara Banki",
+      "block_name": "Dariyabad",
+      "village_name": "Min Nagar",
+      "village_code": "165042",
+      "nutrient_name": "Organic Carbon",
+      "nutrient_level": "Medium",
+      "original_value": "32",
+      "value_numeric": 32.0,
+      "value_semantics_status": "unverified_classification_statistic"
+    },
+    {
+      "observation_year": "2024-25",
+      "state_name": "Uttar Pradesh",
+      "district_name": "Bara Banki",
+      "block_name": "Dariyabad",
+      "village_name": "Min Nagar",
+      "village_code": "165042",
+      "nutrient_name": "Phosphorus",
+      "nutrient_level": "High",
+      "original_value": "10",
+      "value_numeric": 10.0,
+      "value_semantics_status": "unverified_classification_statistic"
+    },
+    {
+      "observation_year": "2023-24",
+      "state_name": "Gujarat",
+      "district_name": "Surat",
+      "block_name": "Olpad",
+      "village_name": "Thothab",
+      "village_code": "523690",
+      "nutrient_name": "Soil Ph",
+      "nutrient_level": "Neutral",
+      "original_value": "10",
+      "value_numeric": 10.0,
+      "value_semantics_status": "unverified_classification_statistic"
+    },
+    {
+      "observation_year": "2024-25",
+      "state_name": "Uttar Pradesh",
+      "district_name": "Bara Banki",
+      "block_name": "Dariyabad",
+      "village_name": "Min Nagar",
+      "village_code": "165042",
+      "nutrient_name": "Phosphorus",
+      "nutrient_level": "Low",
+      "original_value": "46",
+      "value_numeric": 46.0,
+      "value_semantics_status": "unverified_classification_statistic"
+    },
+    {
+      "observation_year": "2024-25",
+      "state_name": "Uttar Pradesh",
+      "district_name": "Bara Banki",
+      "block_name": "Dariyabad",
+      "village_name": "Min Nagar",
+      "village_code": "165042",
+      "nutrient_name": "Phosphorus",
+      "nutrient_level": "Medium",
+      "original_value": "44",
+      "value_numeric": 44.0,
+      "value_semantics_status": "unverified_classification_statistic"
+    }
+  ],
+  "interpretation_warning": "Do not interpret value_numeric as a nutrient concentration until the source data dictionary and units confirm its meaning."
+}

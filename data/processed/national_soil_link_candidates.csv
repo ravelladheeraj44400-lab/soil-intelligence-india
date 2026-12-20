@@ -1,0 +1,79 @@
+﻿source_id,source_name,label,url,format,priority_score,matched_keywords,domain
+ICFRE_FOREST_SOIL_001,Indian Council of Forestry Research and Education,Forest Soil Health Cards,https://forestsoilhealthcards.icfre.gov.in/LoginRedirect?action=HealthCardPublic,HTML page,20,"soil, soil health",forestsoilhealthcards.icfre.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Soils,https://www.nrsc.gov.in/nrscnew/Apps_Soils_Overview.php,HTML page,18,"soil, ph",www.nrsc.gov.in
+CEEW_SOIL_001,"Council on Energy, Environment and Water",Download PDF,https://www.ceew.in/sites/default/files/ceewgizfinal-healthy-soils-roadmap.pdf,PDF,14,"soil, download",www.ceew.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,WhatsApp (opens in a new tab),https://api.whatsapp.com/send?text=National%20Remote%20Sensing%20Centre%20https%3A%2F%2Fwww.nrsc.gov.in%2Fnrscnew%2FDataproducts_Thematic_overview.php,Possible API or data service,13,"ph, api",api.whatsapp.com
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Agriculture,https://www.nrsc.gov.in/nrscnew/Applications_Agri_overview.php,HTML page,13,"ph, agriculture",www.nrsc.gov.in
+CEEW_SOIL_001,"Council on Energy, Environment and Water",FAQ's,https://www.ceew.in/publications/how-can-india-scale-sustainable-soil-practices-and-health-management-system,HTML page,10,soil,www.ceew.in
+ICFRE_FOREST_SOIL_001,Indian Council of Forestry Research and Education,Number of Sampling Locations (Forest Divisions),https://forestsoilhealthcards.icfre.gov.in/,HTML page,10,soil,forestsoilhealthcards.icfre.gov.in
+ICFRE_FOREST_SOIL_001,Indian Council of Forestry Research and Education,Login,https://forestsoilhealthcards.icfre.gov.in/LoginRedirect,HTML page,10,soil,forestsoilhealthcards.icfre.gov.in
+ICFRE_FOREST_SOIL_001,Indian Council of Forestry Research and Education,Gallery,https://forestsoilhealthcards.icfre.gov.in/Gallery.jsp,HTML page,10,soil,forestsoilhealthcards.icfre.gov.in
+CEEW_SOIL_001,"Council on Energy, Environment and Water",,https://www.linkedin.com/company/council-on-energy-environment-and-water/,HTML page,8,iron,www.linkedin.com
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Urban Sprawl,https://www.nrsc.gov.in/nrscnew/Dataproducts_Thematic_overview.php?lang_code=en,Possible API or data service,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Contact Us,https://www.nrsc.gov.in/nrscnew/contactus_new.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,RTI,https://www.nrsc.gov.in/nrscnew/rti.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Career,https://www.nrsc.gov.in/nrscnew/Career_ApplyOnline.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Tenders,https://www.nrsc.gov.in/nrscnew/Tenders_overview.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Internal Committee,https://www.nrsc.gov.in/nrscnew/IC_POSH.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Sitemap,https://www.nrsc.gov.in/nrscnew/sitemap.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,X (Twitter) (opens in a new tab),https://x.com/intent/post?url=https%3A%2F%2Fwww.nrsc.gov.in%2Fnrscnew%2FDataproducts_Thematic_overview.php&text=National%20Remote%20Sensing%20Centre,Possible API or data service,8,ph,x.com
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Facebook (opens in a new tab),https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.nrsc.gov.in%2Fnrscnew%2FDataproducts_Thematic_overview.php,Possible API or data service,8,ph,www.facebook.com
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,हिंदी,https://www.nrsc.gov.in/nrscnew/Dataproducts_Thematic_overview.php?lang_code=hi,Possible API or data service,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Home,https://www.nrsc.gov.in/nrscnew/index.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,About Us,https://www.nrsc.gov.in/nrscnew/about.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Organisation Structure,https://www.nrsc.gov.in/nrscnew/about_org_structure.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Our Founder,https://www.nrsc.gov.in/nrscnew/ourfounder.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Our Chairman,https://www.nrsc.gov.in/nrscnew/ourChairman.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Our Director,https://www.nrsc.gov.in/nrscnew/ourDirector.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Former Directors,https://www.nrsc.gov.in/nrscnew/formersDirectors.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,NRSC Vision,https://www.nrsc.gov.in/nrscnew/nrsc_vision.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,ISO Certification,https://www.nrsc.gov.in/nrscnew/nrsc_iso.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Achievements & Awards,https://www.nrsc.gov.in/nrscnew/about_AandA_year2026.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Campuses,https://www.nrsc.gov.in/nrscnew/about_campuses.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Indian Missions,https://www.nrsc.gov.in/nrscnew/Data_Products.php,Possible API or data service,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Geo Physical,https://www.nrsc.gov.in/nrscnew/Dataproducts_geophysical_overview.php,Possible API or data service,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Overview,https://www.nrsc.gov.in/nrscnew/Dataproducts_Thematic_overview.php,Possible API or data service,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Planning and Programming,https://www.nrsc.gov.in/nrscnew/services_pnp.php,Possible API or data service,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Archived Data Order,https://www.nrsc.gov.in/nrscnew/archive_order_buy_irs_data.php,Possible API or data service,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Bhuvan Services,https://www.nrsc.gov.in/nrscnew/Services_Bhuvan_overview.php,Possible API or data service,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Aerial Services & Data Management,https://www.nrsc.gov.in/nrscnew/Services_AerialServices_Digital_Mapping_overview.php,Possible API or data service,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,International Disaster Support,https://www.nrsc.gov.in/nrscnew/Services_Int_Disaster_Support.php,Possible API or data service,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,EO Calibration Services,https://www.nrsc.gov.in/nrscnew/Services_EOCalibrationServices.php,Possible API or data service,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Satellite Ground Station Services,https://www.nrsc.gov.in/nrscnew/Services_Satellite_Ground_Station_Services.php,Possible API or data service,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Types of Data Products,https://www.nrsc.gov.in/nrscnew/Satellite_Handbooks.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Disaster Management Support,https://www.nrsc.gov.in/nrscnew/Apps_DMS_overview.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Forestry & Ecology,https://www.nrsc.gov.in/nrscnew/Apps_Forestry_Ecology_Overview.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Geosciences,https://www.nrsc.gov.in/nrscnew/Apps_Geosciences_overview.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Land Use-Land Cover,https://www.nrsc.gov.in/nrscnew/Apps_LULC_overview.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,RURAL DEVELOPMENT,https://www.nrsc.gov.in/nrscnew/Apps_Rural_Overview.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Urban and Infrastructure,https://www.nrsc.gov.in/nrscnew/Apps_Urban_Overview.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Water Resources,https://www.nrsc.gov.in/nrscnew/Apps_Water_Overview.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Earth and Climatic Studies,https://www.nrsc.gov.in/nrscnew/Apps_Earth_Overview.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Satellite Handbooks,https://www.nrsc.gov.in/nrscnew/Handbooks.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Atlas,https://www.nrsc.gov.in/nrscnew/resources_atlas.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Intellectual Property,https://www.nrsc.gov.in/nrscnew/resources_iproperty.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,E-books,https://www.nrsc.gov.in/nrscnew/resources_ebooks.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Utility Software,https://www.nrsc.gov.in/nrscnew/utility_softwares.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,NICES NewsLetter,https://nices.nrsc.gov.in/newsletters/index.php,HTML page,8,ph,nices.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,NewsLetters,https://www.nrsc.gov.in/nrscnew/resources_newsletters.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Technology Transfers,https://www.nrsc.gov.in/nrscnew/resources_tt_overview.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Brochures,https://www.nrsc.gov.in/nrscnew/resources_brochures.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Applications,https://www.nrsc.gov.in/nrscnew/rnd_applications.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Respond Projects,https://www.nrsc.gov.in/nrscnew/Respond_Projects.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Training Courses,https://www.nrsc.gov.in/nrscnew/Training_TC_Overview.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Outreach,https://www.nrsc.gov.in/nrscnew/OutReach_Overview.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Student Projects/Internships,https://www.nrsc.gov.in/nrscnew/Training_Student_Eligibility.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,UN-CSSTEAP@NRSC,https://www.nrsc.gov.in/nrscnew/UNCSSTEAP_Overview.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Carto DEM,https://www.nrsc.gov.in/nrscnew/Dataproducts_Thematic_cartodem.php,Possible API or data service,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Any Query,https://www.nrsc.gov.in/nrscnew/Dataproducts_Thematic_query.php,Possible API or data service,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Terms and Conditions,https://www.nrsc.gov.in/nrscnew/termsConditions.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Feedback,https://www.nrsc.gov.in/nrscnew/feedback.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Disclaimer,https://www.nrsc.gov.in/nrscnew/disclaimer.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Privacy Policy,https://www.nrsc.gov.in/nrscnew/privacypolicy.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Vigilance Administration,https://www.nrsc.gov.in/nrscnew/vigilenceAdmin.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,Web Information Manager,https://www.nrsc.gov.in/nrscnew/webmaster.php,HTML page,8,ph,www.nrsc.gov.in
+NRSC_THEMATIC_001,National Remote Sensing Centre Thematic Maps,ISRO Centres,https://www.nrsc.gov.in/nrscnew/isro_centers.php,HTML page,8,ph,www.nrsc.gov.in
+CEEW_SOIL_001,"Council on Energy, Environment and Water",Low-carbon Economy,https://www.ceew.in/research/low-carbon-economy,HTML page,7,carbon,www.ceew.in
+CEEW_SOIL_001,"Council on Energy, Environment and Water",organic farming,https://www.ceew.in/publications/sustainable-agriculture-india/organic-farming,HTML page,5,agriculture,www.ceew.in
+CEEW_SOIL_001,"Council on Energy, Environment and Water",What Drives Natural Farming Adoption in Andhra Pradesh?,https://www.ceew.in/publications/how-can-indian-policymakers-support-natural-farming-and-sustainable-agriculture-adoption-strategies,HTML page,5,agriculture,www.ceew.in
+CEEW_SOIL_001,"Council on Energy, Environment and Water",AI in agriculture:,https://www.ceew.in/publications/how-can-ai-in-agriculture-drive-crop-diversification-in-india,HTML page,5,agriculture,www.ceew.in

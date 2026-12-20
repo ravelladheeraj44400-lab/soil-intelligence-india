@@ -1,0 +1,89 @@
+{
+  "source_csv": "C:\\Users\\Dheeraj\\Downloads\\soil-nutrient-analysis.csv",
+  "source_id": "INDIA_DATA_PORTAL_SOIL_NUTRIENT_ANALYSIS_001",
+  "source_catalogue_url": "https://ckandev.indiadataportal.com/en/dataset/soil-health-card",
+  "download_url": "https://ckandev.indiadataportal.com/dataset/9f3010cc-1d5b-48ec-83f0-62d78238523c/resource/024cf507-4281-4c89-a40e-37b5add3a4df/download/soil-nutrient-analysis.csv",
+  "target_database": "C:\\Users\\Dheeraj\\Soil-Intelligence-India\\data\\processed\\soil_measurements.sqlite",
+  "target_table": "soil_nutrient_classification",
+  "rows_before_import": 10853209,
+  "new_rows_inserted_this_run": 0,
+  "existing_source_ids_skipped_this_run": 10853209,
+  "rows_missing_source_id": 0,
+  "rows_after_import": 10853209,
+  "distinct_state_codes": 32,
+  "nutrient_counts": [
+    {
+      "nutrient_name": "Boron",
+      "nutrient_type": "Micro",
+      "rows": 748479
+    },
+    {
+      "nutrient_name": "Copper",
+      "nutrient_type": "Micro",
+      "rows": 748490
+    },
+    {
+      "nutrient_name": "Electrical Conductivity",
+      "nutrient_type": "Macro",
+      "rows": 748475
+    },
+    {
+      "nutrient_name": "Iron",
+      "nutrient_type": "Micro",
+      "rows": 748501
+    },
+    {
+      "nutrient_name": "Manganese",
+      "nutrient_type": "Micro",
+      "rows": 748516
+    },
+    {
+      "nutrient_name": "Nitrogen",
+      "nutrient_type": "Macro",
+      "rows": 1122703
+    },
+    {
+      "nutrient_name": "Organic Carbon",
+      "nutrient_type": "Macro",
+      "rows": 1122793
+    },
+    {
+      "nutrient_name": "Phosphorus",
+      "nutrient_type": "Macro",
+      "rows": 1122778
+    },
+    {
+      "nutrient_name": "Potassium",
+      "nutrient_type": "Macro",
+      "rows": 1122777
+    },
+    {
+      "nutrient_name": "Soil Ph",
+      "nutrient_type": "Macro",
+      "rows": 1122664
+    },
+    {
+      "nutrient_name": "Sulphur",
+      "nutrient_type": "Micro",
+      "rows": 748491
+    },
+    {
+      "nutrient_name": "Zinc",
+      "nutrient_type": "Micro",
+      "rows": 748542
+    }
+  ],
+  "year_counts": [
+    {
+      "year": "2023-24",
+      "rows": 3753298
+    },
+    {
+      "year": "2024-25",
+      "rows": 7099911
+    }
+  ],
+  "value_semantics_status": "unverified_classification_statistic",
+  "note": "All rows are preserved by source_record_id. The original value is retained as text; numeric copy is for filtering only. No unit is assigned and no value is claimed to be a direct laboratory measurement.",
+  "completed_at_utc": "2026-12-13T12:03:29.453914+00:00"
+}

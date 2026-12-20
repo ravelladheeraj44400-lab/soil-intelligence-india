@@ -1,0 +1,189 @@
+{
+  "database": "data\\raw\\telangana_soil_atlas\\telangana_soil_atlas.sqlite",
+  "feature_table": "soil_atlas_features",
+  "total_rows": 34281,
+  "distinct_fids": 34281,
+  "duplicate_fid_count": 0,
+  "null_or_empty_attributes": 0,
+  "null_or_empty_geometry": 0,
+  "invalid_json_count": 0,
+  "district_feature_counts": [
+    {
+      "district": "Khammam",
+      "feature_count": 34280
+    }
+  ],
+  "district_mandal_feature_counts": [
+    {
+      "district": "Khammam",
+      "mandal": "Mudigonda",
+      "feature_count": 11735
+    },
+    {
+      "district": "Khammam",
+      "mandal": "Bonakal",
+      "feature_count": 10368
+    },
+    {
+      "district": "Khammam",
+      "mandal": "Chinthakani",
+      "feature_count": 9259
+    },
+    {
+      "district": "Khammam",
+      "mandal": "Chintakani",
+      "feature_count": 2917
+    },
+    {
+      "district": "Khammam",
+      "mandal": "lBonakal",
+      "feature_count": 1
+    }
+  ],
+  "unique_district_count": 1,
+  "unique_district_mandal_count": 5,
+  "unique_district_mandal_village_count": 57,
+  "soil_type_feature_counts": [
+    {
+      "soil_type": "Red Soil",
+      "feature_count": 14165
+    },
+    {
+      "soil_type": "Salt affected Soils",
+      "feature_count": 8066
+    },
+    {
+      "soil_type": "Black Soil",
+      "feature_count": 7286
+    },
+    {
+      "soil_type": "Non Soil",
+      "feature_count": 2312
+    },
+    {
+      "soil_type": "Fragmental Soil",
+      "feature_count": 1478
+    },
+    {
+      "soil_type": "Alluvial Soil",
+      "feature_count": 974
+    }
+  ],
+  "geometry_types": {
+    "ArcGIS geometry (type unspecified)": 34281
+  },
+  "geometry_spatial_references": {},
+  "sample_records": [
+    {
+      "fid": 0,
+      "district": "Khammam",
+      "mandal": "Mudigonda",
+      "village": "Vallabhi",
+      "soil_type": "Non Soil",
+      "soil_description": " ",
+      "land_capability": " ",
+      "rock_type": " ",
+      "area": 0
+    },
+    {
+      "fid": 1,
+      "district": "Khammam",
+      "mandal": "Mudigonda",
+      "village": "Vallabhi",
+      "soil_type": "Non Soil",
+      "soil_description": " ",
+      "land_capability": " ",
+      "rock_type": " ",
+      "area": 0
+    },
+    {
+      "fid": 2,
+      "district": "Khammam",
+      "mandal": "Mudigonda",
+      "village": "Vallabhi",
+      "soil_type": "Non Soil",
+      "soil_description": " ",
+      "land_capability": " ",
+      "rock_type": " ",
+      "area": 0
+    },
+    {
+      "fid": 3,
+      "district": "Khammam",
+      "mandal": "Mudigonda",
+      "village": "Mallaram",
+      "soil_type": "Non Soil",
+      "soil_description": " ",
+      "land_capability": " ",
+      "rock_type": " ",
+      "area": 0
+    },
+    {
+      "fid": 4,
+      "district": "Khammam",
+      "mandal": "Mudigonda",
+      "village": "Mallaram",
+      "soil_type": "Non Soil",
+      "soil_description": " ",
+      "land_capability": " ",
+      "rock_type": " ",
+      "area": 0
+    },
+    {
+      "fid": 5,
+      "district": "Khammam",
+      "mandal": "Mudigonda",
+      "village": "Mallaram",
+      "soil_type": "Non Soil",
+      "soil_description": " ",
+      "land_capability": " ",
+      "rock_type": " ",
+      "area": 0
+    },
+    {
+      "fid": 6,
+      "district": "Khammam",
+      "mandal": "Mudigonda",
+      "village": "Mallaram",
+      "soil_type": "Non Soil",
+      "soil_description": " ",
+      "land_capability": " ",
+      "rock_type": " ",
+      "area": 0
+    },
+    {
+      "fid": 7,
+      "district": "Khammam",
+      "mandal": "Mudigonda",
+      "village": "Mallaram",
+      "soil_type": "Non Soil",
+      "soil_description": " ",
+      "land_capability": " ",
+      "rock_type": " ",
+      "area": 0
+    },
+    {
+      "fid": 8,
+      "district": "Khammam",
+      "mandal": "Mudigonda",
+      "village": "Mallaram",
+      "soil_type": "Non Soil",
+      "soil_description": " ",
+      "land_capability": " ",
+      "rock_type": " ",
+      "area": 0
+    },
+    {
+      "fid": 9,
+      "district": "Khammam",
+      "mandal": "Mudigonda",
+      "village": "Mallaram",
+      "soil_type": "Non Soil",
+      "soil_description": " ",
+      "land_capability": " ",
+      "rock_type": " ",
+      "area": 0
+    }
+  ],
+  "interpretation_note": "Counts are feature/polygon counts, not necessarily unique villages or area totals. Do not treat Soil_Type or Soil_Descr as laboratory nutrient measurements."
+}

@@ -1,0 +1,23 @@
+{
+  "records": [],
+  "record_schema": {
+    "parameter": "Example: Nitrogen (N)",
+    "category": "Macronutrients | Secondary nutrients | Micronutrients | Chemical indicators | Physical indicators | Biological indicators",
+    "summary": "Short evidence-based finding",
+    "role_in_soil_or_plant": "Function or importance",
+    "deficiency_symptoms": "Reported deficiency symptoms, if source supports them",
+    "excess_or_risk": "Toxicity, excess or imbalance information, if source supports it",
+    "units": "Unit exactly as reported by source; leave blank if not stated",
+    "method": "Laboratory or field method; leave blank if not stated",
+    "location": "Geographic coverage or study location, if stated",
+    "soil_depth": "Sampling depth, if stated",
+    "crop_or_context": "Crop, soil type or study context, if stated",
+    "evidence_quote": "Short supporting extract from the source",
+    "source_name": "Publisher or institution",
+    "source_url": "Original URL",
+    "publication_date": "Date from source, if stated",
+    "collected_at": "Date crawler collected the source",
+    "confidence": "high | medium | low",
+    "review_status": "unreviewed | reviewed | rejected"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "dataset": "Local Government Directory (LGD) - Villages",
+  "publisher": "Ministry of Panchayati Raj",
+  "portal": "data.gov.in",
+  "resource_id": "c967fe8f-69c4-42df-8afc-8a2c98057437",
+  "api_endpoint": "https://api.data.gov.in/resource/c967fe8f-69c4-42df-8afc-8a2c98057437",
+  "api_total_reported": 720758,
+  "records_in_database": 678761,
+  "andhra_pradesh_records": 17957,
+  "page_size": 1000,
+  "database": "data\\processed\\national_geography\\lgd_villages.sqlite",
+  "national_csv": "data\\processed\\national_geography\\lgd_villages_national.csv",
+  "andhra_pradesh_csv": "data\\processed\\national_geography\\lgd_villages_andhra_pradesh.csv",
+  "raw_pages_directory": "data\\raw\\national_geography\\lgd_villages_pages",
+  "note": "Administrative directory data only; not soil measurements or boundary polygons."
+}
