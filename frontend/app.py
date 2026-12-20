@@ -2217,11 +2217,14 @@ elif page == "Village Nutrient Explorer":
         ]
         if not matches:
             # Give a useful diagnostic if the source uses a slightly different state label.
+            from urllib.parse import unquote
+
+            state_key = unquote(state_name).casefold().replace(" ", "").replace("_", "")
             state_matches = [
                 name for name in files
-                if DATASET_DIR.casefold() in name.casefold()
-                and state_name.casefold().replace(" ", "") in name.casefold().replace(" ", "")
-                and name.lower().endswith(".parquet")
+                if unquote(name).casefold().startswith(DATASET_DIR.casefold() + "/")
+                and state_key in unquote(name).casefold().replace(" ", "").replace("_", "")
+                and unquote(name).lower().endswith(".parquet")
             ]
             if state_matches:
                 matches = state_matches
