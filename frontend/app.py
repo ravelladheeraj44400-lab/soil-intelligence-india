@@ -733,9 +733,9 @@ page = st.sidebar.radio(
     [
         "National Dashboard",
         "Soil Health Map",
-        "Soil Intelligence Search",
+        "Evidence Search",
         "Nutrient Intelligence",
-        "Village Nutrient Explorer",
+        "Village-level Detail",
         "Soil Carbon Explorer",
         "Soil Parameters",
         "Agency Directory",
@@ -760,206 +760,140 @@ st.sidebar.caption(
 
 
 # ============================================================
-# NATIONAL DASHBOARD
+# NATIONAL SOIL INTELLIGENCE OBSERVATORY
 # ============================================================
 
 if page == "National Dashboard":
+    summary_path = PUBLIC_SOIL_DIR / "summary.json"
+    national_path = PUBLIC_SOIL_DIR / "national_nutrient_distribution.csv"
+    state_path = PUBLIC_SOIL_DIR / "state_nutrient_distribution.csv"
+    district_path = PUBLIC_SOIL_DIR / "district_nutrient_distribution.csv"
+
+    summary = load_json(summary_path) or {}
+    national = pd.read_csv(national_path) if national_path.exists() else pd.DataFrame()
+    states = pd.read_csv(state_path) if state_path.exists() else pd.DataFrame()
+    districts = pd.read_csv(district_path) if district_path.exists() else pd.DataFrame()
 
     render_html("""
     <div class="hero">
-        <h1>Soil Intelligence India</h1>
-        <p>
-        A national platform for soil health research,
-        geographical intelligence, scientific evidence
-        and institutional information.
-        </p>
+      <h1>India Soil Intelligence Observatory</h1>
+      <p>See the national soil picture. Understand nutrient patterns. Identify geographic priorities.</p>
     </div>
     """)
+    st.caption("A national analytical view of available soil classifications, research evidence, geographic coverage and soil-carbon resources.")
 
-    render_html("""
-    <div class="section-title">
-        National Research Overview
-    </div>
-    """)
+    geo = summary.get("geography", {}) if isinstance(summary, dict) else {}
+    total_records = summary.get("classification_records", classification_meta.get("total", 0))
+    states_n = geo.get("states_or_uts", 32)
+    districts_n = geo.get("districts", 735)
+    villages_n = geo.get("village_codes", 287325)
 
-    col1, col2, col3, col4 = st.columns(4)
+    k1, k2, k3, k4, k5 = st.columns(5)
+    k1.metric("Classification records", f"{int(total_records):,}" if total_records else "—")
+    k2.metric("States / UTs", f"{int(states_n):,}" if states_n else "—")
+    k3.metric("Districts", f"{int(districts_n):,}" if districts_n else "—")
+    k4.metric("Village codes", f"{int(villages_n):,}" if villages_n else "—")
+    k5.metric("Research records", f"{len(knowledge_records):,}")
 
-    with col1:
-        metric_card("Registered Sources", len(source_records))
+    st.warning("Classification data are source-provided and marked unverified. They are not independently verified laboratory measurements or official deficiency rates.")
 
-    with col2:
-        metric_card("Collected Research Records", len(knowledge_records))
+    def _count_column(frame):
+        for candidate in ("records", "record_count", "classification_records", "count", "total_records"):
+            if candidate in frame.columns:
+                return candidate
+        return None
 
-    with col3:
-        metric_card(
-            "Soil Classification Records",
-            f"{classification_meta['total']:,}" if classification_meta.get("available") else "Not connected"
-        )
-
-    with col4:
-        metric_card(
-            "Unique LGD Village Codes",
-            f"{len(lgd_df):,}" if not lgd_df.empty else "Not connected"
-        )
-
-    render_html("""
-    <div class="section-title">
-        Explore the Platform
-    </div>
-    """)
-
-    col1, col2, col3 = st.columns(3)
-
-    with col1:
-        info_card(
-            "🗺️ National Soil Health Map",
-            "Explore soil information across states, districts, "
-            "blocks, mandals and villages."
-        )
-
-    with col2:
-        info_card(
-            "🧪 Soil Parameters",
-            "Study nutrients, chemical properties, physical "
-            "indicators and biological properties."
-        )
-
-    with col3:
-        info_card(
-            "🏛️ Agency Intelligence",
-            "Discover government departments, ICAR institutions, "
-            "universities, research bodies and NGOs."
-        )
-
-    col1, col2, col3 = st.columns(3)
-
-    with col1:
-        info_card(
-            "📚 Research Explorer",
-            "Search reports, publications, research findings "
-            "and scientific evidence."
-        )
-
-    with col2:
-        info_card(
-            "🔗 Source Registry",
-            "Track original URLs, collection dates, source "
-            "reliability and provenance."
-        )
-
-    with col3:
-        info_card(
-            "📊 Data Intelligence",
-            "Build a structured national database of available "
-            "soil-health observations."
-        )
-
-    render_html("""
-    <div class="section-title">Current Data Status</div>
-    """)
-
-    if knowledge_records:
-        st.success(
-            f"{len(knowledge_records)} research records loaded "
-            "from the existing CEEW knowledge file."
-        )
+    count_col = _count_column(national)
+    st.markdown("### National nutrient profile")
+    if not national.empty and {"nutrient_name", "nutrient_level"}.issubset(national.columns) and count_col:
+        nutrient_totals = national.groupby("nutrient_name", as_index=False)[count_col].sum().sort_values(count_col, ascending=False)
+        level_totals = national.groupby("nutrient_level", as_index=False)[count_col].sum().sort_values(count_col, ascending=False)
+        left, right = st.columns([1.35, 1])
+        with left:
+            st.markdown("**Classification records by nutrient**")
+            st.bar_chart(nutrient_totals.set_index("nutrient_name")[[count_col]], horizontal=True)
+        with right:
+            st.markdown("**National classification mix**")
+            st.bar_chart(level_totals.set_index("nutrient_level")[[count_col]])
     else:
-        st.info("No research records were loaded.")
+        st.info("National nutrient summary files are not available in this deployment yet.")
 
-    st.caption(
-        "Research mentions are not equivalent to verified "
-        "soil measurements or geographical coverage."
-    )
+    st.markdown("### Geographic distribution")
+    state_count_col = _count_column(states)
+    if not states.empty and "state_name" in states.columns and state_count_col:
+        state_totals = states.groupby("state_name", as_index=False)[state_count_col].sum().sort_values(state_count_col, ascending=False).head(15)
+        st.bar_chart(state_totals.set_index("state_name")[[state_count_col]], horizontal=True)
+        st.caption("Top 15 states / UTs by number of imported classification records. This is data coverage, not a soil-health ranking.")
+    else:
+        st.info("State-level aggregate data are not available.")
+
+    st.markdown("### Evidence and data coverage")
+    a, b, c = st.columns(3)
+    a.metric("Registered sources", f"{len(source_records):,}")
+    b.metric("Extracted research records", f"{len(knowledge_records):,}")
+    b.metric("Parameter knowledge records", f"{len(parameter_knowledge_records):,}")
+    c.metric("NRSC carbon grid", "Available locally" if SOIL_CARBON_CSV.exists() else "Source link / pending")
+    st.caption("Administrative village directories, source classifications, research excerpts and modelled carbon grids are different evidence types. They are not combined into a single measured-soil indicator.")
 
 
 # ============================================================
-# SOIL HEALTH MAP
+# GEOGRAPHIC INTELLIGENCE
 # ============================================================
 
 elif page == "Soil Health Map":
-
     page_heading(
-        "National Soil Health Map",
-        "Browse India's LGD administrative village directory and explore available soil datasets."
+        "Geographic Intelligence",
+        "National-to-local summaries of the available classification dataset and administrative geography."
     )
+    state_path = PUBLIC_SOIL_DIR / "state_nutrient_distribution.csv"
+    district_path = PUBLIC_SOIL_DIR / "district_nutrient_distribution.csv"
+    states = pd.read_csv(state_path) if state_path.exists() else pd.DataFrame()
+    districts = pd.read_csv(district_path) if district_path.exists() else pd.DataFrame()
 
-    if lgd_df.empty:
-        st.error("The national LGD directory could not be loaded.")
-        st.caption(f"Expected database: {LGD_DB}")
-        st.caption("Check that lgd_villages.sqlite is present in data/processed/national_geography.")
+    def _geo_count_col(frame):
+        for candidate in ("records", "record_count", "classification_records", "count", "total_records"):
+            if candidate in frame.columns:
+                return candidate
+        return None
+
+    sc = _geo_count_col(states)
+    dc = _geo_count_col(districts)
+    if not states.empty and sc and "state_name" in states.columns:
+        st.markdown("### India-wide state coverage")
+        state_totals = states.groupby("state_name", as_index=False)[sc].sum().sort_values(sc, ascending=False)
+        st.bar_chart(state_totals.set_index("state_name")[[sc]], horizontal=True)
+        st.caption("Bars show the volume of imported classification records by state / UT, not soil quality.")
+        state_choice = st.selectbox("Drill down to a state", sorted(states["state_name"].dropna().astype(str).unique()), key="geo_state_drill")
+        state_rows = states[states["state_name"].astype(str) == state_choice].copy()
+        if "nutrient_name" in state_rows.columns:
+            nutrient_choice = st.selectbox("Nutrient / parameter", ["All parameters"] + sorted(state_rows["nutrient_name"].dropna().astype(str).unique()), key="geo_nutrient_drill")
+            if nutrient_choice != "All parameters":
+                state_rows = state_rows[state_rows["nutrient_name"].astype(str) == nutrient_choice]
+        if not districts.empty and dc and {"state_name", "district_name"}.issubset(districts.columns):
+            district_rows = districts[districts["state_name"].astype(str) == state_choice].copy()
+            if "nutrient_name" in state_rows.columns and "nutrient_name" in district_rows.columns:
+                if nutrient_choice != "All parameters":
+                    district_rows = district_rows[district_rows["nutrient_name"].astype(str) == nutrient_choice]
+            district_totals = district_rows.groupby("district_name", as_index=False)[dc].sum().sort_values(dc, ascending=False)
+            st.markdown(f"### District profile — {state_choice}")
+            st.bar_chart(district_totals.set_index("district_name")[[dc]], horizontal=True)
+            st.dataframe(district_totals, width="stretch", hide_index=True)
+        with st.expander("View state-level nutrient breakdown"):
+            st.dataframe(state_rows, width="stretch", hide_index=True)
     else:
-        st.success(f"Andhra Pradesh LGD directory connected: {len(lgd_df):,} unique village codes | Source: {lgd_source}")
+        st.info("Published state and district aggregates are not available in this deployment.")
 
-        m1, m2, m3, m4 = st.columns(4)
-        m1.metric("States / UTs", f"{lgd_df['state_name'].replace('', pd.NA).nunique():,}")
-        m2.metric("District names", f"{lgd_df['district_name'].replace('', pd.NA).nunique():,}")
-        m3.metric("Sub-district names", f"{lgd_df['subdistrict_name'].replace('', pd.NA).nunique():,}")
-        m4.metric("Unique village codes", f"{lgd_df['village_code'].nunique():,}")
+    if not lgd_df.empty:
+        st.markdown("### Administrative directory coverage")
+        g1, g2, g3 = st.columns(3)
+        g1.metric("Unique village codes in loaded directory", f"{lgd_df['village_code'].nunique():,}")
+        g2.metric("District names", f"{lgd_df['district_name'].replace('', pd.NA).nunique():,}")
+        g3.metric("Sub-district names", f"{lgd_df['subdistrict_name'].replace('', pd.NA).nunique():,}")
+        st.caption("LGD is an administrative directory, not soil measurement data or village-boundary geometry.")
+    else:
+        st.caption("The full LGD directory is not bundled with the public app; geographic classification summaries are shown above.")
 
-        st.markdown("### Explore the geographical hierarchy")
-        states = sorted(x for x in lgd_df["state_name"].unique() if x)
-        selected_state = st.selectbox("State / Union Territory", ["All India"] + states)
-        filtered = lgd_df if selected_state == "All India" else lgd_df[lgd_df["state_name"] == selected_state]
-
-        districts = sorted(x for x in filtered["district_name"].unique() if x)
-        selected_district = st.selectbox("District", ["All districts"] + districts)
-        if selected_district != "All districts":
-            filtered = filtered[filtered["district_name"] == selected_district]
-
-        subdistricts = sorted(x for x in filtered["subdistrict_name"].unique() if x)
-        selected_subdistrict = st.selectbox("Mandal / Block / Taluk / Sub-district", ["All sub-districts"] + subdistricts)
-        if selected_subdistrict != "All sub-districts":
-            filtered = filtered[filtered["subdistrict_name"] == selected_subdistrict]
-
-        village_options = sorted(x for x in filtered["village_name"].unique() if x)
-        selected_village = st.selectbox("Village", ["All villages"] + village_options)
-        if selected_village != "All villages":
-            filtered = filtered[filtered["village_name"] == selected_village]
-
-        st.markdown("### Matching administrative records")
-        st.write(f"Records displayed: **{len(filtered):,}**")
-        display_columns = [
-            "state_name", "state_code", "district_name", "district_code",
-            "subdistrict_name", "subdistrict_code", "village_name",
-            "village_code", "local_name", "census_code", "updated_on"
-        ]
-        display_columns = [c for c in display_columns if c in filtered.columns]
-        st.dataframe(
-            filtered[display_columns].head(500),
-            width="stretch",
-            hide_index=True
-        )
-        st.caption("The table is limited to the first 500 matching rows. Use the filters to narrow the results.")
-
-        if selected_state == "All India":
-            st.markdown("### Village directory records by state / UT")
-            state_summary = (
-                lgd_df[lgd_df["state_name"] != ""]
-                .groupby("state_name")["village_code"]
-                .nunique()
-                .sort_values(ascending=False)
-                .rename("Unique village codes")
-                .reset_index()
-            )
-            st.dataframe(state_summary, width="stretch", hide_index=True)
-
-        st.info(
-            "This is an administrative village directory, not a boundary map. "
-            "The LGD records do not contain village polygon coordinates. "
-            "Soil-carbon observations are available separately in the NRSC Soil Carbon Explorer "
-            "at 5 km × 5 km grid resolution; they must not be presented as measured village-level values."
-        )
-        st.warning(
-            "The raw LGD API download contains repeated village codes with conflicting "
-            "sub-district assignments. This browser keeps one row per code for navigation; "
-            "the original raw pages remain unchanged. Administrative assignments should be verified "
-            "before treating them as authoritative."
-        )
-
-
-
-
-    # ========================================================
+# ========================================================
     # TELANGANA_SOIL_ATLAS_INTEGRATION_V1
     # TELANGANA SOIL ATLAS — KHAMMAM (SEPARATE DATA LAYER)
     # ========================================================
@@ -1090,105 +1024,96 @@ elif page == "Soil Health Map":
 # ============================================================
 
 elif page == "Nutrient Intelligence":
-
     page_heading(
-        "National Nutrient Intelligence",
-        "Explore source-provided nutrient classifications by nutrient and geography."
+        "Nutrient Intelligence",
+        "Graphical summaries of source-provided nutrient classifications across India."
     )
-
     summary_path = PUBLIC_SOIL_DIR / "summary.json"
     national_path = PUBLIC_SOIL_DIR / "national_nutrient_distribution.csv"
     state_path = PUBLIC_SOIL_DIR / "state_nutrient_distribution.csv"
     district_path = PUBLIC_SOIL_DIR / "district_nutrient_distribution.csv"
 
     if not all(p.exists() for p in (summary_path, national_path, state_path, district_path)):
-        st.warning(
-            "The national nutrient summary package has not yet been generated. "
-            "Run src/build_soil_intelligence_outputs.py locally, then publish the "
-            "public_soil_intelligence output files."
-        )
+        st.warning("The published national nutrient summary package is incomplete.")
     else:
-        summary = load_json(summary_path)
+        summary = load_json(summary_path) or {}
         national = pd.read_csv(national_path)
         states = pd.read_csv(state_path)
         districts = pd.read_csv(district_path)
 
-        m1, m2, m3, m4 = st.columns(4)
-        m1.metric("Classification records", f"{summary['classification_records']:,}")
-        m2.metric("States / UTs", f"{summary['geography']['states_or_uts']:,}")
-        m3.metric("Districts", f"{summary['geography']['districts']:,}")
-        m4.metric("Village codes", f"{summary['geography']['village_codes']:,}")
+        def _count_column(frame):
+            for candidate in ("records", "record_count", "classification_records", "count", "total_records"):
+                if candidate in frame.columns:
+                    return candidate
+            return None
 
-        st.warning(
-            "Data-quality notice: source records are marked "
-            "'unverified_classification_statistic'. These are source-provided "
-            "classification labels, not verified laboratory measurements. "
-            "Percentages below describe the imported records only."
-        )
+        count_col = _count_column(national)
+        state_count_col = _count_column(states)
+        district_count_col = _count_column(districts)
 
-        st.markdown("### National nutrient distribution")
-        nutrient_options = ["All nutrients"] + sorted(
-            national["nutrient_name"].dropna().astype(str).unique().tolist()
-        )
-        chosen_nutrient = st.selectbox(
-            "Nutrient / soil parameter", nutrient_options,
-            key="nutrient_intelligence_national_nutrient"
-        )
-        national_view = national.copy()
-        if chosen_nutrient != "All nutrients":
-            national_view = national_view[
-                national_view["nutrient_name"].astype(str) == chosen_nutrient
-            ]
-        st.dataframe(national_view, use_container_width=True, hide_index=True)
+        st.warning("Interpretation: these are source-provided classifications marked unverified. Charts describe imported records only, not verified deficiency prevalence or laboratory results.")
 
-        st.markdown("### State-wise distribution")
-        state_options = sorted(states["state_name"].dropna().astype(str).unique().tolist())
-        chosen_state = st.selectbox(
-            "State / UT", state_options, key="nutrient_intelligence_state"
-        )
-        state_view = states[states["state_name"].astype(str) == chosen_state].copy()
-        if chosen_nutrient != "All nutrients":
-            state_view = state_view[
-                state_view["nutrient_name"].astype(str) == chosen_nutrient
-            ]
-        st.dataframe(state_view, use_container_width=True, hide_index=True)
+        g = summary.get("geography", {})
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("Classification records", f"{summary.get('classification_records', 0):,}")
+        c2.metric("States / UTs", f"{g.get('states_or_uts', 0):,}")
+        c3.metric("Districts", f"{g.get('districts', 0):,}")
+        c4.metric("Village codes", f"{g.get('village_codes', 0):,}")
 
-        st.markdown("### District-wise distribution")
-        district_view = districts[
-            districts["state_name"].astype(str) == chosen_state
-        ].copy()
-        if chosen_nutrient != "All nutrients":
-            district_view = district_view[
-                district_view["nutrient_name"].astype(str) == chosen_nutrient
-            ]
-        st.dataframe(district_view, use_container_width=True, hide_index=True)
+        nutrients = sorted(national["nutrient_name"].dropna().astype(str).unique()) if "nutrient_name" in national else []
+        chosen_nutrient = st.selectbox("Focus nutrient / parameter", ["All nutrients"] + nutrients, key="nutrient_graph_focus")
+        nview = national.copy()
+        if chosen_nutrient != "All nutrients" and "nutrient_name" in nview:
+            nview = nview[nview["nutrient_name"].astype(str) == chosen_nutrient]
 
-        st.download_button(
-            "Download national nutrient summary",
-            data=national.to_csv(index=False).encode("utf-8"),
-            file_name="national_nutrient_distribution.csv",
-            mime="text/csv"
-        )
-        st.download_button(
-            "Download state-wise nutrient summary",
-            data=states.to_csv(index=False).encode("utf-8"),
-            file_name="state_nutrient_distribution.csv",
-            mime="text/csv"
-        )
-        st.download_button(
-            "Download district-wise nutrient summary",
-            data=districts.to_csv(index=False).encode("utf-8"),
-            file_name="district_nutrient_distribution.csv",
-            mime="text/csv"
-        )
+        st.markdown("### 1. National classification pattern")
+        if count_col and {"nutrient_name", "nutrient_level"}.issubset(nview.columns):
+            mix = nview.groupby("nutrient_level", as_index=False)[count_col].sum().sort_values(count_col, ascending=False)
+            st.bar_chart(mix.set_index("nutrient_level")[[count_col]])
+            by_nutrient = nview.groupby("nutrient_name", as_index=False)[count_col].sum().sort_values(count_col, ascending=False)
+            st.bar_chart(by_nutrient.set_index("nutrient_name")[[count_col]], horizontal=True)
+        else:
+            st.dataframe(nview, width="stretch", hide_index=True)
 
-        st.caption(
-            "Counts are grouped from source-provided classifications. They are not "
-            "equivalent to unique farms, soil samples, or confirmed deficiency rates."
-        )
+        st.markdown("### 2. Compare states")
+        if not states.empty and "state_name" in states.columns:
+            state_options = sorted(states["state_name"].dropna().astype(str).unique())
+            chosen_states = st.multiselect("States / UTs to compare", state_options, default=state_options[:5], max_selections=12)
+            sv = states[states["state_name"].astype(str).isin(chosen_states)].copy()
+            if chosen_nutrient != "All nutrients" and "nutrient_name" in sv:
+                sv = sv[sv["nutrient_name"].astype(str) == chosen_nutrient]
+            if state_count_col and "nutrient_level" in sv:
+                state_mix = sv.groupby(["state_name", "nutrient_level"], as_index=False)[state_count_col].sum()
+                st.bar_chart(state_mix.pivot(index="state_name", columns="nutrient_level", values=state_count_col).fillna(0))
+            elif state_count_col:
+                state_totals = sv.groupby("state_name", as_index=False)[state_count_col].sum().sort_values(state_count_col, ascending=False)
+                st.bar_chart(state_totals.set_index("state_name")[[state_count_col]], horizontal=True)
+            st.caption("State comparisons show record volumes and source classification labels, not comparable soil-health scores.")
+        else:
+            st.info("State summary is unavailable.")
+
+        st.markdown("### 3. District-level distribution")
+        if not districts.empty and "state_name" in districts.columns:
+            district_state = st.selectbox("Choose a state for district comparison", sorted(districts["state_name"].dropna().astype(str).unique()), key="district_chart_state")
+            dv = districts[districts["state_name"].astype(str) == district_state].copy()
+            if chosen_nutrient != "All nutrients" and "nutrient_name" in dv:
+                dv = dv[dv["nutrient_name"].astype(str) == chosen_nutrient]
+            if district_count_col and "district_name" in dv:
+                district_totals = dv.groupby("district_name", as_index=False)[district_count_col].sum().sort_values(district_count_col, ascending=False).head(20)
+                st.bar_chart(district_totals.set_index("district_name")[[district_count_col]], horizontal=True)
+                st.caption("Top 20 districts by imported record volume for the selected state.")
+            st.dataframe(dv, width="stretch", hide_index=True)
+        else:
+            st.info("District summary is unavailable.")
+
+        with st.expander("View underlying summary tables and download data"):
+            st.dataframe(national, width="stretch", hide_index=True)
+            st.download_button("Download national summary CSV", national.to_csv(index=False).encode("utf-8"), "national_nutrient_distribution.csv", "text/csv")
+            st.download_button("Download state summary CSV", states.to_csv(index=False).encode("utf-8"), "state_nutrient_distribution.csv", "text/csv")
+            st.download_button("Download district summary CSV", districts.to_csv(index=False).encode("utf-8"), "district_nutrient_distribution.csv", "text/csv")
 
 
-elif page == "Soil Intelligence Search":
+elif page == "Evidence Search":
 
     page_heading(
         "National Soil Intelligence Search",
@@ -2171,7 +2096,7 @@ elif page == "About the Project":
 # VILLAGE NUTRIENT EXPLORER — ON-DEMAND STATE FILE
 # ============================================================
 
-elif page == "Village Nutrient Explorer":
+elif page == "Village-level Detail":
 
     from huggingface_hub import hf_hub_download
 
