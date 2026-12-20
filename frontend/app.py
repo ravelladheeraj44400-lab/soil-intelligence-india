@@ -2201,14 +2201,40 @@ elif page == "Village Nutrient Explorer":
         key="village_explorer_state_v2"
     )
 
-    @st.cache_data(show_spinner="Downloading selected state's village data...")
+    @st.cache_data(show_spinner="Finding and downloading selected state data...")
     def _load_one_state(state_name):
-        # Each uploaded Parquet partition is one state; do not fetch the full repository.
-        filename = f"{DATASET_DIR}/state_name={state_name}/data_0.parquet"
+        from huggingface_hub import HfApi, hf_hub_download
+        api = HfApi()
+        files = api.list_repo_files(
+            repo_id=REPO_ID,
+            repo_type="dataset"
+        )
+        # Resolve the actual uploaded partition path instead of assuming its spelling.
+        prefix = f"{DATASET_DIR}/state_name={state_name}/".casefold()
+        matches = [
+            name for name in files
+            if name.casefold().startswith(prefix) and name.lower().endswith(".parquet")
+        ]
+        if not matches:
+            # Give a useful diagnostic if the source uses a slightly different state label.
+            state_matches = [
+                name for name in files
+                if DATASET_DIR.casefold() in name.casefold()
+                and state_name.casefold().replace(" ", "") in name.casefold().replace(" ", "")
+                and name.lower().endswith(".parquet")
+            ]
+            if state_matches:
+                matches = state_matches
+            else:
+                available = [name for name in files if name.startswith(DATASET_DIR + "/")][:12]
+                raise FileNotFoundError(
+                    f"No Parquet partition found for {state_name}. "
+                    f"Example repository files: {available}"
+                )
         local_file = hf_hub_download(
             repo_id=REPO_ID,
             repo_type="dataset",
-            filename=filename
+            filename=matches[0]
         )
         return pd.read_parquet(local_file, engine="pyarrow")
 
