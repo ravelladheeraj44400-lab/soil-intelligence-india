@@ -31,6 +31,7 @@ LGD_AP_CSV = ROOT / "data" / "processed" / "national_geography" / "lgd_villages_
 LGD_NATIONAL_CSV = ROOT / "data" / "processed" / "national_geography" / "lgd_villages_national.csv"
 PARAMETER_KNOWLEDGE_FILE = ROOT / "data" / "processed" / "soil_parameter_knowledge.json"
 SOIL_MEASUREMENTS_DB = ROOT / "data" / "processed" / "soil_measurements.sqlite"
+PUBLIC_SOIL_DIR = ROOT / "data" / "processed" / "public_soil_intelligence"
 
 # Telangana Soil Atlas (Khammam district coverage only)
 TELANGANA_ATLAS_DB = (
@@ -733,6 +734,7 @@ page = st.sidebar.radio(
         "National Dashboard",
         "Soil Health Map",
         "Soil Intelligence Search",
+        "Nutrient Intelligence",
         "Soil Carbon Explorer",
         "Soil Parameters",
         "Agency Directory",
@@ -1085,6 +1087,105 @@ elif page == "Soil Health Map":
 # ============================================================
 # SOIL INTELLIGENCE SEARCH
 # ============================================================
+
+elif page == "Nutrient Intelligence":
+
+    page_heading(
+        "National Nutrient Intelligence",
+        "Explore source-provided nutrient classifications by nutrient and geography."
+    )
+
+    summary_path = PUBLIC_SOIL_DIR / "summary.json"
+    national_path = PUBLIC_SOIL_DIR / "national_nutrient_distribution.csv"
+    state_path = PUBLIC_SOIL_DIR / "state_nutrient_distribution.csv"
+    district_path = PUBLIC_SOIL_DIR / "district_nutrient_distribution.csv"
+
+    if not all(p.exists() for p in (summary_path, national_path, state_path, district_path)):
+        st.warning(
+            "The national nutrient summary package has not yet been generated. "
+            "Run src/build_soil_intelligence_outputs.py locally, then publish the "
+            "public_soil_intelligence output files."
+        )
+    else:
+        summary = load_json(summary_path)
+        national = pd.read_csv(national_path)
+        states = pd.read_csv(state_path)
+        districts = pd.read_csv(district_path)
+
+        m1, m2, m3, m4 = st.columns(4)
+        m1.metric("Classification records", f"{summary['classification_records']:,}")
+        m2.metric("States / UTs", f"{summary['geography']['states_or_uts']:,}")
+        m3.metric("Districts", f"{summary['geography']['districts']:,}")
+        m4.metric("Village codes", f"{summary['geography']['village_codes']:,}")
+
+        st.warning(
+            "Data-quality notice: source records are marked "
+            "'unverified_classification_statistic'. These are source-provided "
+            "classification labels, not verified laboratory measurements. "
+            "Percentages below describe the imported records only."
+        )
+
+        st.markdown("### National nutrient distribution")
+        nutrient_options = ["All nutrients"] + sorted(
+            national["nutrient_name"].dropna().astype(str).unique().tolist()
+        )
+        chosen_nutrient = st.selectbox(
+            "Nutrient / soil parameter", nutrient_options,
+            key="nutrient_intelligence_national_nutrient"
+        )
+        national_view = national.copy()
+        if chosen_nutrient != "All nutrients":
+            national_view = national_view[
+                national_view["nutrient_name"].astype(str) == chosen_nutrient
+            ]
+        st.dataframe(national_view, use_container_width=True, hide_index=True)
+
+        st.markdown("### State-wise distribution")
+        state_options = sorted(states["state_name"].dropna().astype(str).unique().tolist())
+        chosen_state = st.selectbox(
+            "State / UT", state_options, key="nutrient_intelligence_state"
+        )
+        state_view = states[states["state_name"].astype(str) == chosen_state].copy()
+        if chosen_nutrient != "All nutrients":
+            state_view = state_view[
+                state_view["nutrient_name"].astype(str) == chosen_nutrient
+            ]
+        st.dataframe(state_view, use_container_width=True, hide_index=True)
+
+        st.markdown("### District-wise distribution")
+        district_view = districts[
+            districts["state_name"].astype(str) == chosen_state
+        ].copy()
+        if chosen_nutrient != "All nutrients":
+            district_view = district_view[
+                district_view["nutrient_name"].astype(str) == chosen_nutrient
+            ]
+        st.dataframe(district_view, use_container_width=True, hide_index=True)
+
+        st.download_button(
+            "Download national nutrient summary",
+            data=national.to_csv(index=False).encode("utf-8"),
+            file_name="national_nutrient_distribution.csv",
+            mime="text/csv"
+        )
+        st.download_button(
+            "Download state-wise nutrient summary",
+            data=states.to_csv(index=False).encode("utf-8"),
+            file_name="state_nutrient_distribution.csv",
+            mime="text/csv"
+        )
+        st.download_button(
+            "Download district-wise nutrient summary",
+            data=districts.to_csv(index=False).encode("utf-8"),
+            file_name="district_nutrient_distribution.csv",
+            mime="text/csv"
+        )
+
+        st.caption(
+            "Counts are grouped from source-provided classifications. They are not "
+            "equivalent to unique farms, soil samples, or confirmed deficiency rates."
+        )
+
 
 elif page == "Soil Intelligence Search":
 

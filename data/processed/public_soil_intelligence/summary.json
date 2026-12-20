@@ -1,0 +1,14 @@
+{
+  "generated_at_utc": "2026-12-20T00:31:08.721388+00:00",
+  "database": "soil_measurements.sqlite",
+  "table": "soil_nutrient_classification",
+  "classification_records": 10853209,
+  "geography": {
+    "states_or_uts": 32,
+    "districts": 738,
+    "blocks": 6585,
+    "village_codes": 287325
+  },
+  "direct_measurement_records": 0,
+  "interpretation_warning": "Source-provided classification labels only. The current database marks value_semantics_status as unverified_classification_statistic. Do not interpret counts as verified laboratory measurements or apply deficiency thresholds beyond the source-provided labels."
+}

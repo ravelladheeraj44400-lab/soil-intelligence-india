@@ -1,0 +1,30 @@
+﻿nutrient_name,nutrient_type,nutrient_level,value_semantics_status,record_count,states,districts,blocks,villages
+Boron,Micro,Deficient,unverified_classification_statistic,374231,32,738,6585,287325
+Boron,Micro,Sufficient,unverified_classification_statistic,374248,32,738,6585,287325
+Copper,Micro,Deficient,unverified_classification_statistic,374201,32,738,6585,287325
+Copper,Micro,Sufficient,unverified_classification_statistic,374289,32,738,6585,287325
+Electrical Conductivity,Macro,Non Saline,unverified_classification_statistic,374293,32,738,6585,287325
+Electrical Conductivity,Macro,Saline,unverified_classification_statistic,374182,32,738,6585,287325
+Iron,Micro,Deficient,unverified_classification_statistic,374217,32,738,6585,287325
+Iron,Micro,Sufficient,unverified_classification_statistic,374284,32,738,6585,287325
+Manganese,Micro,Deficient,unverified_classification_statistic,374231,32,738,6585,287325
+Manganese,Micro,Sufficient,unverified_classification_statistic,374285,32,738,6585,287325
+Nitrogen,Macro,High,unverified_classification_statistic,374191,32,738,6585,287325
+Nitrogen,Macro,Low,unverified_classification_statistic,374260,32,738,6585,287325
+Nitrogen,Macro,Medium,unverified_classification_statistic,374252,32,738,6585,287325
+Organic Carbon,Macro,High,unverified_classification_statistic,374255,32,738,6585,287325
+Organic Carbon,Macro,Low,unverified_classification_statistic,374269,32,738,6585,287325
+Organic Carbon,Macro,Medium,unverified_classification_statistic,374269,32,738,6585,287325
+Phosphorus,Macro,High,unverified_classification_statistic,374269,32,738,6585,287325
+Phosphorus,Macro,Low,unverified_classification_statistic,374231,32,738,6585,287325
+Phosphorus,Macro,Medium,unverified_classification_statistic,374278,32,738,6585,287325
+Potassium,Macro,High,unverified_classification_statistic,374270,32,738,6585,287325
+Potassium,Macro,Low,unverified_classification_statistic,374220,32,738,6585,287325
+Potassium,Macro,Medium,unverified_classification_statistic,374287,32,738,6585,287325
+Soil Ph,Macro,Acidic,unverified_classification_statistic,374208,32,738,6585,287325
+Soil Ph,Macro,Alkaline,unverified_classification_statistic,374164,32,738,6585,287325
+Soil Ph,Macro,Neutral,unverified_classification_statistic,374292,32,738,6585,287325
+Sulphur,Micro,Deficient,unverified_classification_statistic,374219,32,738,6585,287325
+Sulphur,Micro,Sufficient,unverified_classification_statistic,374272,32,738,6585,287325
+Zinc,Micro,Deficient,unverified_classification_statistic,374271,32,738,6585,287325
+Zinc,Micro,Sufficient,unverified_classification_statistic,374271,32,738,6585,287325

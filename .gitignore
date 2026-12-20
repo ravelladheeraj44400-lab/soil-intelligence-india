@@ -28,3 +28,5 @@ data/processed/national_geography/lgd_villages_national.csv
 
 # Temporary discovery file
 bhuvan_capabilities.xml
+
+data/processed/public_soil_intelligence/village_nutrient_distribution.csv

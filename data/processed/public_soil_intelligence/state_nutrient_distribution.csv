@@ -1,0 +1,929 @@
+﻿state_name,state_code,nutrient_name,nutrient_type,nutrient_level,value_semantics_status,record_count,districts,blocks,villages
+Andaman And Nicobar Islands,35,Boron,Micro,Deficient,unverified_classification_statistic,262,3,9,224
+Andaman And Nicobar Islands,35,Boron,Micro,Sufficient,unverified_classification_statistic,263,3,9,224
+Andaman And Nicobar Islands,35,Copper,Micro,Deficient,unverified_classification_statistic,262,3,9,224
+Andaman And Nicobar Islands,35,Copper,Micro,Sufficient,unverified_classification_statistic,263,3,9,224
+Andaman And Nicobar Islands,35,Electrical Conductivity,Macro,Non Saline,unverified_classification_statistic,263,3,9,224
+Andaman And Nicobar Islands,35,Electrical Conductivity,Macro,Saline,unverified_classification_statistic,263,3,9,224
+Andaman And Nicobar Islands,35,Iron,Micro,Deficient,unverified_classification_statistic,262,3,9,224
+Andaman And Nicobar Islands,35,Iron,Micro,Sufficient,unverified_classification_statistic,263,3,9,224
+Andaman And Nicobar Islands,35,Manganese,Micro,Deficient,unverified_classification_statistic,262,3,9,224
+Andaman And Nicobar Islands,35,Manganese,Micro,Sufficient,unverified_classification_statistic,263,3,9,224
+Andaman And Nicobar Islands,35,Nitrogen,Macro,High,unverified_classification_statistic,262,3,9,224
+Andaman And Nicobar Islands,35,Nitrogen,Macro,Low,unverified_classification_statistic,263,3,9,224
+Andaman And Nicobar Islands,35,Nitrogen,Macro,Medium,unverified_classification_statistic,262,3,9,224
+Andaman And Nicobar Islands,35,Organic Carbon,Macro,High,unverified_classification_statistic,262,3,9,224
+Andaman And Nicobar Islands,35,Organic Carbon,Macro,Low,unverified_classification_statistic,263,3,9,224
+Andaman And Nicobar Islands,35,Organic Carbon,Macro,Medium,unverified_classification_statistic,262,3,9,224
+Andaman And Nicobar Islands,35,Phosphorus,Macro,High,unverified_classification_statistic,262,3,9,224
+Andaman And Nicobar Islands,35,Phosphorus,Macro,Low,unverified_classification_statistic,263,3,9,224
+Andaman And Nicobar Islands,35,Phosphorus,Macro,Medium,unverified_classification_statistic,262,3,9,224
+Andaman And Nicobar Islands,35,Potassium,Macro,High,unverified_classification_statistic,262,3,9,224
+Andaman And Nicobar Islands,35,Potassium,Macro,Low,unverified_classification_statistic,263,3,9,224
+Andaman And Nicobar Islands,35,Potassium,Macro,Medium,unverified_classification_statistic,262,3,9,224
+Andaman And Nicobar Islands,35,Soil Ph,Macro,Acidic,unverified_classification_statistic,262,3,9,224
+Andaman And Nicobar Islands,35,Soil Ph,Macro,Alkaline,unverified_classification_statistic,262,3,9,224
+Andaman And Nicobar Islands,35,Soil Ph,Macro,Neutral,unverified_classification_statistic,263,3,9,224
+Andaman And Nicobar Islands,35,Sulphur,Micro,Deficient,unverified_classification_statistic,263,3,9,224
+Andaman And Nicobar Islands,35,Sulphur,Micro,Sufficient,unverified_classification_statistic,262,3,9,224
+Andaman And Nicobar Islands,35,Zinc,Micro,Deficient,unverified_classification_statistic,263,3,9,224
+Andaman And Nicobar Islands,35,Zinc,Micro,Sufficient,unverified_classification_statistic,262,3,9,224
+Andhra Pradesh,28,Boron,Micro,Deficient,unverified_classification_statistic,24355,26,665,14021
+Andhra Pradesh,28,Boron,Micro,Sufficient,unverified_classification_statistic,24356,26,665,14021
+Andhra Pradesh,28,Copper,Micro,Deficient,unverified_classification_statistic,24355,26,665,14021
+Andhra Pradesh,28,Copper,Micro,Sufficient,unverified_classification_statistic,24356,26,665,14021
+Andhra Pradesh,28,Electrical Conductivity,Macro,Non Saline,unverified_classification_statistic,24356,26,665,14021
+Andhra Pradesh,28,Electrical Conductivity,Macro,Saline,unverified_classification_statistic,24353,26,665,14021
+Andhra Pradesh,28,Iron,Micro,Deficient,unverified_classification_statistic,24355,26,665,14021
+Andhra Pradesh,28,Iron,Micro,Sufficient,unverified_classification_statistic,24356,26,665,14021
+Andhra Pradesh,28,Manganese,Micro,Deficient,unverified_classification_statistic,24354,26,665,14021
+Andhra Pradesh,28,Manganese,Micro,Sufficient,unverified_classification_statistic,24356,26,665,14021
+Andhra Pradesh,28,Nitrogen,Macro,High,unverified_classification_statistic,24353,26,665,14021
+Andhra Pradesh,28,Nitrogen,Macro,Low,unverified_classification_statistic,24356,26,665,14021
+Andhra Pradesh,28,Nitrogen,Macro,Medium,unverified_classification_statistic,24353,26,665,14021
+Andhra Pradesh,28,Organic Carbon,Macro,High,unverified_classification_statistic,24354,26,665,14021
+Andhra Pradesh,28,Organic Carbon,Macro,Low,unverified_classification_statistic,24356,26,665,14021
+Andhra Pradesh,28,Organic Carbon,Macro,Medium,unverified_classification_statistic,24356,26,665,14021
+Andhra Pradesh,28,Phosphorus,Macro,High,unverified_classification_statistic,24356,26,665,14021
+Andhra Pradesh,28,Phosphorus,Macro,Low,unverified_classification_statistic,24355,26,665,14021
+Andhra Pradesh,28,Phosphorus,Macro,Medium,unverified_classification_statistic,24356,26,665,14021
+Andhra Pradesh,28,Potassium,Macro,High,unverified_classification_statistic,24356,26,665,14021
+Andhra Pradesh,28,Potassium,Macro,Low,unverified_classification_statistic,24354,26,665,14021
+Andhra Pradesh,28,Potassium,Macro,Medium,unverified_classification_statistic,24356,26,665,14021
+Andhra Pradesh,28,Soil Ph,Macro,Acidic,unverified_classification_statistic,24353,26,665,14021
+Andhra Pradesh,28,Soil Ph,Macro,Alkaline,unverified_classification_statistic,24353,26,665,14021
+Andhra Pradesh,28,Soil Ph,Macro,Neutral,unverified_classification_statistic,24356,26,665,14021
+Andhra Pradesh,28,Sulphur,Micro,Deficient,unverified_classification_statistic,24355,26,665,14021
+Andhra Pradesh,28,Sulphur,Micro,Sufficient,unverified_classification_statistic,24356,26,665,14021
+Andhra Pradesh,28,Zinc,Micro,Deficient,unverified_classification_statistic,24356,26,665,14021
+Andhra Pradesh,28,Zinc,Micro,Sufficient,unverified_classification_statistic,24356,26,665,14021
+Arunachal Pradesh,12,Boron,Micro,Deficient,unverified_classification_statistic,3753,25,129,3218
+Arunachal Pradesh,12,Boron,Micro,Sufficient,unverified_classification_statistic,3753,25,129,3218
+Arunachal Pradesh,12,Copper,Micro,Deficient,unverified_classification_statistic,3753,25,129,3218
+Arunachal Pradesh,12,Copper,Micro,Sufficient,unverified_classification_statistic,3753,25,129,3218
+Arunachal Pradesh,12,Electrical Conductivity,Macro,Non Saline,unverified_classification_statistic,3753,25,129,3218
+Arunachal Pradesh,12,Electrical Conductivity,Macro,Saline,unverified_classification_statistic,3753,25,129,3218
+Arunachal Pradesh,12,Iron,Micro,Deficient,unverified_classification_statistic,3753,25,129,3218
+Arunachal Pradesh,12,Iron,Micro,Sufficient,unverified_classification_statistic,3753,25,129,3218
+Arunachal Pradesh,12,Manganese,Micro,Deficient,unverified_classification_statistic,3753,25,129,3218
+Arunachal Pradesh,12,Manganese,Micro,Sufficient,unverified_classification_statistic,3753,25,129,3218
+Arunachal Pradesh,12,Nitrogen,Macro,High,unverified_classification_statistic,3753,25,129,3218
+Arunachal Pradesh,12,Nitrogen,Macro,Low,unverified_classification_statistic,3753,25,129,3218
+Arunachal Pradesh,12,Nitrogen,Macro,Medium,unverified_classification_statistic,3753,25,129,3218
+Arunachal Pradesh,12,Organic Carbon,Macro,High,unverified_classification_statistic,3753,25,129,3218
+Arunachal Pradesh,12,Organic Carbon,Macro,Low,unverified_classification_statistic,3753,25,129,3218
+Arunachal Pradesh,12,Organic Carbon,Macro,Medium,unverified_classification_statistic,3753,25,129,3218
+Arunachal Pradesh,12,Phosphorus,Macro,High,unverified_classification_statistic,3753,25,129,3218
+Arunachal Pradesh,12,Phosphorus,Macro,Low,unverified_classification_statistic,3753,25,129,3218
+Arunachal Pradesh,12,Phosphorus,Macro,Medium,unverified_classification_statistic,3753,25,129,3218
+Arunachal Pradesh,12,Potassium,Macro,High,unverified_classification_statistic,3753,25,129,3218
+Arunachal Pradesh,12,Potassium,Macro,Low,unverified_classification_statistic,3753,25,129,3218
+Arunachal Pradesh,12,Potassium,Macro,Medium,unverified_classification_statistic,3753,25,129,3218
+Arunachal Pradesh,12,Soil Ph,Macro,Acidic,unverified_classification_statistic,3753,25,129,3218
+Arunachal Pradesh,12,Soil Ph,Macro,Alkaline,unverified_classification_statistic,3753,25,129,3218
+Arunachal Pradesh,12,Soil Ph,Macro,Neutral,unverified_classification_statistic,3753,25,129,3218
+Arunachal Pradesh,12,Sulphur,Micro,Deficient,unverified_classification_statistic,3753,25,129,3218
+Arunachal Pradesh,12,Sulphur,Micro,Sufficient,unverified_classification_statistic,3753,25,129,3218
+Arunachal Pradesh,12,Zinc,Micro,Deficient,unverified_classification_statistic,3753,25,129,3218
+Arunachal Pradesh,12,Zinc,Micro,Sufficient,unverified_classification_statistic,3753,25,129,3218
+Assam,18,Boron,Micro,Deficient,unverified_classification_statistic,9813,34,229,8977
+Assam,18,Boron,Micro,Sufficient,unverified_classification_statistic,9799,34,229,8977
+Assam,18,Copper,Micro,Deficient,unverified_classification_statistic,9801,34,229,8977
+Assam,18,Copper,Micro,Sufficient,unverified_classification_statistic,9813,34,229,8977
+Assam,18,Electrical Conductivity,Macro,Non Saline,unverified_classification_statistic,9813,34,229,8977
+Assam,18,Electrical Conductivity,Macro,Saline,unverified_classification_statistic,9785,34,229,8977
+Assam,18,Iron,Micro,Deficient,unverified_classification_statistic,9784,34,229,8977
+Assam,18,Iron,Micro,Sufficient,unverified_classification_statistic,9813,34,229,8977
+Assam,18,Manganese,Micro,Deficient,unverified_classification_statistic,9811,34,229,8977
+Assam,18,Manganese,Micro,Sufficient,unverified_classification_statistic,9813,34,229,8977
+Assam,18,Nitrogen,Macro,High,unverified_classification_statistic,9812,34,229,8977
+Assam,18,Nitrogen,Macro,Low,unverified_classification_statistic,9796,34,229,8977
+Assam,18,Nitrogen,Macro,Medium,unverified_classification_statistic,9811,34,229,8977
+Assam,18,Organic Carbon,Macro,High,unverified_classification_statistic,9812,34,229,8977
+Assam,18,Organic Carbon,Macro,Low,unverified_classification_statistic,9811,34,229,8977
+Assam,18,Organic Carbon,Macro,Medium,unverified_classification_statistic,9811,34,229,8977
+Assam,18,Phosphorus,Macro,High,unverified_classification_statistic,9812,34,229,8977
+Assam,18,Phosphorus,Macro,Low,unverified_classification_statistic,9803,34,229,8977
+Assam,18,Phosphorus,Macro,Medium,unverified_classification_statistic,9807,34,229,8977
+Assam,18,Potassium,Macro,High,unverified_classification_statistic,9812,34,229,8977
+Assam,18,Potassium,Macro,Low,unverified_classification_statistic,9811,34,229,8977
+Assam,18,Potassium,Macro,Medium,unverified_classification_statistic,9813,34,229,8977
+Assam,18,Soil Ph,Macro,Acidic,unverified_classification_statistic,9811,34,229,8977
+Assam,18,Soil Ph,Macro,Alkaline,unverified_classification_statistic,9776,34,229,8977
+Assam,18,Soil Ph,Macro,Neutral,unverified_classification_statistic,9813,34,229,8977
+Assam,18,Sulphur,Micro,Deficient,unverified_classification_statistic,9801,34,229,8977
+Assam,18,Sulphur,Micro,Sufficient,unverified_classification_statistic,9813,34,229,8977
+Assam,18,Zinc,Micro,Deficient,unverified_classification_statistic,9812,34,229,8977
+Assam,18,Zinc,Micro,Sufficient,unverified_classification_statistic,9813,34,229,8977
+Bihar,10,Boron,Micro,Deficient,unverified_classification_statistic,40185,38,534,37473
+Bihar,10,Boron,Micro,Sufficient,unverified_classification_statistic,40189,38,534,37473
+Bihar,10,Copper,Micro,Deficient,unverified_classification_statistic,40173,38,534,37473
+Bihar,10,Copper,Micro,Sufficient,unverified_classification_statistic,40185,38,534,37473
+Bihar,10,Electrical Conductivity,Macro,Non Saline,unverified_classification_statistic,40186,38,534,37473
+Bihar,10,Electrical Conductivity,Macro,Saline,unverified_classification_statistic,40171,38,534,37473
+Bihar,10,Iron,Micro,Deficient,unverified_classification_statistic,40174,38,534,37473
+Bihar,10,Iron,Micro,Sufficient,unverified_classification_statistic,40186,38,534,37473
+Bihar,10,Manganese,Micro,Deficient,unverified_classification_statistic,40177,38,534,37473
+Bihar,10,Manganese,Micro,Sufficient,unverified_classification_statistic,40187,38,534,37473
+Bihar,10,Nitrogen,Macro,High,unverified_classification_statistic,40170,38,534,37473
+Bihar,10,Nitrogen,Macro,Low,unverified_classification_statistic,40187,38,534,37473
+Bihar,10,Nitrogen,Macro,Medium,unverified_classification_statistic,40183,38,534,37473
+Bihar,10,Organic Carbon,Macro,High,unverified_classification_statistic,40181,38,534,37473
+Bihar,10,Organic Carbon,Macro,Low,unverified_classification_statistic,40185,38,534,37473
+Bihar,10,Organic Carbon,Macro,Medium,unverified_classification_statistic,40186,38,534,37473
+Bihar,10,Phosphorus,Macro,High,unverified_classification_statistic,40189,38,534,37473
+Bihar,10,Phosphorus,Macro,Low,unverified_classification_statistic,40174,38,534,37473
+Bihar,10,Phosphorus,Macro,Medium,unverified_classification_statistic,40185,38,534,37473
+Bihar,10,Potassium,Macro,High,unverified_classification_statistic,40186,38,534,37473
+Bihar,10,Potassium,Macro,Low,unverified_classification_statistic,40174,38,534,37473
+Bihar,10,Potassium,Macro,Medium,unverified_classification_statistic,40188,38,534,37473
+Bihar,10,Soil Ph,Macro,Acidic,unverified_classification_statistic,40175,38,534,37473
+Bihar,10,Soil Ph,Macro,Alkaline,unverified_classification_statistic,40170,38,534,37473
+Bihar,10,Soil Ph,Macro,Neutral,unverified_classification_statistic,40187,38,534,37473
+Bihar,10,Sulphur,Micro,Deficient,unverified_classification_statistic,40183,38,534,37473
+Bihar,10,Sulphur,Micro,Sufficient,unverified_classification_statistic,40187,38,534,37473
+Bihar,10,Zinc,Micro,Deficient,unverified_classification_statistic,40184,38,534,37473
+Bihar,10,Zinc,Micro,Sufficient,unverified_classification_statistic,40187,38,534,37473
+Chhattisgarh,22,Boron,Micro,Deficient,unverified_classification_statistic,3037,33,146,2919
+Chhattisgarh,22,Boron,Micro,Sufficient,unverified_classification_statistic,3037,33,146,2919
+Chhattisgarh,22,Copper,Micro,Deficient,unverified_classification_statistic,3037,33,146,2919
+Chhattisgarh,22,Copper,Micro,Sufficient,unverified_classification_statistic,3037,33,146,2919
+Chhattisgarh,22,Electrical Conductivity,Macro,Non Saline,unverified_classification_statistic,3037,33,146,2919
+Chhattisgarh,22,Electrical Conductivity,Macro,Saline,unverified_classification_statistic,3037,33,146,2919
+Chhattisgarh,22,Iron,Micro,Deficient,unverified_classification_statistic,3037,33,146,2919
+Chhattisgarh,22,Iron,Micro,Sufficient,unverified_classification_statistic,3037,33,146,2919
+Chhattisgarh,22,Manganese,Micro,Deficient,unverified_classification_statistic,3037,33,146,2919
+Chhattisgarh,22,Manganese,Micro,Sufficient,unverified_classification_statistic,3037,33,146,2919
+Chhattisgarh,22,Nitrogen,Macro,High,unverified_classification_statistic,3036,33,146,2919
+Chhattisgarh,22,Nitrogen,Macro,Low,unverified_classification_statistic,3037,33,146,2919
+Chhattisgarh,22,Nitrogen,Macro,Medium,unverified_classification_statistic,3037,33,146,2919
+Chhattisgarh,22,Organic Carbon,Macro,High,unverified_classification_statistic,3037,33,146,2919
+Chhattisgarh,22,Organic Carbon,Macro,Low,unverified_classification_statistic,3037,33,146,2919
+Chhattisgarh,22,Organic Carbon,Macro,Medium,unverified_classification_statistic,3037,33,146,2919
+Chhattisgarh,22,Phosphorus,Macro,High,unverified_classification_statistic,3036,33,146,2919
+Chhattisgarh,22,Phosphorus,Macro,Low,unverified_classification_statistic,3037,33,146,2919
+Chhattisgarh,22,Phosphorus,Macro,Medium,unverified_classification_statistic,3037,33,146,2919
+Chhattisgarh,22,Potassium,Macro,High,unverified_classification_statistic,3037,33,146,2919
+Chhattisgarh,22,Potassium,Macro,Low,unverified_classification_statistic,3037,33,146,2919
+Chhattisgarh,22,Potassium,Macro,Medium,unverified_classification_statistic,3037,33,146,2919
+Chhattisgarh,22,Soil Ph,Macro,Acidic,unverified_classification_statistic,3037,33,146,2919
+Chhattisgarh,22,Soil Ph,Macro,Alkaline,unverified_classification_statistic,3037,33,146,2919
+Chhattisgarh,22,Soil Ph,Macro,Neutral,unverified_classification_statistic,3037,33,146,2919
+Chhattisgarh,22,Sulphur,Micro,Deficient,unverified_classification_statistic,3037,33,146,2919
+Chhattisgarh,22,Sulphur,Micro,Sufficient,unverified_classification_statistic,3037,33,146,2919
+Chhattisgarh,22,Zinc,Micro,Deficient,unverified_classification_statistic,3037,33,146,2919
+Chhattisgarh,22,Zinc,Micro,Sufficient,unverified_classification_statistic,3037,33,146,2919
+Goa,30,Boron,Micro,Deficient,unverified_classification_statistic,414,2,12,269
+Goa,30,Boron,Micro,Sufficient,unverified_classification_statistic,414,2,12,269
+Goa,30,Copper,Micro,Deficient,unverified_classification_statistic,414,2,12,269
+Goa,30,Copper,Micro,Sufficient,unverified_classification_statistic,414,2,12,269
+Goa,30,Electrical Conductivity,Macro,Non Saline,unverified_classification_statistic,414,2,12,269
+Goa,30,Electrical Conductivity,Macro,Saline,unverified_classification_statistic,414,2,12,269
+Goa,30,Iron,Micro,Deficient,unverified_classification_statistic,414,2,12,269
+Goa,30,Iron,Micro,Sufficient,unverified_classification_statistic,414,2,12,269
+Goa,30,Manganese,Micro,Deficient,unverified_classification_statistic,414,2,12,269
+Goa,30,Manganese,Micro,Sufficient,unverified_classification_statistic,414,2,12,269
+Goa,30,Nitrogen,Macro,High,unverified_classification_statistic,414,2,12,269
+Goa,30,Nitrogen,Macro,Low,unverified_classification_statistic,414,2,12,269
+Goa,30,Nitrogen,Macro,Medium,unverified_classification_statistic,414,2,12,269
+Goa,30,Organic Carbon,Macro,High,unverified_classification_statistic,414,2,12,269
+Goa,30,Organic Carbon,Macro,Low,unverified_classification_statistic,414,2,12,269
+Goa,30,Organic Carbon,Macro,Medium,unverified_classification_statistic,414,2,12,269
+Goa,30,Phosphorus,Macro,High,unverified_classification_statistic,414,2,12,269
+Goa,30,Phosphorus,Macro,Low,unverified_classification_statistic,414,2,12,269
+Goa,30,Phosphorus,Macro,Medium,unverified_classification_statistic,414,2,12,269
+Goa,30,Potassium,Macro,High,unverified_classification_statistic,414,2,12,269
+Goa,30,Potassium,Macro,Low,unverified_classification_statistic,414,2,12,269
+Goa,30,Potassium,Macro,Medium,unverified_classification_statistic,414,2,12,269
+Goa,30,Soil Ph,Macro,Acidic,unverified_classification_statistic,414,2,12,269
+Goa,30,Soil Ph,Macro,Alkaline,unverified_classification_statistic,414,2,12,269
+Goa,30,Soil Ph,Macro,Neutral,unverified_classification_statistic,414,2,12,269
+Goa,30,Sulphur,Micro,Deficient,unverified_classification_statistic,414,2,12,269
+Goa,30,Sulphur,Micro,Sufficient,unverified_classification_statistic,414,2,12,269
+Goa,30,Zinc,Micro,Deficient,unverified_classification_statistic,414,2,12,269
+Goa,30,Zinc,Micro,Sufficient,unverified_classification_statistic,414,2,12,269
+Gujarat,24,Boron,Micro,Deficient,unverified_classification_statistic,35692,33,248,18009
+Gujarat,24,Boron,Micro,Sufficient,unverified_classification_statistic,35694,33,248,18009
+Gujarat,24,Copper,Micro,Deficient,unverified_classification_statistic,35689,33,248,18009
+Gujarat,24,Copper,Micro,Sufficient,unverified_classification_statistic,35692,33,248,18009
+Gujarat,24,Electrical Conductivity,Macro,Non Saline,unverified_classification_statistic,35693,33,248,18009
+Gujarat,24,Electrical Conductivity,Macro,Saline,unverified_classification_statistic,35690,33,248,18009
+Gujarat,24,Iron,Micro,Deficient,unverified_classification_statistic,35692,33,248,18009
+Gujarat,24,Iron,Micro,Sufficient,unverified_classification_statistic,35693,33,248,18009
+Gujarat,24,Manganese,Micro,Deficient,unverified_classification_statistic,35688,33,248,18009
+Gujarat,24,Manganese,Micro,Sufficient,unverified_classification_statistic,35691,33,248,18009
+Gujarat,24,Nitrogen,Macro,High,unverified_classification_statistic,35684,33,248,18009
+Gujarat,24,Nitrogen,Macro,Low,unverified_classification_statistic,35693,33,248,18009
+Gujarat,24,Nitrogen,Macro,Medium,unverified_classification_statistic,35691,33,248,18009
+Gujarat,24,Organic Carbon,Macro,High,unverified_classification_statistic,35694,33,248,18009
+Gujarat,24,Organic Carbon,Macro,Low,unverified_classification_statistic,35695,33,248,18009
+Gujarat,24,Organic Carbon,Macro,Medium,unverified_classification_statistic,35695,33,248,18009
+Gujarat,24,Phosphorus,Macro,High,unverified_classification_statistic,35694,33,248,18009
+Gujarat,24,Phosphorus,Macro,Low,unverified_classification_statistic,35691,33,248,18009
+Gujarat,24,Phosphorus,Macro,Medium,unverified_classification_statistic,35694,33,248,18009
+Gujarat,24,Potassium,Macro,High,unverified_classification_statistic,35693,33,248,18009
+Gujarat,24,Potassium,Macro,Low,unverified_classification_statistic,35686,33,248,18009
+Gujarat,24,Potassium,Macro,Medium,unverified_classification_statistic,35693,33,248,18009
+Gujarat,24,Soil Ph,Macro,Acidic,unverified_classification_statistic,35684,33,248,18009
+Gujarat,24,Soil Ph,Macro,Alkaline,unverified_classification_statistic,35688,33,248,18009
+Gujarat,24,Soil Ph,Macro,Neutral,unverified_classification_statistic,35692,33,248,18009
+Gujarat,24,Sulphur,Micro,Deficient,unverified_classification_statistic,35691,33,248,18009
+Gujarat,24,Sulphur,Micro,Sufficient,unverified_classification_statistic,35691,33,248,18009
+Gujarat,24,Zinc,Micro,Deficient,unverified_classification_statistic,35694,33,248,18009
+Gujarat,24,Zinc,Micro,Sufficient,unverified_classification_statistic,35693,33,248,18009
+Haryana,6,Boron,Micro,Deficient,unverified_classification_statistic,2671,22,143,2388
+Haryana,6,Boron,Micro,Sufficient,unverified_classification_statistic,2671,22,143,2388
+Haryana,6,Copper,Micro,Deficient,unverified_classification_statistic,2672,22,143,2388
+Haryana,6,Copper,Micro,Sufficient,unverified_classification_statistic,2673,22,143,2388
+Haryana,6,Electrical Conductivity,Macro,Non Saline,unverified_classification_statistic,2673,22,143,2388
+Haryana,6,Electrical Conductivity,Macro,Saline,unverified_classification_statistic,2670,22,143,2388
+Haryana,6,Iron,Micro,Deficient,unverified_classification_statistic,2672,22,143,2388
+Haryana,6,Iron,Micro,Sufficient,unverified_classification_statistic,2673,22,143,2388
+Haryana,6,Manganese,Micro,Deficient,unverified_classification_statistic,2673,22,143,2388
+Haryana,6,Manganese,Micro,Sufficient,unverified_classification_statistic,2673,22,143,2388
+Haryana,6,Nitrogen,Macro,High,unverified_classification_statistic,2670,22,143,2388
+Haryana,6,Nitrogen,Macro,Low,unverified_classification_statistic,2670,22,143,2388
+Haryana,6,Nitrogen,Macro,Medium,unverified_classification_statistic,2670,22,143,2388
+Haryana,6,Organic Carbon,Macro,High,unverified_classification_statistic,2672,22,143,2388
+Haryana,6,Organic Carbon,Macro,Low,unverified_classification_statistic,2673,22,143,2388
+Haryana,6,Organic Carbon,Macro,Medium,unverified_classification_statistic,2672,22,143,2388
+Haryana,6,Phosphorus,Macro,High,unverified_classification_statistic,2673,22,143,2388
+Haryana,6,Phosphorus,Macro,Low,unverified_classification_statistic,2672,22,143,2388
+Haryana,6,Phosphorus,Macro,Medium,unverified_classification_statistic,2673,22,143,2388
+Haryana,6,Potassium,Macro,High,unverified_classification_statistic,2673,22,143,2388
+Haryana,6,Potassium,Macro,Low,unverified_classification_statistic,2673,22,143,2388
+Haryana,6,Potassium,Macro,Medium,unverified_classification_statistic,2673,22,143,2388
+Haryana,6,Soil Ph,Macro,Acidic,unverified_classification_statistic,2670,22,143,2388
+Haryana,6,Soil Ph,Macro,Alkaline,unverified_classification_statistic,2671,22,143,2388
+Haryana,6,Soil Ph,Macro,Neutral,unverified_classification_statistic,2673,22,143,2388
+Haryana,6,Sulphur,Micro,Deficient,unverified_classification_statistic,2670,22,143,2388
+Haryana,6,Sulphur,Micro,Sufficient,unverified_classification_statistic,2673,22,143,2388
+Haryana,6,Zinc,Micro,Deficient,unverified_classification_statistic,2673,22,143,2388
+Haryana,6,Zinc,Micro,Sufficient,unverified_classification_statistic,2673,22,143,2388
+Himachal Pradesh,2,Boron,Micro,Deficient,unverified_classification_statistic,5117,12,91,4374
+Himachal Pradesh,2,Boron,Micro,Sufficient,unverified_classification_statistic,5117,12,91,4374
+Himachal Pradesh,2,Copper,Micro,Deficient,unverified_classification_statistic,5118,12,91,4374
+Himachal Pradesh,2,Copper,Micro,Sufficient,unverified_classification_statistic,5120,12,91,4374
+Himachal Pradesh,2,Electrical Conductivity,Macro,Non Saline,unverified_classification_statistic,5121,12,91,4374
+Himachal Pradesh,2,Electrical Conductivity,Macro,Saline,unverified_classification_statistic,5117,12,91,4374
+Himachal Pradesh,2,Iron,Micro,Deficient,unverified_classification_statistic,5118,12,91,4374
+Himachal Pradesh,2,Iron,Micro,Sufficient,unverified_classification_statistic,5120,12,91,4374
+Himachal Pradesh,2,Manganese,Micro,Deficient,unverified_classification_statistic,5119,12,91,4374
+Himachal Pradesh,2,Manganese,Micro,Sufficient,unverified_classification_statistic,5118,12,91,4374
+Himachal Pradesh,2,Nitrogen,Macro,High,unverified_classification_statistic,5117,12,91,4374
+Himachal Pradesh,2,Nitrogen,Macro,Low,unverified_classification_statistic,5121,12,91,4374
+Himachal Pradesh,2,Nitrogen,Macro,Medium,unverified_classification_statistic,5120,12,91,4374
+Himachal Pradesh,2,Organic Carbon,Macro,High,unverified_classification_statistic,5122,12,91,4374
+Himachal Pradesh,2,Organic Carbon,Macro,Low,unverified_classification_statistic,5120,12,91,4374
+Himachal Pradesh,2,Organic Carbon,Macro,Medium,unverified_classification_statistic,5120,12,91,4374
+Himachal Pradesh,2,Phosphorus,Macro,High,unverified_classification_statistic,5120,12,91,4374
+Himachal Pradesh,2,Phosphorus,Macro,Low,unverified_classification_statistic,5120,12,91,4374
+Himachal Pradesh,2,Phosphorus,Macro,Medium,unverified_classification_statistic,5121,12,91,4374
+Himachal Pradesh,2,Potassium,Macro,High,unverified_classification_statistic,5120,12,91,4374
+Himachal Pradesh,2,Potassium,Macro,Low,unverified_classification_statistic,5121,12,91,4374
+Himachal Pradesh,2,Potassium,Macro,Medium,unverified_classification_statistic,5120,12,91,4374
+Himachal Pradesh,2,Soil Ph,Macro,Acidic,unverified_classification_statistic,5117,12,91,4374
+Himachal Pradesh,2,Soil Ph,Macro,Alkaline,unverified_classification_statistic,5117,12,91,4374
+Himachal Pradesh,2,Soil Ph,Macro,Neutral,unverified_classification_statistic,5122,12,91,4374
+Himachal Pradesh,2,Sulphur,Micro,Deficient,unverified_classification_statistic,5117,12,91,4374
+Himachal Pradesh,2,Sulphur,Micro,Sufficient,unverified_classification_statistic,5117,12,91,4374
+Himachal Pradesh,2,Zinc,Micro,Deficient,unverified_classification_statistic,5118,12,91,4374
+Himachal Pradesh,2,Zinc,Micro,Sufficient,unverified_classification_statistic,5119,12,91,4374
+Jammu And Kashmir,1,Boron,Micro,Deficient,unverified_classification_statistic,4015,20,283,3080
+Jammu And Kashmir,1,Boron,Micro,Sufficient,unverified_classification_statistic,4015,20,283,3080
+Jammu And Kashmir,1,Copper,Micro,Deficient,unverified_classification_statistic,4015,20,283,3080
+Jammu And Kashmir,1,Copper,Micro,Sufficient,unverified_classification_statistic,4017,20,283,3080
+Jammu And Kashmir,1,Electrical Conductivity,Macro,Non Saline,unverified_classification_statistic,4017,20,283,3080
+Jammu And Kashmir,1,Electrical Conductivity,Macro,Saline,unverified_classification_statistic,4015,20,283,3080
+Jammu And Kashmir,1,Iron,Micro,Deficient,unverified_classification_statistic,4016,20,283,3080
+Jammu And Kashmir,1,Iron,Micro,Sufficient,unverified_classification_statistic,4017,20,283,3080
+Jammu And Kashmir,1,Manganese,Micro,Deficient,unverified_classification_statistic,4016,20,283,3080
+Jammu And Kashmir,1,Manganese,Micro,Sufficient,unverified_classification_statistic,4017,20,283,3080
+Jammu And Kashmir,1,Nitrogen,Macro,High,unverified_classification_statistic,4017,20,283,3080
+Jammu And Kashmir,1,Nitrogen,Macro,Low,unverified_classification_statistic,4016,20,283,3080
+Jammu And Kashmir,1,Nitrogen,Macro,Medium,unverified_classification_statistic,4017,20,283,3080
+Jammu And Kashmir,1,Organic Carbon,Macro,High,unverified_classification_statistic,4017,20,283,3080
+Jammu And Kashmir,1,Organic Carbon,Macro,Low,unverified_classification_statistic,4016,20,283,3080
+Jammu And Kashmir,1,Organic Carbon,Macro,Medium,unverified_classification_statistic,4017,20,283,3080
+Jammu And Kashmir,1,Phosphorus,Macro,High,unverified_classification_statistic,4017,20,283,3080
+Jammu And Kashmir,1,Phosphorus,Macro,Low,unverified_classification_statistic,4017,20,283,3080
+Jammu And Kashmir,1,Phosphorus,Macro,Medium,unverified_classification_statistic,4017,20,283,3080
+Jammu And Kashmir,1,Potassium,Macro,High,unverified_classification_statistic,4017,20,283,3080
+Jammu And Kashmir,1,Potassium,Macro,Low,unverified_classification_statistic,4015,20,283,3080
+Jammu And Kashmir,1,Potassium,Macro,Medium,unverified_classification_statistic,4017,20,283,3080
+Jammu And Kashmir,1,Soil Ph,Macro,Acidic,unverified_classification_statistic,4015,20,283,3080
+Jammu And Kashmir,1,Soil Ph,Macro,Alkaline,unverified_classification_statistic,4015,20,283,3080
+Jammu And Kashmir,1,Soil Ph,Macro,Neutral,unverified_classification_statistic,4017,20,283,3080
+Jammu And Kashmir,1,Sulphur,Micro,Deficient,unverified_classification_statistic,4015,20,283,3080
+Jammu And Kashmir,1,Sulphur,Micro,Sufficient,unverified_classification_statistic,4016,20,283,3080
+Jammu And Kashmir,1,Zinc,Micro,Deficient,unverified_classification_statistic,4017,20,283,3080
+Jammu And Kashmir,1,Zinc,Micro,Sufficient,unverified_classification_statistic,4017,20,283,3080
+Jharkhand,20,Boron,Micro,Deficient,unverified_classification_statistic,14799,24,264,12029
+Jharkhand,20,Boron,Micro,Sufficient,unverified_classification_statistic,14800,24,264,12029
+Jharkhand,20,Copper,Micro,Deficient,unverified_classification_statistic,14793,24,264,12029
+Jharkhand,20,Copper,Micro,Sufficient,unverified_classification_statistic,14802,24,264,12029
+Jharkhand,20,Electrical Conductivity,Macro,Non Saline,unverified_classification_statistic,14804,24,264,12029
+Jharkhand,20,Electrical Conductivity,Macro,Saline,unverified_classification_statistic,14794,24,264,12029
+Jharkhand,20,Iron,Micro,Deficient,unverified_classification_statistic,14792,24,264,12029
+Jharkhand,20,Iron,Micro,Sufficient,unverified_classification_statistic,14803,24,264,12029
+Jharkhand,20,Manganese,Micro,Deficient,unverified_classification_statistic,14795,24,264,12029
+Jharkhand,20,Manganese,Micro,Sufficient,unverified_classification_statistic,14800,24,264,12029
+Jharkhand,20,Nitrogen,Macro,High,unverified_classification_statistic,14792,24,264,12029
+Jharkhand,20,Nitrogen,Macro,Low,unverified_classification_statistic,14801,24,264,12029
+Jharkhand,20,Nitrogen,Macro,Medium,unverified_classification_statistic,14803,24,264,12029
+Jharkhand,20,Organic Carbon,Macro,High,unverified_classification_statistic,14800,24,264,12029
+Jharkhand,20,Organic Carbon,Macro,Low,unverified_classification_statistic,14800,24,264,12029
+Jharkhand,20,Organic Carbon,Macro,Medium,unverified_classification_statistic,14803,24,264,12029
+Jharkhand,20,Phosphorus,Macro,High,unverified_classification_statistic,14801,24,264,12029
+Jharkhand,20,Phosphorus,Macro,Low,unverified_classification_statistic,14798,24,264,12029
+Jharkhand,20,Phosphorus,Macro,Medium,unverified_classification_statistic,14802,24,264,12029
+Jharkhand,20,Potassium,Macro,High,unverified_classification_statistic,14800,24,264,12029
+Jharkhand,20,Potassium,Macro,Low,unverified_classification_statistic,14795,24,264,12029
+Jharkhand,20,Potassium,Macro,Medium,unverified_classification_statistic,14801,24,264,12029
+Jharkhand,20,Soil Ph,Macro,Acidic,unverified_classification_statistic,14802,24,264,12029
+Jharkhand,20,Soil Ph,Macro,Alkaline,unverified_classification_statistic,14792,24,264,12029
+Jharkhand,20,Soil Ph,Macro,Neutral,unverified_classification_statistic,14803,24,264,12029
+Jharkhand,20,Sulphur,Micro,Deficient,unverified_classification_statistic,14799,24,264,12029
+Jharkhand,20,Sulphur,Micro,Sufficient,unverified_classification_statistic,14803,24,264,12029
+Jharkhand,20,Zinc,Micro,Deficient,unverified_classification_statistic,14799,24,264,12029
+Jharkhand,20,Zinc,Micro,Sufficient,unverified_classification_statistic,14802,24,264,12029
+Karnataka,29,Boron,Micro,Deficient,unverified_classification_statistic,12520,31,237,10127
+Karnataka,29,Boron,Micro,Sufficient,unverified_classification_statistic,12520,31,237,10127
+Karnataka,29,Copper,Micro,Deficient,unverified_classification_statistic,12520,31,237,10127
+Karnataka,29,Copper,Micro,Sufficient,unverified_classification_statistic,12520,31,237,10127
+Karnataka,29,Electrical Conductivity,Macro,Non Saline,unverified_classification_statistic,12520,31,237,10127
+Karnataka,29,Electrical Conductivity,Macro,Saline,unverified_classification_statistic,12520,31,237,10127
+Karnataka,29,Iron,Micro,Deficient,unverified_classification_statistic,12520,31,237,10127
+Karnataka,29,Iron,Micro,Sufficient,unverified_classification_statistic,12520,31,237,10127
+Karnataka,29,Manganese,Micro,Deficient,unverified_classification_statistic,12520,31,237,10127
+Karnataka,29,Manganese,Micro,Sufficient,unverified_classification_statistic,12520,31,237,10127
+Karnataka,29,Nitrogen,Macro,High,unverified_classification_statistic,12520,31,237,10127
+Karnataka,29,Nitrogen,Macro,Low,unverified_classification_statistic,12520,31,237,10127
+Karnataka,29,Nitrogen,Macro,Medium,unverified_classification_statistic,12520,31,237,10127
+Karnataka,29,Organic Carbon,Macro,High,unverified_classification_statistic,12520,31,237,10127
+Karnataka,29,Organic Carbon,Macro,Low,unverified_classification_statistic,12520,31,237,10127
+Karnataka,29,Organic Carbon,Macro,Medium,unverified_classification_statistic,12520,31,237,10127
+Karnataka,29,Phosphorus,Macro,High,unverified_classification_statistic,12520,31,237,10127
+Karnataka,29,Phosphorus,Macro,Low,unverified_classification_statistic,12520,31,237,10127
+Karnataka,29,Phosphorus,Macro,Medium,unverified_classification_statistic,12520,31,237,10127
+Karnataka,29,Potassium,Macro,High,unverified_classification_statistic,12520,31,237,10127
+Karnataka,29,Potassium,Macro,Low,unverified_classification_statistic,12520,31,237,10127
+Karnataka,29,Potassium,Macro,Medium,unverified_classification_statistic,12520,31,237,10127
+Karnataka,29,Soil Ph,Macro,Acidic,unverified_classification_statistic,12520,31,237,10127
+Karnataka,29,Soil Ph,Macro,Alkaline,unverified_classification_statistic,12520,31,237,10127
+Karnataka,29,Soil Ph,Macro,Neutral,unverified_classification_statistic,12520,31,237,10127
+Karnataka,29,Sulphur,Micro,Deficient,unverified_classification_statistic,12520,31,237,10127
+Karnataka,29,Sulphur,Micro,Sufficient,unverified_classification_statistic,12520,31,237,10127
+Karnataka,29,Zinc,Micro,Deficient,unverified_classification_statistic,12520,31,237,10127
+Karnataka,29,Zinc,Micro,Sufficient,unverified_classification_statistic,12520,31,237,10127
+Kerala,32,Boron,Micro,Deficient,unverified_classification_statistic,1418,14,139,1418
+Kerala,32,Boron,Micro,Sufficient,unverified_classification_statistic,1418,14,139,1418
+Kerala,32,Copper,Micro,Deficient,unverified_classification_statistic,1418,14,139,1418
+Kerala,32,Copper,Micro,Sufficient,unverified_classification_statistic,1418,14,139,1418
+Kerala,32,Electrical Conductivity,Macro,Non Saline,unverified_classification_statistic,1418,14,139,1418
+Kerala,32,Electrical Conductivity,Macro,Saline,unverified_classification_statistic,1418,14,139,1418
+Kerala,32,Iron,Micro,Deficient,unverified_classification_statistic,1418,14,139,1418
+Kerala,32,Iron,Micro,Sufficient,unverified_classification_statistic,1418,14,139,1418
+Kerala,32,Manganese,Micro,Deficient,unverified_classification_statistic,1418,14,139,1418
+Kerala,32,Manganese,Micro,Sufficient,unverified_classification_statistic,1418,14,139,1418
+Kerala,32,Nitrogen,Macro,High,unverified_classification_statistic,1418,14,139,1418
+Kerala,32,Nitrogen,Macro,Low,unverified_classification_statistic,1418,14,139,1418
+Kerala,32,Nitrogen,Macro,Medium,unverified_classification_statistic,1418,14,139,1418
+Kerala,32,Organic Carbon,Macro,High,unverified_classification_statistic,1418,14,139,1418
+Kerala,32,Organic Carbon,Macro,Low,unverified_classification_statistic,1418,14,139,1418
+Kerala,32,Organic Carbon,Macro,Medium,unverified_classification_statistic,1418,14,139,1418
+Kerala,32,Phosphorus,Macro,High,unverified_classification_statistic,1418,14,139,1418
+Kerala,32,Phosphorus,Macro,Low,unverified_classification_statistic,1418,14,139,1418
+Kerala,32,Phosphorus,Macro,Medium,unverified_classification_statistic,1418,14,139,1418
+Kerala,32,Potassium,Macro,High,unverified_classification_statistic,1418,14,139,1418
+Kerala,32,Potassium,Macro,Low,unverified_classification_statistic,1418,14,139,1418
+Kerala,32,Potassium,Macro,Medium,unverified_classification_statistic,1418,14,139,1418
+Kerala,32,Soil Ph,Macro,Acidic,unverified_classification_statistic,1418,14,139,1418
+Kerala,32,Soil Ph,Macro,Alkaline,unverified_classification_statistic,1418,14,139,1418
+Kerala,32,Soil Ph,Macro,Neutral,unverified_classification_statistic,1418,14,139,1418
+Kerala,32,Sulphur,Micro,Deficient,unverified_classification_statistic,1418,14,139,1418
+Kerala,32,Sulphur,Micro,Sufficient,unverified_classification_statistic,1418,14,139,1418
+Kerala,32,Zinc,Micro,Deficient,unverified_classification_statistic,1418,14,139,1418
+Kerala,32,Zinc,Micro,Sufficient,unverified_classification_statistic,1418,14,139,1418
+Ladakh,37,Boron,Micro,Deficient,unverified_classification_statistic,36,2,11,31
+Ladakh,37,Boron,Micro,Sufficient,unverified_classification_statistic,36,2,11,31
+Ladakh,37,Copper,Micro,Deficient,unverified_classification_statistic,36,2,11,31
+Ladakh,37,Copper,Micro,Sufficient,unverified_classification_statistic,36,2,11,31
+Ladakh,37,Electrical Conductivity,Macro,Non Saline,unverified_classification_statistic,36,2,11,31
+Ladakh,37,Electrical Conductivity,Macro,Saline,unverified_classification_statistic,36,2,11,31
+Ladakh,37,Iron,Micro,Deficient,unverified_classification_statistic,36,2,11,31
+Ladakh,37,Iron,Micro,Sufficient,unverified_classification_statistic,36,2,11,31
+Ladakh,37,Manganese,Micro,Deficient,unverified_classification_statistic,36,2,11,31
+Ladakh,37,Manganese,Micro,Sufficient,unverified_classification_statistic,36,2,11,31
+Ladakh,37,Nitrogen,Macro,High,unverified_classification_statistic,36,2,11,31
+Ladakh,37,Nitrogen,Macro,Low,unverified_classification_statistic,36,2,11,31
+Ladakh,37,Nitrogen,Macro,Medium,unverified_classification_statistic,36,2,11,31
+Ladakh,37,Organic Carbon,Macro,High,unverified_classification_statistic,36,2,11,31
+Ladakh,37,Organic Carbon,Macro,Low,unverified_classification_statistic,36,2,11,31
+Ladakh,37,Organic Carbon,Macro,Medium,unverified_classification_statistic,36,2,11,31
+Ladakh,37,Phosphorus,Macro,High,unverified_classification_statistic,36,2,11,31
+Ladakh,37,Phosphorus,Macro,Low,unverified_classification_statistic,36,2,11,31
+Ladakh,37,Phosphorus,Macro,Medium,unverified_classification_statistic,36,2,11,31
+Ladakh,37,Potassium,Macro,High,unverified_classification_statistic,36,2,11,31
+Ladakh,37,Potassium,Macro,Low,unverified_classification_statistic,36,2,11,31
+Ladakh,37,Potassium,Macro,Medium,unverified_classification_statistic,36,2,11,31
+Ladakh,37,Soil Ph,Macro,Acidic,unverified_classification_statistic,36,2,11,31
+Ladakh,37,Soil Ph,Macro,Alkaline,unverified_classification_statistic,36,2,11,31
+Ladakh,37,Soil Ph,Macro,Neutral,unverified_classification_statistic,36,2,11,31
+Ladakh,37,Sulphur,Micro,Deficient,unverified_classification_statistic,36,2,11,31
+Ladakh,37,Sulphur,Micro,Sufficient,unverified_classification_statistic,36,2,11,31
+Ladakh,37,Zinc,Micro,Deficient,unverified_classification_statistic,36,2,11,31
+Ladakh,37,Zinc,Micro,Sufficient,unverified_classification_statistic,36,2,11,31
+Madhya Pradesh,23,Boron,Micro,Deficient,unverified_classification_statistic,52879,55,313,37408
+Madhya Pradesh,23,Boron,Micro,Sufficient,unverified_classification_statistic,52901,55,313,37408
+Madhya Pradesh,23,Copper,Micro,Deficient,unverified_classification_statistic,52876,55,313,37408
+Madhya Pradesh,23,Copper,Micro,Sufficient,unverified_classification_statistic,52903,55,313,37408
+Madhya Pradesh,23,Electrical Conductivity,Macro,Non Saline,unverified_classification_statistic,52902,55,313,37408
+Madhya Pradesh,23,Electrical Conductivity,Macro,Saline,unverified_classification_statistic,52877,55,313,37408
+Madhya Pradesh,23,Iron,Micro,Deficient,unverified_classification_statistic,52897,55,313,37408
+Madhya Pradesh,23,Iron,Micro,Sufficient,unverified_classification_statistic,52899,55,313,37408
+Madhya Pradesh,23,Manganese,Micro,Deficient,unverified_classification_statistic,52889,55,313,37408
+Madhya Pradesh,23,Manganese,Micro,Sufficient,unverified_classification_statistic,52902,55,313,37408
+Madhya Pradesh,23,Nitrogen,Macro,High,unverified_classification_statistic,52875,55,313,37408
+Madhya Pradesh,23,Nitrogen,Macro,Low,unverified_classification_statistic,52904,55,313,37408
+Madhya Pradesh,23,Nitrogen,Macro,Medium,unverified_classification_statistic,52900,55,313,37408
+Madhya Pradesh,23,Organic Carbon,Macro,High,unverified_classification_statistic,52898,55,313,37408
+Madhya Pradesh,23,Organic Carbon,Macro,Low,unverified_classification_statistic,52894,55,313,37408
+Madhya Pradesh,23,Organic Carbon,Macro,Medium,unverified_classification_statistic,52902,55,313,37408
+Madhya Pradesh,23,Phosphorus,Macro,High,unverified_classification_statistic,52885,55,313,37408
+Madhya Pradesh,23,Phosphorus,Macro,Low,unverified_classification_statistic,52886,55,313,37408
+Madhya Pradesh,23,Phosphorus,Macro,Medium,unverified_classification_statistic,52903,55,313,37408
+Madhya Pradesh,23,Potassium,Macro,High,unverified_classification_statistic,52891,55,313,37408
+Madhya Pradesh,23,Potassium,Macro,Low,unverified_classification_statistic,52877,55,313,37408
+Madhya Pradesh,23,Potassium,Macro,Medium,unverified_classification_statistic,52902,55,313,37408
+Madhya Pradesh,23,Soil Ph,Macro,Acidic,unverified_classification_statistic,52874,55,313,37408
+Madhya Pradesh,23,Soil Ph,Macro,Alkaline,unverified_classification_statistic,52875,55,313,37408
+Madhya Pradesh,23,Soil Ph,Macro,Neutral,unverified_classification_statistic,52903,55,313,37408
+Madhya Pradesh,23,Sulphur,Micro,Deficient,unverified_classification_statistic,52880,55,313,37408
+Madhya Pradesh,23,Sulphur,Micro,Sufficient,unverified_classification_statistic,52903,55,313,37408
+Madhya Pradesh,23,Zinc,Micro,Deficient,unverified_classification_statistic,52898,55,313,37408
+Madhya Pradesh,23,Zinc,Micro,Sufficient,unverified_classification_statistic,52884,55,313,37408
+Maharashtra,27,Boron,Micro,Deficient,unverified_classification_statistic,19034,34,350,16317
+Maharashtra,27,Boron,Micro,Sufficient,unverified_classification_statistic,19034,34,350,16317
+Maharashtra,27,Copper,Micro,Deficient,unverified_classification_statistic,19033,34,350,16317
+Maharashtra,27,Copper,Micro,Sufficient,unverified_classification_statistic,19033,34,350,16317
+Maharashtra,27,Electrical Conductivity,Macro,Non Saline,unverified_classification_statistic,19033,34,350,16317
+Maharashtra,27,Electrical Conductivity,Macro,Saline,unverified_classification_statistic,19032,34,350,16317
+Maharashtra,27,Iron,Micro,Deficient,unverified_classification_statistic,19033,34,350,16317
+Maharashtra,27,Iron,Micro,Sufficient,unverified_classification_statistic,19032,34,350,16317
+Maharashtra,27,Manganese,Micro,Deficient,unverified_classification_statistic,19033,34,350,16317
+Maharashtra,27,Manganese,Micro,Sufficient,unverified_classification_statistic,19033,34,350,16317
+Maharashtra,27,Nitrogen,Macro,High,unverified_classification_statistic,19032,34,350,16317
+Maharashtra,27,Nitrogen,Macro,Low,unverified_classification_statistic,19033,34,350,16317
+Maharashtra,27,Nitrogen,Macro,Medium,unverified_classification_statistic,19033,34,350,16317
+Maharashtra,27,Organic Carbon,Macro,High,unverified_classification_statistic,19032,34,350,16317
+Maharashtra,27,Organic Carbon,Macro,Low,unverified_classification_statistic,19033,34,350,16317
+Maharashtra,27,Organic Carbon,Macro,Medium,unverified_classification_statistic,19033,34,350,16317
+Maharashtra,27,Phosphorus,Macro,High,unverified_classification_statistic,19034,34,350,16317
+Maharashtra,27,Phosphorus,Macro,Low,unverified_classification_statistic,19033,34,350,16317
+Maharashtra,27,Phosphorus,Macro,Medium,unverified_classification_statistic,19034,34,350,16317
+Maharashtra,27,Potassium,Macro,High,unverified_classification_statistic,19034,34,350,16317
+Maharashtra,27,Potassium,Macro,Low,unverified_classification_statistic,19032,34,350,16317
+Maharashtra,27,Potassium,Macro,Medium,unverified_classification_statistic,19034,34,350,16317
+Maharashtra,27,Soil Ph,Macro,Acidic,unverified_classification_statistic,19032,34,350,16317
+Maharashtra,27,Soil Ph,Macro,Alkaline,unverified_classification_statistic,19032,34,350,16317
+Maharashtra,27,Soil Ph,Macro,Neutral,unverified_classification_statistic,19033,34,350,16317
+Maharashtra,27,Sulphur,Micro,Deficient,unverified_classification_statistic,19033,34,350,16317
+Maharashtra,27,Sulphur,Micro,Sufficient,unverified_classification_statistic,19032,34,350,16317
+Maharashtra,27,Zinc,Micro,Deficient,unverified_classification_statistic,19033,34,350,16317
+Maharashtra,27,Zinc,Micro,Sufficient,unverified_classification_statistic,19033,34,350,16317
+Manipur,14,Boron,Micro,Deficient,unverified_classification_statistic,25,1,4,25
+Manipur,14,Boron,Micro,Sufficient,unverified_classification_statistic,25,1,4,25
+Manipur,14,Copper,Micro,Deficient,unverified_classification_statistic,25,1,4,25
+Manipur,14,Copper,Micro,Sufficient,unverified_classification_statistic,25,1,4,25
+Manipur,14,Electrical Conductivity,Macro,Non Saline,unverified_classification_statistic,25,1,4,25
+Manipur,14,Electrical Conductivity,Macro,Saline,unverified_classification_statistic,25,1,4,25
+Manipur,14,Iron,Micro,Deficient,unverified_classification_statistic,25,1,4,25
+Manipur,14,Iron,Micro,Sufficient,unverified_classification_statistic,25,1,4,25
+Manipur,14,Manganese,Micro,Deficient,unverified_classification_statistic,25,1,4,25
+Manipur,14,Manganese,Micro,Sufficient,unverified_classification_statistic,25,1,4,25
+Manipur,14,Nitrogen,Macro,High,unverified_classification_statistic,25,1,4,25
+Manipur,14,Nitrogen,Macro,Low,unverified_classification_statistic,25,1,4,25
+Manipur,14,Nitrogen,Macro,Medium,unverified_classification_statistic,25,1,4,25
+Manipur,14,Organic Carbon,Macro,High,unverified_classification_statistic,25,1,4,25
+Manipur,14,Organic Carbon,Macro,Low,unverified_classification_statistic,25,1,4,25
+Manipur,14,Organic Carbon,Macro,Medium,unverified_classification_statistic,25,1,4,25
+Manipur,14,Phosphorus,Macro,High,unverified_classification_statistic,25,1,4,25
+Manipur,14,Phosphorus,Macro,Low,unverified_classification_statistic,25,1,4,25
+Manipur,14,Phosphorus,Macro,Medium,unverified_classification_statistic,25,1,4,25
+Manipur,14,Potassium,Macro,High,unverified_classification_statistic,25,1,4,25
+Manipur,14,Potassium,Macro,Low,unverified_classification_statistic,25,1,4,25
+Manipur,14,Potassium,Macro,Medium,unverified_classification_statistic,25,1,4,25
+Manipur,14,Soil Ph,Macro,Acidic,unverified_classification_statistic,25,1,4,25
+Manipur,14,Soil Ph,Macro,Alkaline,unverified_classification_statistic,25,1,4,25
+Manipur,14,Soil Ph,Macro,Neutral,unverified_classification_statistic,25,1,4,25
+Manipur,14,Sulphur,Micro,Deficient,unverified_classification_statistic,25,1,4,25
+Manipur,14,Sulphur,Micro,Sufficient,unverified_classification_statistic,25,1,4,25
+Manipur,14,Zinc,Micro,Deficient,unverified_classification_statistic,25,1,4,25
+Manipur,14,Zinc,Micro,Sufficient,unverified_classification_statistic,25,1,4,25
+Meghalaya,17,Boron,Micro,Deficient,unverified_classification_statistic,1701,12,56,1418
+Meghalaya,17,Boron,Micro,Sufficient,unverified_classification_statistic,1701,12,56,1418
+Meghalaya,17,Copper,Micro,Deficient,unverified_classification_statistic,1701,12,56,1418
+Meghalaya,17,Copper,Micro,Sufficient,unverified_classification_statistic,1701,12,56,1418
+Meghalaya,17,Electrical Conductivity,Macro,Non Saline,unverified_classification_statistic,1701,12,56,1418
+Meghalaya,17,Electrical Conductivity,Macro,Saline,unverified_classification_statistic,1701,12,56,1418
+Meghalaya,17,Iron,Micro,Deficient,unverified_classification_statistic,1701,12,56,1418
+Meghalaya,17,Iron,Micro,Sufficient,unverified_classification_statistic,1701,12,56,1418
+Meghalaya,17,Manganese,Micro,Deficient,unverified_classification_statistic,1701,12,56,1418
+Meghalaya,17,Manganese,Micro,Sufficient,unverified_classification_statistic,1701,12,56,1418
+Meghalaya,17,Nitrogen,Macro,High,unverified_classification_statistic,1701,12,56,1418
+Meghalaya,17,Nitrogen,Macro,Low,unverified_classification_statistic,1701,12,56,1418
+Meghalaya,17,Nitrogen,Macro,Medium,unverified_classification_statistic,1701,12,56,1418
+Meghalaya,17,Organic Carbon,Macro,High,unverified_classification_statistic,1701,12,56,1418
+Meghalaya,17,Organic Carbon,Macro,Low,unverified_classification_statistic,1701,12,56,1418
+Meghalaya,17,Organic Carbon,Macro,Medium,unverified_classification_statistic,1701,12,56,1418
+Meghalaya,17,Phosphorus,Macro,High,unverified_classification_statistic,1701,12,56,1418
+Meghalaya,17,Phosphorus,Macro,Low,unverified_classification_statistic,1701,12,56,1418
+Meghalaya,17,Phosphorus,Macro,Medium,unverified_classification_statistic,1701,12,56,1418
+Meghalaya,17,Potassium,Macro,High,unverified_classification_statistic,1701,12,56,1418
+Meghalaya,17,Potassium,Macro,Low,unverified_classification_statistic,1701,12,56,1418
+Meghalaya,17,Potassium,Macro,Medium,unverified_classification_statistic,1701,12,56,1418
+Meghalaya,17,Soil Ph,Macro,Acidic,unverified_classification_statistic,1701,12,56,1418
+Meghalaya,17,Soil Ph,Macro,Alkaline,unverified_classification_statistic,1701,12,56,1418
+Meghalaya,17,Soil Ph,Macro,Neutral,unverified_classification_statistic,1701,12,56,1418
+Meghalaya,17,Sulphur,Micro,Deficient,unverified_classification_statistic,1701,12,56,1418
+Meghalaya,17,Sulphur,Micro,Sufficient,unverified_classification_statistic,1701,12,56,1418
+Meghalaya,17,Zinc,Micro,Deficient,unverified_classification_statistic,1701,12,56,1418
+Meghalaya,17,Zinc,Micro,Sufficient,unverified_classification_statistic,1701,12,56,1418
+Mizoram,15,Boron,Micro,Deficient,unverified_classification_statistic,594,11,28,444
+Mizoram,15,Boron,Micro,Sufficient,unverified_classification_statistic,594,11,28,444
+Mizoram,15,Copper,Micro,Deficient,unverified_classification_statistic,594,11,28,444
+Mizoram,15,Copper,Micro,Sufficient,unverified_classification_statistic,594,11,28,444
+Mizoram,15,Electrical Conductivity,Macro,Non Saline,unverified_classification_statistic,594,11,28,444
+Mizoram,15,Electrical Conductivity,Macro,Saline,unverified_classification_statistic,594,11,28,444
+Mizoram,15,Iron,Micro,Deficient,unverified_classification_statistic,594,11,28,444
+Mizoram,15,Iron,Micro,Sufficient,unverified_classification_statistic,594,11,28,444
+Mizoram,15,Manganese,Micro,Deficient,unverified_classification_statistic,594,11,28,444
+Mizoram,15,Manganese,Micro,Sufficient,unverified_classification_statistic,594,11,28,444
+Mizoram,15,Nitrogen,Macro,High,unverified_classification_statistic,594,11,28,444
+Mizoram,15,Nitrogen,Macro,Low,unverified_classification_statistic,594,11,28,444
+Mizoram,15,Nitrogen,Macro,Medium,unverified_classification_statistic,595,11,28,444
+Mizoram,15,Organic Carbon,Macro,High,unverified_classification_statistic,594,11,28,444
+Mizoram,15,Organic Carbon,Macro,Low,unverified_classification_statistic,595,11,28,444
+Mizoram,15,Organic Carbon,Macro,Medium,unverified_classification_statistic,595,11,28,444
+Mizoram,15,Phosphorus,Macro,High,unverified_classification_statistic,594,11,28,444
+Mizoram,15,Phosphorus,Macro,Low,unverified_classification_statistic,595,11,28,444
+Mizoram,15,Phosphorus,Macro,Medium,unverified_classification_statistic,595,11,28,444
+Mizoram,15,Potassium,Macro,High,unverified_classification_statistic,594,11,28,444
+Mizoram,15,Potassium,Macro,Low,unverified_classification_statistic,595,11,28,444
+Mizoram,15,Potassium,Macro,Medium,unverified_classification_statistic,595,11,28,444
+Mizoram,15,Soil Ph,Macro,Acidic,unverified_classification_statistic,595,11,28,444
+Mizoram,15,Soil Ph,Macro,Alkaline,unverified_classification_statistic,594,11,28,444
+Mizoram,15,Soil Ph,Macro,Neutral,unverified_classification_statistic,595,11,28,444
+Mizoram,15,Sulphur,Micro,Deficient,unverified_classification_statistic,595,11,28,444
+Mizoram,15,Sulphur,Micro,Sufficient,unverified_classification_statistic,594,11,28,444
+Mizoram,15,Zinc,Micro,Deficient,unverified_classification_statistic,594,11,28,444
+Mizoram,15,Zinc,Micro,Sufficient,unverified_classification_statistic,594,11,28,444
+Nagaland,13,Boron,Micro,Deficient,unverified_classification_statistic,467,17,75,459
+Nagaland,13,Boron,Micro,Sufficient,unverified_classification_statistic,468,17,75,459
+Nagaland,13,Copper,Micro,Deficient,unverified_classification_statistic,466,17,75,459
+Nagaland,13,Copper,Micro,Sufficient,unverified_classification_statistic,468,17,75,459
+Nagaland,13,Electrical Conductivity,Macro,Non Saline,unverified_classification_statistic,468,17,75,459
+Nagaland,13,Electrical Conductivity,Macro,Saline,unverified_classification_statistic,466,17,75,459
+Nagaland,13,Iron,Micro,Deficient,unverified_classification_statistic,467,17,75,459
+Nagaland,13,Iron,Micro,Sufficient,unverified_classification_statistic,468,17,75,459
+Nagaland,13,Manganese,Micro,Deficient,unverified_classification_statistic,467,17,75,459
+Nagaland,13,Manganese,Micro,Sufficient,unverified_classification_statistic,468,17,75,459
+Nagaland,13,Nitrogen,Macro,High,unverified_classification_statistic,468,17,75,459
+Nagaland,13,Nitrogen,Macro,Low,unverified_classification_statistic,467,17,75,459
+Nagaland,13,Nitrogen,Macro,Medium,unverified_classification_statistic,467,17,75,459
+Nagaland,13,Organic Carbon,Macro,High,unverified_classification_statistic,468,17,75,459
+Nagaland,13,Organic Carbon,Macro,Low,unverified_classification_statistic,467,17,75,459
+Nagaland,13,Organic Carbon,Macro,Medium,unverified_classification_statistic,467,17,75,459
+Nagaland,13,Phosphorus,Macro,High,unverified_classification_statistic,466,17,75,459
+Nagaland,13,Phosphorus,Macro,Low,unverified_classification_statistic,468,17,75,459
+Nagaland,13,Phosphorus,Macro,Medium,unverified_classification_statistic,466,17,75,459
+Nagaland,13,Potassium,Macro,High,unverified_classification_statistic,467,17,75,459
+Nagaland,13,Potassium,Macro,Low,unverified_classification_statistic,468,17,75,459
+Nagaland,13,Potassium,Macro,Medium,unverified_classification_statistic,468,17,75,459
+Nagaland,13,Soil Ph,Macro,Acidic,unverified_classification_statistic,468,17,75,459
+Nagaland,13,Soil Ph,Macro,Alkaline,unverified_classification_statistic,466,17,75,459
+Nagaland,13,Soil Ph,Macro,Neutral,unverified_classification_statistic,467,17,75,459
+Nagaland,13,Sulphur,Micro,Deficient,unverified_classification_statistic,467,17,75,459
+Nagaland,13,Sulphur,Micro,Sufficient,unverified_classification_statistic,468,17,75,459
+Nagaland,13,Zinc,Micro,Deficient,unverified_classification_statistic,466,17,75,459
+Nagaland,13,Zinc,Micro,Sufficient,unverified_classification_statistic,468,17,75,459
+Odisha,21,Boron,Micro,Deficient,unverified_classification_statistic,24510,30,314,24184
+Odisha,21,Boron,Micro,Sufficient,unverified_classification_statistic,24509,30,314,24184
+Odisha,21,Copper,Micro,Deficient,unverified_classification_statistic,24510,30,314,24184
+Odisha,21,Copper,Micro,Sufficient,unverified_classification_statistic,24510,30,314,24184
+Odisha,21,Electrical Conductivity,Macro,Non Saline,unverified_classification_statistic,24510,30,314,24184
+Odisha,21,Electrical Conductivity,Macro,Saline,unverified_classification_statistic,24509,30,314,24184
+Odisha,21,Iron,Micro,Deficient,unverified_classification_statistic,24509,30,314,24184
+Odisha,21,Iron,Micro,Sufficient,unverified_classification_statistic,24510,30,314,24184
+Odisha,21,Manganese,Micro,Deficient,unverified_classification_statistic,24510,30,314,24184
+Odisha,21,Manganese,Micro,Sufficient,unverified_classification_statistic,24510,30,314,24184
+Odisha,21,Nitrogen,Macro,High,unverified_classification_statistic,24510,30,314,24184
+Odisha,21,Nitrogen,Macro,Low,unverified_classification_statistic,24510,30,314,24184
+Odisha,21,Nitrogen,Macro,Medium,unverified_classification_statistic,24510,30,314,24184
+Odisha,21,Organic Carbon,Macro,High,unverified_classification_statistic,24510,30,314,24184
+Odisha,21,Organic Carbon,Macro,Low,unverified_classification_statistic,24510,30,314,24184
+Odisha,21,Organic Carbon,Macro,Medium,unverified_classification_statistic,24510,30,314,24184
+Odisha,21,Phosphorus,Macro,High,unverified_classification_statistic,24509,30,314,24184
+Odisha,21,Phosphorus,Macro,Low,unverified_classification_statistic,24510,30,314,24184
+Odisha,21,Phosphorus,Macro,Medium,unverified_classification_statistic,24509,30,314,24184
+Odisha,21,Potassium,Macro,High,unverified_classification_statistic,24509,30,314,24184
+Odisha,21,Potassium,Macro,Low,unverified_classification_statistic,24510,30,314,24184
+Odisha,21,Potassium,Macro,Medium,unverified_classification_statistic,24510,30,314,24184
+Odisha,21,Soil Ph,Macro,Acidic,unverified_classification_statistic,24510,30,314,24184
+Odisha,21,Soil Ph,Macro,Alkaline,unverified_classification_statistic,24509,30,314,24184
+Odisha,21,Soil Ph,Macro,Neutral,unverified_classification_statistic,24510,30,314,24184
+Odisha,21,Sulphur,Micro,Deficient,unverified_classification_statistic,24510,30,314,24184
+Odisha,21,Sulphur,Micro,Sufficient,unverified_classification_statistic,24509,30,314,24184
+Odisha,21,Zinc,Micro,Deficient,unverified_classification_statistic,24510,30,314,24184
+Odisha,21,Zinc,Micro,Sufficient,unverified_classification_statistic,24510,30,314,24184
+Puducherry,34,Boron,Micro,Deficient,unverified_classification_statistic,125,2,3,88
+Puducherry,34,Boron,Micro,Sufficient,unverified_classification_statistic,125,2,3,88
+Puducherry,34,Copper,Micro,Deficient,unverified_classification_statistic,129,2,3,88
+Puducherry,34,Copper,Micro,Sufficient,unverified_classification_statistic,133,2,3,88
+Puducherry,34,Electrical Conductivity,Macro,Non Saline,unverified_classification_statistic,133,2,3,88
+Puducherry,34,Electrical Conductivity,Macro,Saline,unverified_classification_statistic,130,2,3,88
+Puducherry,34,Iron,Micro,Deficient,unverified_classification_statistic,129,2,3,88
+Puducherry,34,Iron,Micro,Sufficient,unverified_classification_statistic,133,2,3,88
+Puducherry,34,Manganese,Micro,Deficient,unverified_classification_statistic,130,2,3,88
+Puducherry,34,Manganese,Micro,Sufficient,unverified_classification_statistic,133,2,3,88
+Puducherry,34,Nitrogen,Macro,High,unverified_classification_statistic,125,2,3,88
+Puducherry,34,Nitrogen,Macro,Low,unverified_classification_statistic,133,2,3,88
+Puducherry,34,Nitrogen,Macro,Medium,unverified_classification_statistic,125,2,3,88
+Puducherry,34,Organic Carbon,Macro,High,unverified_classification_statistic,125,2,3,88
+Puducherry,34,Organic Carbon,Macro,Low,unverified_classification_statistic,125,2,3,88
+Puducherry,34,Organic Carbon,Macro,Medium,unverified_classification_statistic,125,2,3,88
+Puducherry,34,Phosphorus,Macro,High,unverified_classification_statistic,131,2,3,88
+Puducherry,34,Phosphorus,Macro,Low,unverified_classification_statistic,132,2,3,88
+Puducherry,34,Phosphorus,Macro,Medium,unverified_classification_statistic,131,2,3,88
+Puducherry,34,Potassium,Macro,High,unverified_classification_statistic,130,2,3,88
+Puducherry,34,Potassium,Macro,Low,unverified_classification_statistic,133,2,3,88
+Puducherry,34,Potassium,Macro,Medium,unverified_classification_statistic,133,2,3,88
+Puducherry,34,Soil Ph,Macro,Acidic,unverified_classification_statistic,127,2,3,88
+Puducherry,34,Soil Ph,Macro,Alkaline,unverified_classification_statistic,127,2,3,88
+Puducherry,34,Soil Ph,Macro,Neutral,unverified_classification_statistic,133,2,3,88
+Puducherry,34,Sulphur,Micro,Deficient,unverified_classification_statistic,125,2,3,88
+Puducherry,34,Sulphur,Micro,Sufficient,unverified_classification_statistic,125,2,3,88
+Puducherry,34,Zinc,Micro,Deficient,unverified_classification_statistic,132,2,3,88
+Puducherry,34,Zinc,Micro,Sufficient,unverified_classification_statistic,133,2,3,88
+Punjab,3,Boron,Micro,Deficient,unverified_classification_statistic,1496,23,130,1453
+Punjab,3,Boron,Micro,Sufficient,unverified_classification_statistic,1496,23,130,1453
+Punjab,3,Copper,Micro,Deficient,unverified_classification_statistic,1496,23,130,1453
+Punjab,3,Copper,Micro,Sufficient,unverified_classification_statistic,1496,23,130,1453
+Punjab,3,Electrical Conductivity,Macro,Non Saline,unverified_classification_statistic,1496,23,130,1453
+Punjab,3,Electrical Conductivity,Macro,Saline,unverified_classification_statistic,1496,23,130,1453
+Punjab,3,Iron,Micro,Deficient,unverified_classification_statistic,1496,23,130,1453
+Punjab,3,Iron,Micro,Sufficient,unverified_classification_statistic,1496,23,130,1453
+Punjab,3,Manganese,Micro,Deficient,unverified_classification_statistic,1496,23,130,1453
+Punjab,3,Manganese,Micro,Sufficient,unverified_classification_statistic,1496,23,130,1453
+Punjab,3,Nitrogen,Macro,High,unverified_classification_statistic,1496,23,130,1453
+Punjab,3,Nitrogen,Macro,Low,unverified_classification_statistic,1496,23,130,1453
+Punjab,3,Nitrogen,Macro,Medium,unverified_classification_statistic,1496,23,130,1453
+Punjab,3,Organic Carbon,Macro,High,unverified_classification_statistic,1496,23,130,1453
+Punjab,3,Organic Carbon,Macro,Low,unverified_classification_statistic,1496,23,130,1453
+Punjab,3,Organic Carbon,Macro,Medium,unverified_classification_statistic,1496,23,130,1453
+Punjab,3,Phosphorus,Macro,High,unverified_classification_statistic,1496,23,130,1453
+Punjab,3,Phosphorus,Macro,Low,unverified_classification_statistic,1496,23,130,1453
+Punjab,3,Phosphorus,Macro,Medium,unverified_classification_statistic,1496,23,130,1453
+Punjab,3,Potassium,Macro,High,unverified_classification_statistic,1496,23,130,1453
+Punjab,3,Potassium,Macro,Low,unverified_classification_statistic,1496,23,130,1453
+Punjab,3,Potassium,Macro,Medium,unverified_classification_statistic,1496,23,130,1453
+Punjab,3,Soil Ph,Macro,Acidic,unverified_classification_statistic,1496,23,130,1453
+Punjab,3,Soil Ph,Macro,Alkaline,unverified_classification_statistic,1496,23,130,1453
+Punjab,3,Soil Ph,Macro,Neutral,unverified_classification_statistic,1496,23,130,1453
+Punjab,3,Sulphur,Micro,Deficient,unverified_classification_statistic,1496,23,130,1453
+Punjab,3,Sulphur,Micro,Sufficient,unverified_classification_statistic,1496,23,130,1453
+Punjab,3,Zinc,Micro,Deficient,unverified_classification_statistic,1496,23,130,1453
+Punjab,3,Zinc,Micro,Sufficient,unverified_classification_statistic,1496,23,130,1453
+Rajasthan,8,Boron,Micro,Deficient,unverified_classification_statistic,37183,41,358,26742
+Rajasthan,8,Boron,Micro,Sufficient,unverified_classification_statistic,37183,41,358,26742
+Rajasthan,8,Copper,Micro,Deficient,unverified_classification_statistic,37186,41,358,26742
+Rajasthan,8,Copper,Micro,Sufficient,unverified_classification_statistic,37197,41,358,26742
+Rajasthan,8,Electrical Conductivity,Macro,Non Saline,unverified_classification_statistic,37197,41,358,26742
+Rajasthan,8,Electrical Conductivity,Macro,Saline,unverified_classification_statistic,37187,41,358,26742
+Rajasthan,8,Iron,Micro,Deficient,unverified_classification_statistic,37193,41,358,26742
+Rajasthan,8,Iron,Micro,Sufficient,unverified_classification_statistic,37195,41,358,26742
+Rajasthan,8,Manganese,Micro,Deficient,unverified_classification_statistic,37183,41,358,26742
+Rajasthan,8,Manganese,Micro,Sufficient,unverified_classification_statistic,37197,41,358,26742
+Rajasthan,8,Nitrogen,Macro,High,unverified_classification_statistic,37183,41,358,26742
+Rajasthan,8,Nitrogen,Macro,Low,unverified_classification_statistic,37186,41,358,26742
+Rajasthan,8,Nitrogen,Macro,Medium,unverified_classification_statistic,37183,41,358,26742
+Rajasthan,8,Organic Carbon,Macro,High,unverified_classification_statistic,37185,41,358,26742
+Rajasthan,8,Organic Carbon,Macro,Low,unverified_classification_statistic,37196,41,358,26742
+Rajasthan,8,Organic Carbon,Macro,Medium,unverified_classification_statistic,37186,41,358,26742
+Rajasthan,8,Phosphorus,Macro,High,unverified_classification_statistic,37197,41,358,26742
+Rajasthan,8,Phosphorus,Macro,Low,unverified_classification_statistic,37184,41,358,26742
+Rajasthan,8,Phosphorus,Macro,Medium,unverified_classification_statistic,37193,41,358,26742
+Rajasthan,8,Potassium,Macro,High,unverified_classification_statistic,37196,41,358,26742
+Rajasthan,8,Potassium,Macro,Low,unverified_classification_statistic,37184,41,358,26742
+Rajasthan,8,Potassium,Macro,Medium,unverified_classification_statistic,37192,41,358,26742
+Rajasthan,8,Soil Ph,Macro,Acidic,unverified_classification_statistic,37184,41,358,26742
+Rajasthan,8,Soil Ph,Macro,Alkaline,unverified_classification_statistic,37188,41,358,26742
+Rajasthan,8,Soil Ph,Macro,Neutral,unverified_classification_statistic,37195,41,358,26742
+Rajasthan,8,Sulphur,Micro,Deficient,unverified_classification_statistic,37186,41,358,26742
+Rajasthan,8,Sulphur,Micro,Sufficient,unverified_classification_statistic,37193,41,358,26742
+Rajasthan,8,Zinc,Micro,Deficient,unverified_classification_statistic,37192,41,358,26742
+Rajasthan,8,Zinc,Micro,Sufficient,unverified_classification_statistic,37197,41,358,26742
+Sikkim,11,Boron,Micro,Deficient,unverified_classification_statistic,633,6,34,410
+Sikkim,11,Boron,Micro,Sufficient,unverified_classification_statistic,633,6,34,410
+Sikkim,11,Copper,Micro,Deficient,unverified_classification_statistic,633,6,34,410
+Sikkim,11,Copper,Micro,Sufficient,unverified_classification_statistic,633,6,34,410
+Sikkim,11,Electrical Conductivity,Macro,Non Saline,unverified_classification_statistic,633,6,34,410
+Sikkim,11,Electrical Conductivity,Macro,Saline,unverified_classification_statistic,633,6,34,410
+Sikkim,11,Iron,Micro,Deficient,unverified_classification_statistic,633,6,34,410
+Sikkim,11,Iron,Micro,Sufficient,unverified_classification_statistic,633,6,34,410
+Sikkim,11,Manganese,Micro,Deficient,unverified_classification_statistic,633,6,34,410
+Sikkim,11,Manganese,Micro,Sufficient,unverified_classification_statistic,633,6,34,410
+Sikkim,11,Nitrogen,Macro,High,unverified_classification_statistic,632,6,34,410
+Sikkim,11,Nitrogen,Macro,Low,unverified_classification_statistic,633,6,34,410
+Sikkim,11,Nitrogen,Macro,Medium,unverified_classification_statistic,633,6,34,410
+Sikkim,11,Organic Carbon,Macro,High,unverified_classification_statistic,633,6,34,410
+Sikkim,11,Organic Carbon,Macro,Low,unverified_classification_statistic,633,6,34,410
+Sikkim,11,Organic Carbon,Macro,Medium,unverified_classification_statistic,633,6,34,410
+Sikkim,11,Phosphorus,Macro,High,unverified_classification_statistic,633,6,34,410
+Sikkim,11,Phosphorus,Macro,Low,unverified_classification_statistic,633,6,34,410
+Sikkim,11,Phosphorus,Macro,Medium,unverified_classification_statistic,633,6,34,410
+Sikkim,11,Potassium,Macro,High,unverified_classification_statistic,633,6,34,410
+Sikkim,11,Potassium,Macro,Low,unverified_classification_statistic,633,6,34,410
+Sikkim,11,Potassium,Macro,Medium,unverified_classification_statistic,633,6,34,410
+Sikkim,11,Soil Ph,Macro,Acidic,unverified_classification_statistic,633,6,34,410
+Sikkim,11,Soil Ph,Macro,Alkaline,unverified_classification_statistic,632,6,34,410
+Sikkim,11,Soil Ph,Macro,Neutral,unverified_classification_statistic,633,6,34,410
+Sikkim,11,Sulphur,Micro,Deficient,unverified_classification_statistic,632,6,34,410
+Sikkim,11,Sulphur,Micro,Sufficient,unverified_classification_statistic,633,6,34,410
+Sikkim,11,Zinc,Micro,Deficient,unverified_classification_statistic,633,6,34,410
+Sikkim,11,Zinc,Micro,Sufficient,unverified_classification_statistic,633,6,34,410
+Tamil Nadu,33,Boron,Micro,Deficient,unverified_classification_statistic,16692,37,388,14238
+Tamil Nadu,33,Boron,Micro,Sufficient,unverified_classification_statistic,16692,37,388,14238
+Tamil Nadu,33,Copper,Micro,Deficient,unverified_classification_statistic,16691,37,388,14238
+Tamil Nadu,33,Copper,Micro,Sufficient,unverified_classification_statistic,16692,37,388,14238
+Tamil Nadu,33,Electrical Conductivity,Macro,Non Saline,unverified_classification_statistic,16692,37,388,14238
+Tamil Nadu,33,Electrical Conductivity,Macro,Saline,unverified_classification_statistic,16691,37,388,14238
+Tamil Nadu,33,Iron,Micro,Deficient,unverified_classification_statistic,16692,37,388,14238
+Tamil Nadu,33,Iron,Micro,Sufficient,unverified_classification_statistic,16691,37,388,14238
+Tamil Nadu,33,Manganese,Micro,Deficient,unverified_classification_statistic,16692,37,388,14238
+Tamil Nadu,33,Manganese,Micro,Sufficient,unverified_classification_statistic,16692,37,388,14238
+Tamil Nadu,33,Nitrogen,Macro,High,unverified_classification_statistic,16691,37,388,14238
+Tamil Nadu,33,Nitrogen,Macro,Low,unverified_classification_statistic,16692,37,388,14238
+Tamil Nadu,33,Nitrogen,Macro,Medium,unverified_classification_statistic,16691,37,388,14238
+Tamil Nadu,33,Organic Carbon,Macro,High,unverified_classification_statistic,16691,37,388,14238
+Tamil Nadu,33,Organic Carbon,Macro,Low,unverified_classification_statistic,16692,37,388,14238
+Tamil Nadu,33,Organic Carbon,Macro,Medium,unverified_classification_statistic,16691,37,388,14238
+Tamil Nadu,33,Phosphorus,Macro,High,unverified_classification_statistic,16692,37,388,14238
+Tamil Nadu,33,Phosphorus,Macro,Low,unverified_classification_statistic,16692,37,388,14238
+Tamil Nadu,33,Phosphorus,Macro,Medium,unverified_classification_statistic,16692,37,388,14238
+Tamil Nadu,33,Potassium,Macro,High,unverified_classification_statistic,16692,37,388,14238
+Tamil Nadu,33,Potassium,Macro,Low,unverified_classification_statistic,16691,37,388,14238
+Tamil Nadu,33,Potassium,Macro,Medium,unverified_classification_statistic,16692,37,388,14238
+Tamil Nadu,33,Soil Ph,Macro,Acidic,unverified_classification_statistic,16691,37,388,14238
+Tamil Nadu,33,Soil Ph,Macro,Alkaline,unverified_classification_statistic,16692,37,388,14238
+Tamil Nadu,33,Soil Ph,Macro,Neutral,unverified_classification_statistic,16692,37,388,14238
+Tamil Nadu,33,Sulphur,Micro,Deficient,unverified_classification_statistic,16692,37,388,14238
+Tamil Nadu,33,Sulphur,Micro,Sufficient,unverified_classification_statistic,16692,37,388,14238
+Tamil Nadu,33,Zinc,Micro,Deficient,unverified_classification_statistic,16692,37,388,14238
+Tamil Nadu,33,Zinc,Micro,Sufficient,unverified_classification_statistic,16692,37,388,14238
+Telangana,36,Boron,Micro,Deficient,unverified_classification_statistic,598,32,69,598
+Telangana,36,Boron,Micro,Sufficient,unverified_classification_statistic,598,32,69,598
+Telangana,36,Copper,Micro,Deficient,unverified_classification_statistic,598,32,69,598
+Telangana,36,Copper,Micro,Sufficient,unverified_classification_statistic,598,32,69,598
+Telangana,36,Electrical Conductivity,Macro,Non Saline,unverified_classification_statistic,598,32,69,598
+Telangana,36,Electrical Conductivity,Macro,Saline,unverified_classification_statistic,598,32,69,598
+Telangana,36,Iron,Micro,Deficient,unverified_classification_statistic,598,32,69,598
+Telangana,36,Iron,Micro,Sufficient,unverified_classification_statistic,598,32,69,598
+Telangana,36,Manganese,Micro,Deficient,unverified_classification_statistic,598,32,69,598
+Telangana,36,Manganese,Micro,Sufficient,unverified_classification_statistic,598,32,69,598
+Telangana,36,Nitrogen,Macro,High,unverified_classification_statistic,598,32,69,598
+Telangana,36,Nitrogen,Macro,Low,unverified_classification_statistic,598,32,69,598
+Telangana,36,Nitrogen,Macro,Medium,unverified_classification_statistic,598,32,69,598
+Telangana,36,Organic Carbon,Macro,High,unverified_classification_statistic,598,32,69,598
+Telangana,36,Organic Carbon,Macro,Low,unverified_classification_statistic,598,32,69,598
+Telangana,36,Organic Carbon,Macro,Medium,unverified_classification_statistic,598,32,69,598
+Telangana,36,Phosphorus,Macro,High,unverified_classification_statistic,598,32,69,598
+Telangana,36,Phosphorus,Macro,Low,unverified_classification_statistic,598,32,69,598
+Telangana,36,Phosphorus,Macro,Medium,unverified_classification_statistic,598,32,69,598
+Telangana,36,Potassium,Macro,High,unverified_classification_statistic,598,32,69,598
+Telangana,36,Potassium,Macro,Low,unverified_classification_statistic,598,32,69,598
+Telangana,36,Potassium,Macro,Medium,unverified_classification_statistic,598,32,69,598
+Telangana,36,Soil Ph,Macro,Acidic,unverified_classification_statistic,598,32,69,598
+Telangana,36,Soil Ph,Macro,Alkaline,unverified_classification_statistic,598,32,69,598
+Telangana,36,Soil Ph,Macro,Neutral,unverified_classification_statistic,598,32,69,598
+Telangana,36,Sulphur,Micro,Deficient,unverified_classification_statistic,598,32,69,598
+Telangana,36,Sulphur,Micro,Sufficient,unverified_classification_statistic,598,32,69,598
+Telangana,36,Zinc,Micro,Deficient,unverified_classification_statistic,598,32,69,598
+Telangana,36,Zinc,Micro,Sufficient,unverified_classification_statistic,598,32,69,598
+Tripura,16,Boron,Micro,Deficient,unverified_classification_statistic,1159,8,57,716
+Tripura,16,Boron,Micro,Sufficient,unverified_classification_statistic,1159,8,57,716
+Tripura,16,Copper,Micro,Deficient,unverified_classification_statistic,1159,8,57,716
+Tripura,16,Copper,Micro,Sufficient,unverified_classification_statistic,1159,8,57,716
+Tripura,16,Electrical Conductivity,Macro,Non Saline,unverified_classification_statistic,1159,8,57,716
+Tripura,16,Electrical Conductivity,Macro,Saline,unverified_classification_statistic,1159,8,57,716
+Tripura,16,Iron,Micro,Deficient,unverified_classification_statistic,1159,8,57,716
+Tripura,16,Iron,Micro,Sufficient,unverified_classification_statistic,1159,8,57,716
+Tripura,16,Manganese,Micro,Deficient,unverified_classification_statistic,1159,8,57,716
+Tripura,16,Manganese,Micro,Sufficient,unverified_classification_statistic,1159,8,57,716
+Tripura,16,Nitrogen,Macro,High,unverified_classification_statistic,1159,8,57,716
+Tripura,16,Nitrogen,Macro,Low,unverified_classification_statistic,1159,8,57,716
+Tripura,16,Nitrogen,Macro,Medium,unverified_classification_statistic,1159,8,57,716
+Tripura,16,Organic Carbon,Macro,High,unverified_classification_statistic,1159,8,57,716
+Tripura,16,Organic Carbon,Macro,Low,unverified_classification_statistic,1159,8,57,716
+Tripura,16,Organic Carbon,Macro,Medium,unverified_classification_statistic,1159,8,57,716
+Tripura,16,Phosphorus,Macro,High,unverified_classification_statistic,1159,8,57,716
+Tripura,16,Phosphorus,Macro,Low,unverified_classification_statistic,1159,8,57,716
+Tripura,16,Phosphorus,Macro,Medium,unverified_classification_statistic,1159,8,57,716
+Tripura,16,Potassium,Macro,High,unverified_classification_statistic,1159,8,57,716
+Tripura,16,Potassium,Macro,Low,unverified_classification_statistic,1159,8,57,716
+Tripura,16,Potassium,Macro,Medium,unverified_classification_statistic,1159,8,57,716
+Tripura,16,Soil Ph,Macro,Acidic,unverified_classification_statistic,1159,8,57,716
+Tripura,16,Soil Ph,Macro,Alkaline,unverified_classification_statistic,1159,8,57,716
+Tripura,16,Soil Ph,Macro,Neutral,unverified_classification_statistic,1159,8,57,716
+Tripura,16,Sulphur,Micro,Deficient,unverified_classification_statistic,1159,8,57,716
+Tripura,16,Sulphur,Micro,Sufficient,unverified_classification_statistic,1159,8,57,716
+Tripura,16,Zinc,Micro,Deficient,unverified_classification_statistic,1159,8,57,716
+Tripura,16,Zinc,Micro,Sufficient,unverified_classification_statistic,1159,8,57,716
+Uttar Pradesh,9,Boron,Micro,Deficient,unverified_classification_statistic,13178,75,826,13152
+Uttar Pradesh,9,Boron,Micro,Sufficient,unverified_classification_statistic,13178,75,826,13152
+Uttar Pradesh,9,Copper,Micro,Deficient,unverified_classification_statistic,13178,75,826,13152
+Uttar Pradesh,9,Copper,Micro,Sufficient,unverified_classification_statistic,13178,75,826,13152
+Uttar Pradesh,9,Electrical Conductivity,Macro,Non Saline,unverified_classification_statistic,13178,75,826,13152
+Uttar Pradesh,9,Electrical Conductivity,Macro,Saline,unverified_classification_statistic,13178,75,826,13152
+Uttar Pradesh,9,Iron,Micro,Deficient,unverified_classification_statistic,13178,75,826,13152
+Uttar Pradesh,9,Iron,Micro,Sufficient,unverified_classification_statistic,13178,75,826,13152
+Uttar Pradesh,9,Manganese,Micro,Deficient,unverified_classification_statistic,13178,75,826,13152
+Uttar Pradesh,9,Manganese,Micro,Sufficient,unverified_classification_statistic,13178,75,826,13152
+Uttar Pradesh,9,Nitrogen,Macro,High,unverified_classification_statistic,13178,75,826,13152
+Uttar Pradesh,9,Nitrogen,Macro,Low,unverified_classification_statistic,13178,75,826,13152
+Uttar Pradesh,9,Nitrogen,Macro,Medium,unverified_classification_statistic,13178,75,826,13152
+Uttar Pradesh,9,Organic Carbon,Macro,High,unverified_classification_statistic,13178,75,826,13152
+Uttar Pradesh,9,Organic Carbon,Macro,Low,unverified_classification_statistic,13178,75,826,13152
+Uttar Pradesh,9,Organic Carbon,Macro,Medium,unverified_classification_statistic,13178,75,826,13152
+Uttar Pradesh,9,Phosphorus,Macro,High,unverified_classification_statistic,13178,75,826,13152
+Uttar Pradesh,9,Phosphorus,Macro,Low,unverified_classification_statistic,13178,75,826,13152
+Uttar Pradesh,9,Phosphorus,Macro,Medium,unverified_classification_statistic,13178,75,826,13152
+Uttar Pradesh,9,Potassium,Macro,High,unverified_classification_statistic,13178,75,826,13152
+Uttar Pradesh,9,Potassium,Macro,Low,unverified_classification_statistic,13178,75,826,13152
+Uttar Pradesh,9,Potassium,Macro,Medium,unverified_classification_statistic,13178,75,826,13152
+Uttar Pradesh,9,Soil Ph,Macro,Acidic,unverified_classification_statistic,13178,75,826,13152
+Uttar Pradesh,9,Soil Ph,Macro,Alkaline,unverified_classification_statistic,13178,75,826,13152
+Uttar Pradesh,9,Soil Ph,Macro,Neutral,unverified_classification_statistic,13178,75,826,13152
+Uttar Pradesh,9,Sulphur,Micro,Deficient,unverified_classification_statistic,13178,75,826,13152
+Uttar Pradesh,9,Sulphur,Micro,Sufficient,unverified_classification_statistic,13178,75,826,13152
+Uttar Pradesh,9,Zinc,Micro,Deficient,unverified_classification_statistic,13178,75,826,13152
+Uttar Pradesh,9,Zinc,Micro,Sufficient,unverified_classification_statistic,13178,75,826,13152
+Uttarakhand,5,Boron,Micro,Deficient,unverified_classification_statistic,2484,13,95,2407
+Uttarakhand,5,Boron,Micro,Sufficient,unverified_classification_statistic,2484,13,95,2407
+Uttarakhand,5,Copper,Micro,Deficient,unverified_classification_statistic,2484,13,95,2407
+Uttarakhand,5,Copper,Micro,Sufficient,unverified_classification_statistic,2484,13,95,2407
+Uttarakhand,5,Electrical Conductivity,Macro,Non Saline,unverified_classification_statistic,2484,13,95,2407
+Uttarakhand,5,Electrical Conductivity,Macro,Saline,unverified_classification_statistic,2484,13,95,2407
+Uttarakhand,5,Iron,Micro,Deficient,unverified_classification_statistic,2484,13,95,2407
+Uttarakhand,5,Iron,Micro,Sufficient,unverified_classification_statistic,2484,13,95,2407
+Uttarakhand,5,Manganese,Micro,Deficient,unverified_classification_statistic,2484,13,95,2407
+Uttarakhand,5,Manganese,Micro,Sufficient,unverified_classification_statistic,2484,13,95,2407
+Uttarakhand,5,Nitrogen,Macro,High,unverified_classification_statistic,2484,13,95,2407
+Uttarakhand,5,Nitrogen,Macro,Low,unverified_classification_statistic,2484,13,95,2407
+Uttarakhand,5,Nitrogen,Macro,Medium,unverified_classification_statistic,2484,13,95,2407
+Uttarakhand,5,Organic Carbon,Macro,High,unverified_classification_statistic,2484,13,95,2407
+Uttarakhand,5,Organic Carbon,Macro,Low,unverified_classification_statistic,2484,13,95,2407
+Uttarakhand,5,Organic Carbon,Macro,Medium,unverified_classification_statistic,2484,13,95,2407
+Uttarakhand,5,Phosphorus,Macro,High,unverified_classification_statistic,2484,13,95,2407
+Uttarakhand,5,Phosphorus,Macro,Low,unverified_classification_statistic,2484,13,95,2407
+Uttarakhand,5,Phosphorus,Macro,Medium,unverified_classification_statistic,2484,13,95,2407
+Uttarakhand,5,Potassium,Macro,High,unverified_classification_statistic,2484,13,95,2407
+Uttarakhand,5,Potassium,Macro,Low,unverified_classification_statistic,2484,13,95,2407
+Uttarakhand,5,Potassium,Macro,Medium,unverified_classification_statistic,2484,13,95,2407
+Uttarakhand,5,Soil Ph,Macro,Acidic,unverified_classification_statistic,2484,13,95,2407
+Uttarakhand,5,Soil Ph,Macro,Alkaline,unverified_classification_statistic,2484,13,95,2407
+Uttarakhand,5,Soil Ph,Macro,Neutral,unverified_classification_statistic,2484,13,95,2407
+Uttarakhand,5,Sulphur,Micro,Deficient,unverified_classification_statistic,2484,13,95,2407
+Uttarakhand,5,Sulphur,Micro,Sufficient,unverified_classification_statistic,2484,13,95,2407
+Uttarakhand,5,Zinc,Micro,Deficient,unverified_classification_statistic,2484,13,95,2407
+Uttarakhand,5,Zinc,Micro,Sufficient,unverified_classification_statistic,2484,13,95,2407
+West Bengal,19,Boron,Micro,Deficient,unverified_classification_statistic,43386,22,345,28716
+West Bengal,19,Boron,Micro,Sufficient,unverified_classification_statistic,43386,22,345,28716
+West Bengal,19,Copper,Micro,Deficient,unverified_classification_statistic,43386,22,345,28716
+West Bengal,19,Copper,Micro,Sufficient,unverified_classification_statistic,43386,22,345,28716
+West Bengal,19,Electrical Conductivity,Macro,Non Saline,unverified_classification_statistic,43386,22,345,28716
+West Bengal,19,Electrical Conductivity,Macro,Saline,unverified_classification_statistic,43386,22,345,28716
+West Bengal,19,Iron,Micro,Deficient,unverified_classification_statistic,43386,22,345,28716
+West Bengal,19,Iron,Micro,Sufficient,unverified_classification_statistic,43386,22,345,28716
+West Bengal,19,Manganese,Micro,Deficient,unverified_classification_statistic,43386,22,345,28716
+West Bengal,19,Manganese,Micro,Sufficient,unverified_classification_statistic,43386,22,345,28716
+West Bengal,19,Nitrogen,Macro,High,unverified_classification_statistic,43386,22,345,28716
+West Bengal,19,Nitrogen,Macro,Low,unverified_classification_statistic,43386,22,345,28716
+West Bengal,19,Nitrogen,Macro,Medium,unverified_classification_statistic,43386,22,345,28716
+West Bengal,19,Organic Carbon,Macro,High,unverified_classification_statistic,43386,22,345,28716
+West Bengal,19,Organic Carbon,Macro,Low,unverified_classification_statistic,43386,22,345,28716
+West Bengal,19,Organic Carbon,Macro,Medium,unverified_classification_statistic,43386,22,345,28716
+West Bengal,19,Phosphorus,Macro,High,unverified_classification_statistic,43386,22,345,28716
+West Bengal,19,Phosphorus,Macro,Low,unverified_classification_statistic,43386,22,345,28716
+West Bengal,19,Phosphorus,Macro,Medium,unverified_classification_statistic,43386,22,345,28716
+West Bengal,19,Potassium,Macro,High,unverified_classification_statistic,43386,22,345,28716
+West Bengal,19,Potassium,Macro,Low,unverified_classification_statistic,43386,22,345,28716
+West Bengal,19,Potassium,Macro,Medium,unverified_classification_statistic,43386,22,345,28716
+West Bengal,19,Soil Ph,Macro,Acidic,unverified_classification_statistic,43386,22,345,28716
+West Bengal,19,Soil Ph,Macro,Alkaline,unverified_classification_statistic,43386,22,345,28716
+West Bengal,19,Soil Ph,Macro,Neutral,unverified_classification_statistic,43386,22,345,28716
+West Bengal,19,Sulphur,Micro,Deficient,unverified_classification_statistic,43386,22,345,28716
+West Bengal,19,Sulphur,Micro,Sufficient,unverified_classification_statistic,43386,22,345,28716
+West Bengal,19,Zinc,Micro,Deficient,unverified_classification_statistic,43386,22,345,28716
+West Bengal,19,Zinc,Micro,Sufficient,unverified_classification_statistic,43386,22,345,28716
