@@ -7,6 +7,7 @@ from datetime import datetime
 
 import streamlit as st
 import pandas as pd
+import altair as alt
 
 
 # ============================================================
@@ -720,6 +721,28 @@ def page_heading(title, description):
     st.caption(description)
 
 
+def render_donut(frame, category_col, value_col, title, height=310):
+    """Render a compact doughnut chart from source summary counts."""
+    if frame.empty or category_col not in frame.columns or value_col not in frame.columns:
+        st.info("No summary values are available for this chart.")
+        return
+    chart_data = frame[[category_col, value_col]].copy()
+    chart_data[value_col] = pd.to_numeric(chart_data[value_col], errors="coerce")
+    chart_data = chart_data.dropna(subset=[category_col, value_col])
+    chart_data = chart_data[chart_data[value_col] > 0]
+    if chart_data.empty:
+        st.info("No positive summary values are available for this chart.")
+        return
+    chart = alt.Chart(chart_data).mark_arc(innerRadius=76, outerRadius=122, cornerRadius=3).encode(
+        theta=alt.Theta(field=value_col, type="quantitative", stack=True),
+        color=alt.Color(field=category_col, type="nominal", title="Category",
+                        scale=alt.Scale(scheme="greens")),
+        tooltip=[alt.Tooltip(category_col, title="Category"),
+                 alt.Tooltip(value_col, title="Records", format=",")]
+    ).properties(title=title, height=height)
+    st.altair_chart(chart, use_container_width=True)
+
+
 # ============================================================
 # SIDEBAR
 # ============================================================
@@ -808,13 +831,18 @@ if page == "National Dashboard":
     if not national.empty and {"nutrient_name", "nutrient_level"}.issubset(national.columns) and count_col:
         nutrient_totals = national.groupby("nutrient_name", as_index=False)[count_col].sum().sort_values(count_col, ascending=False)
         level_totals = national.groupby("nutrient_level", as_index=False)[count_col].sum().sort_values(count_col, ascending=False)
-        left, right = st.columns([1.35, 1])
+        left, right = st.columns([1.15, 1])
         with left:
             st.markdown("**Classification records by nutrient**")
-            st.bar_chart(nutrient_totals.set_index("nutrient_name")[[count_col]], horizontal=True)
+            nutrient_chart = alt.Chart(nutrient_totals).mark_bar(cornerRadiusEnd=5).encode(
+                x=alt.X(f"{count_col}:Q", title="Classification records"),
+                y=alt.Y("nutrient_name:N", sort="-x", title=None),
+                color=alt.Color("nutrient_name:N", legend=None, scale=alt.Scale(scheme="greens")),
+                tooltip=["nutrient_name", alt.Tooltip(f"{count_col}:Q", format=",")]
+            ).properties(height=330)
+            st.altair_chart(nutrient_chart, use_container_width=True)
         with right:
-            st.markdown("**National classification mix**")
-            st.bar_chart(level_totals.set_index("nutrient_level")[[count_col]])
+            render_donut(level_totals, "nutrient_level", count_col, "National classification mix")
     else:
         st.info("National nutrient summary files are not available in this deployment yet.")
 
@@ -1069,9 +1097,18 @@ elif page == "Nutrient Intelligence":
         st.markdown("### 1. National classification pattern")
         if count_col and {"nutrient_name", "nutrient_level"}.issubset(nview.columns):
             mix = nview.groupby("nutrient_level", as_index=False)[count_col].sum().sort_values(count_col, ascending=False)
-            st.bar_chart(mix.set_index("nutrient_level")[[count_col]])
             by_nutrient = nview.groupby("nutrient_name", as_index=False)[count_col].sum().sort_values(count_col, ascending=False)
-            st.bar_chart(by_nutrient.set_index("nutrient_name")[[count_col]], horizontal=True)
+            chart_left, chart_right = st.columns([1, 1.25])
+            with chart_left:
+                render_donut(mix, "nutrient_level", count_col, "Classification mix")
+            with chart_right:
+                nutrient_chart = alt.Chart(by_nutrient).mark_bar(cornerRadiusEnd=5).encode(
+                    x=alt.X(f"{count_col}:Q", title="Classification records"),
+                    y=alt.Y("nutrient_name:N", sort="-x", title=None),
+                    color=alt.Color("nutrient_name:N", legend=None, scale=alt.Scale(scheme="greens")),
+                    tooltip=["nutrient_name", alt.Tooltip(f"{count_col}:Q", format=",")]
+                ).properties(height=330, title="Records by nutrient / parameter")
+                st.altair_chart(nutrient_chart, use_container_width=True)
         else:
             st.dataframe(nview, width="stretch", hide_index=True)
 
@@ -1084,7 +1121,13 @@ elif page == "Nutrient Intelligence":
                 sv = sv[sv["nutrient_name"].astype(str) == chosen_nutrient]
             if state_count_col and "nutrient_level" in sv:
                 state_mix = sv.groupby(["state_name", "nutrient_level"], as_index=False)[state_count_col].sum()
-                st.bar_chart(state_mix.pivot(index="state_name", columns="nutrient_level", values=state_count_col).fillna(0))
+                state_chart = alt.Chart(state_mix).mark_bar().encode(
+                    x=alt.X("state_name:N", title=None, axis=alt.Axis(labelAngle=-35)),
+                    y=alt.Y(f"{state_count_col}:Q", title="Classification records"),
+                    color=alt.Color("nutrient_level:N", title="Classification", scale=alt.Scale(scheme="greens")),
+                    tooltip=["state_name", "nutrient_level", alt.Tooltip(f"{state_count_col}:Q", format=",")]
+                ).properties(height=330)
+                st.altair_chart(state_chart, use_container_width=True)
             elif state_count_col:
                 state_totals = sv.groupby("state_name", as_index=False)[state_count_col].sum().sort_values(state_count_col, ascending=False)
                 st.bar_chart(state_totals.set_index("state_name")[[state_count_col]], horizontal=True)
