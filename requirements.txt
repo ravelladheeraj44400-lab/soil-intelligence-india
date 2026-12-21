@@ -2,3 +2,5 @@
 pandas==3.0.3
 huggingface_hub
 pyarrow
+
+altair>=5.5,<7
