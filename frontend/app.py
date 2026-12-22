@@ -504,12 +504,16 @@ div[data-baseweb="select"] span,div[data-baseweb="popover"] *,ul[role="listbox"]
 .stButton button:hover,.stDownloadButton button:hover {filter:brightness(1.13);border-color:#E6B96C !important;}
 hr {border-color:#344052 !important;}
 [data-testid="stVegaLiteChart"] {background:linear-gradient(145deg,#1D2633,#171D27);border:1px solid #3B485A;border-radius:17px;padding:13px;box-shadow:0 10px 28px rgba(0,0,0,.17);}
-.donut-legend-heading {color:#9EADBE;font-size:10px;font-weight:800;letter-spacing:1.6px;margin:22px 0 12px;padding-bottom:10px;border-bottom:1px solid #344052;}
-.donut-legend-item {display:flex;align-items:center;gap:11px;min-height:54px;padding:12px 15px;margin:0 0 12px;background:#202A37;border:1px solid #39485B;border-radius:13px;}
-.donut-legend-dot {width:11px;height:11px;min-width:11px;border-radius:50%;box-shadow:0 0 0 4px rgba(255,255,255,.045);}
-.donut-legend-name {color:#E3E8EE;font-size:14px;font-weight:600;flex:1;line-height:1.4;}
-.donut-legend-value {color:#E6C58F;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;}
-.donut-after-space {height:24px;}
+.donut-legend-heading {color:#9EADBE;font-size:10px;font-weight:800;letter-spacing:1.6px;margin:18px 0 12px;padding-bottom:10px;border-bottom:1px solid #344052;}
+.donut-legend-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;width:100%;}
+.donut-legend-item {display:grid;grid-template-columns:12px minmax(0,1fr) auto;align-items:center;column-gap:11px;min-height:58px;padding:12px 15px;background:#202A37;border:1px solid #39485B;border-radius:13px;box-sizing:border-box;width:100%;min-width:0;}
+.donut-legend-dot {width:11px;height:11px;border-radius:50%;box-shadow:0 0 0 4px rgba(255,255,255,.045);}
+.donut-legend-copy {display:flex;flex-direction:column;gap:3px;min-width:0;}
+.donut-legend-name {color:#E3E8EE;font-size:13px;font-weight:650;line-height:1.3;overflow-wrap:anywhere;}
+.donut-legend-count {color:#9EADBE;font-size:11px;font-weight:550;font-variant-numeric:tabular-nums;}
+.donut-legend-value {color:#E6C58F;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.donut-after-space {height:12px;}
+@media (max-width:700px) {.donut-legend-grid{grid-template-columns:1fr}.donut-legend-item{min-height:52px}}
 
 [data-testid="stPlotlyChart"] {background:transparent;border:1px solid #3B485A;border-radius:17px;padding:10px;}
 .footer {text-align:center;color:#8F9BAB;font-size:11px;padding:24px 8px;border-top:1px solid #303B4B;margin-top:42px;}
@@ -616,12 +620,14 @@ def page_heading(title, description, kicker="SOIL INTELLIGENCE INDIA"):
     """)
 
 
-def render_donut(frame, category_col, value_col, title, height=430):
-    """Render a spacious doughnut with its legend completely outside the plot.
+def render_donut(frame, category_col, value_col, title, height=340):
+    """Render a balanced doughnut with a separate, responsive legend.
 
-    Keeping the legend out of the chart canvas prevents the overlap shown in
-    the previous layout and gives the visualisation room to breathe.
+    The chart is deliberately moderate in size. The legend uses the full
+    available width below it, so labels and values never collide or overflow.
     """
+    import html
+
     if frame.empty or category_col not in frame.columns or value_col not in frame.columns:
         st.info("No summary values are available for this chart.")
         return
@@ -636,16 +642,8 @@ def render_donut(frame, category_col, value_col, title, height=430):
         return
 
     donut_palette = [
-        "#E7B96A",  # amber
-        "#7FA6D8",  # slate blue
-        "#D98B83",  # coral
-        "#B39AD7",  # lavender
-        "#D6DCE4",  # silver
-        "#C78FAE",  # rose
-        "#83BFC0",  # teal
-        "#D6A56F",  # copper
-        "#91A6B8",  # steel
-        "#E5C98F",  # champagne
+        "#E7B96A", "#7FA6D8", "#D98B83", "#B39AD7", "#D6DCE4",
+        "#C78FAE", "#83BFC0", "#D6A56F", "#91A6B8", "#E5C98F",
     ]
     categories = chart_data[category_col].drop_duplicates().tolist()
     color_map = {name: donut_palette[i % len(donut_palette)] for i, name in enumerate(categories)}
@@ -654,14 +652,14 @@ def render_donut(frame, category_col, value_col, title, height=430):
     st.markdown(f"### {title}")
     st.caption(f"{len(chart_data):,} categories · {total:,.0f} imported records represented")
 
-    # The plot has no embedded legend. The chart gets its own generous canvas.
+    # Moderate canvas and ring dimensions: readable without dominating the page.
     chart = alt.Chart(chart_data).mark_arc(
-        innerRadius=112,
-        outerRadius=174,
-        cornerRadius=5,
-        padAngle=0.018,
+        innerRadius=78,
+        outerRadius=126,
+        cornerRadius=4,
+        padAngle=0.014,
         stroke="#171D27",
-        strokeWidth=3,
+        strokeWidth=2,
     ).encode(
         theta=alt.Theta(field=value_col, type="quantitative", stack=True),
         color=alt.Color(
@@ -675,29 +673,36 @@ def render_donut(frame, category_col, value_col, title, height=430):
             alt.Tooltip(value_col, title="Records", format=","),
         ],
     ).properties(
-        width=620,
+        width=360,
         height=height,
         background="#171D27",
-        padding={"left": 12, "right": 12, "top": 12, "bottom": 12},
+        padding={"left": 6, "right": 6, "top": 6, "bottom": 6},
     )
     st.altair_chart(chart, use_container_width=True)
 
-    # A separate, spacious legend below the chart; never overlays the ring.
-    st.markdown("<div class='donut-legend-heading'>CLASSIFICATION CATEGORIES</div>", unsafe_allow_html=True)
-    legend_cols = st.columns(3, gap="large")
-    for index, category in enumerate(categories):
+    # One responsive legend block, not narrow Streamlit columns. Each entry
+    # keeps its label, absolute count and share in separate visual positions.
+    items = []
+    for category in categories:
         count = float(chart_data.loc[chart_data[category_col] == category, value_col].sum())
         share = (count / total * 100) if total else 0
-        with legend_cols[index % 3]:
-            st.markdown(
-                f"<div class='donut-legend-item'>"
-                f"<span class='donut-legend-dot' style='background:{color_map[category]}'></span>"
-                f"<span class='donut-legend-name'>{category}</span>"
-                f"<span class='donut-legend-value'>{share:.1f}%</span>"
-                f"</div>",
-                unsafe_allow_html=True,
-            )
-    st.markdown("<div class='donut-after-space'></div>", unsafe_allow_html=True)
+        safe_category = html.escape(category)
+        items.append(
+            "<div class='donut-legend-item'>"
+            f"<span class='donut-legend-dot' style='background:{color_map[category]}'></span>"
+            "<span class='donut-legend-copy'>"
+            f"<span class='donut-legend-name'>{safe_category}</span>"
+            f"<span class='donut-legend-count'>{count:,.0f} records</span>"
+            "</span>"
+            f"<span class='donut-legend-value'>{share:.1f}%</span>"
+            "</div>"
+        )
+    legend_html = (
+        "<div class='donut-legend-heading'>CLASSIFICATION CATEGORIES</div>"
+        "<div class='donut-legend-grid'>" + "".join(items) + "</div>"
+        "<div class='donut-after-space'></div>"
+    )
+    st.markdown(legend_html, unsafe_allow_html=True)
 
 
 # ============================================================
