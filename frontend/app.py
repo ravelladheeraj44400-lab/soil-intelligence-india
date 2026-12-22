@@ -502,7 +502,7 @@ div[data-baseweb="select"] span,div[data-baseweb="popover"] *,ul[role="listbox"]
 .stDownloadButton button { background:#304d37 !important; color:#f2f7f1 !important; border:1px solid #55765a !important; }
 .stButton button:hover,.stDownloadButton button:hover { filter:brightness(1.12); border-color:#8cac83 !important; }
 hr { border-color:#304438 !important; }
-[data-testid="stVegaLiteChart"] { background:#17231e; border:1px solid #304438; border-radius:14px; padding:10px; }
+[data-testid="stVegaLiteChart"] { background:linear-gradient(145deg,#1b2923,#17231e); border:1px solid #3a4650; border-radius:14px; padding:10px; box-shadow:0 7px 20px rgba(0,0,0,.14); }
 .footer { text-align:center; color:#8fa294; font-size:11px; padding:22px 8px; border-top:1px solid #2c4034; margin-top:34px; }
 @media (max-width:800px) { .block-container { padding:1rem .8rem 2rem; } .hero { padding:25px 22px; } .page-heading-panel { padding:20px; } }
 </style>
@@ -615,13 +615,31 @@ def render_donut(frame, category_col, value_col, title, height=310):
     if chart_data.empty:
         st.info("No positive summary values are available for this chart.")
         return
-    chart = alt.Chart(chart_data).mark_arc(innerRadius=76, outerRadius=122, cornerRadius=3).encode(
+    # A restrained jewel-tone palette keeps classification slices distinct
+    # without repeating the platform's green brand colour in every chart.
+    donut_palette = [
+        "#E7B96A",  # warm amber
+        "#7FA6D8",  # slate blue
+        "#D98B83",  # muted coral
+        "#B39AD7",  # lavender
+        "#D6DCE4",  # cool silver
+        "#C78FAE",  # rose
+        "#8DBBC0",  # soft cyan
+        "#D6A56F",  # copper
+    ]
+    chart = alt.Chart(chart_data).mark_arc(
+        innerRadius=78, outerRadius=124, cornerRadius=4,
+        stroke="#17231e", strokeWidth=2
+    ).encode(
         theta=alt.Theta(field=value_col, type="quantitative", stack=True),
-        color=alt.Color(field=category_col, type="nominal", title="Category",
-                        scale=alt.Scale(scheme="greens")),
+        color=alt.Color(
+            field=category_col, type="nominal", title="Category",
+            scale=alt.Scale(range=donut_palette),
+            legend=alt.Legend(labelLimit=220, orient="bottom", columns=3)
+        ),
         tooltip=[alt.Tooltip(category_col, title="Category"),
                  alt.Tooltip(value_col, title="Records", format=",")]
-    ).properties(title=title, height=height)
+    ).properties(title=title, height=height, background="#17231e")
     st.altair_chart(chart, use_container_width=True)
 
 
