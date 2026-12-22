@@ -1,108 +1,226 @@
 {
-  "generated_at": "2026-12-22T10:02:10+00:00",
-  "purpose": "Public metadata catalogue for official soil-map portals; not a map-tile or dataset mirror.",
+  "generated_at": "2026-12-22T10:47:44+00:00",
+  "purpose": "Public metadata and source-link catalogue only; not a tile mirror or a licence grant.",
   "maps": [
     {
-      "name": "Bhoomi Geoportal — ICAR-NBSS&LUP",
+      "name": "Indian National Soil Grid",
+      "agency": "ICAR-NBSS&LUP",
+      "url": "https://bhoomigeoportal-nbsslup.in/IndianNationalSoilGrid/",
+      "theme": "Soil depth, texture, pH, organic carbon, EC and soil nutrients",
+      "coverage": "India and selected named regions",
+      "map_type": "Interactive portal",
+      "access_note": "Portal states that data access is on payment basis; inspect access terms.",
+      "scraped_at": "2026-12-22T10:47:19+00:00",
+      "http_status": 200,
+      "page_title": "INSG",
+      "meta_description": "",
+      "discovered_service_links": [],
+      "scrape_status": "ok"
+    },
+    {
+      "name": "Bhoomi Geoportal",
       "agency": "ICAR-NBSS&LUP",
       "url": "https://www.bhoomigeoportal-nbsslup.in/",
-      "theme": "National soil maps and thematic layers",
-      "scraped_at": "2026-12-22T10:01:52+00:00",
+      "theme": "National and regional soil resource layers",
+      "coverage": "National, state, district, block and selected cadastral scales",
+      "map_type": "Interactive GIS portal",
+      "access_note": "Layer scale and geographic coverage vary; check metadata.",
+      "scraped_at": "2026-12-22T10:47:22+00:00",
       "http_status": 200,
       "page_title": "Bhoomi Geoportal",
       "meta_description": "BHOOMI Geoportal - National Geospatial Platform for Soil and Land Resource Information by ICAR-NBSS&LUP, Nagpur",
+      "discovered_service_links": [],
       "scrape_status": "ok"
     },
     {
-      "name": "Bhuvan — Soil Maps (NBSS&LUP)",
-      "agency": "ISRO-NRSC",
+      "name": "Bhuvan Soil Maps (NBSS&LUP)",
+      "agency": "ISRO-NRSC / NBSS&LUP",
       "url": "https://bhuvan-app1.nrsc.gov.in/jsa/",
-      "theme": "Interactive soil map",
-      "scraped_at": "2026-12-22T10:01:56+00:00",
+      "theme": "Soil maps",
+      "coverage": "Layer-specific",
+      "map_type": "Interactive map",
+      "access_note": "Follow NRSC and data-licensor terms.",
+      "scraped_at": "2026-12-22T10:47:26+00:00",
       "http_status": 200,
       "page_title": "ISRO's Geoportal | Gateway to Indian Earth Observation | Applications | Jal Shakti Abhiyan",
       "meta_description": "",
+      "discovered_service_links": [
+        {
+          "label": "Shapefile,WMS Layer",
+          "href": "#"
+        }
+      ],
       "scrape_status": "ok"
     },
     {
-      "name": "NRSC — Soils Overview",
-      "agency": "ISRO-NRSC",
-      "url": "https://www.nrsc.gov.in/nrscnew/Apps_Soils_Overview.php?lang_code=en",
-      "theme": "Soil resource mapping documentation",
-      "scraped_at": "2026-12-22T10:01:58+00:00",
-      "http_status": 200,
-      "page_title": "National Remote Sensing Centre Soils",
-      "meta_description": "Soils",
-      "scrape_status": "ok"
-    },
-    {
-      "name": "NRSC / Bhuvan — Indian Soil Datasets",
-      "agency": "ISRO-NRSC",
-      "url": "https://bhuvan-app3.nrsc.gov.in/data/download/index.php?c=p&g=TS&p=isd&s=NICES",
-      "theme": "Indian soil datasets catalogue",
-      "scraped_at": "2026-12-22T10:02:00+00:00",
-      "http_status": 200,
-      "page_title": "ISRO's Geoportal | Gateway to Indian Earth Observation | Applications | Bhuvan | NRSC Open EO Data Archive | NOEDA | Ortho | DEM | Elevation | AWiFS | LISSIII | HySI | TCHP | OHC | Free GIS Data | Download",
-      "meta_description": "",
-      "scrape_status": "ok"
-    },
-    {
-      "name": "NATMO — India Soils",
-      "agency": "NATMO",
-      "url": "https://www.geoportal.natmo.gov.in/dataset/india-soils",
-      "theme": "National soil thematic map",
-      "scraped_at": "2026-12-22T10:02:03+00:00",
-      "http_status": null,
-      "page_title": "",
-      "meta_description": "",
-      "scrape_status": "fetch_error",
-      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1081)>"
-    },
-    {
-      "name": "NATMO — Soil Types",
-      "agency": "NATMO",
-      "url": "https://geoportal.natmo.gov.in/dataset/soil-types",
-      "theme": "Soil type reference map",
-      "scraped_at": "2026-12-22T10:02:05+00:00",
-      "http_status": null,
-      "page_title": "",
-      "meta_description": "",
-      "scrape_status": "fetch_error",
-      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1081)>"
-    },
-    {
-      "name": "NATMO — Soil Cover",
-      "agency": "NATMO",
-      "url": "https://geoportal.natmo.gov.in/dataset/soil-cover",
-      "theme": "Soil cover atlas",
-      "scraped_at": "2026-12-22T10:02:06+00:00",
-      "http_status": null,
-      "page_title": "",
-      "meta_description": "",
-      "scrape_status": "fetch_error",
-      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1081)>"
-    },
-    {
-      "name": "NATMO — Soil Texture",
-      "agency": "NATMO",
-      "url": "https://www.geoportal.natmo.gov.in/dataset/soil-texture-2",
-      "theme": "Soil texture reference map",
-      "scraped_at": "2026-12-22T10:02:07+00:00",
-      "http_status": null,
-      "page_title": "",
-      "meta_description": "",
-      "scrape_status": "fetch_error",
-      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1081)>"
-    },
-    {
-      "name": "Bhuvan — Know Your Resources",
+      "name": "Bhuvan Know Your Resources",
       "agency": "ISRO-NRSC",
       "url": "https://bhuvanlite.nrsc.gov.in/kyrdemo/",
-      "theme": "Natural resource map directory",
-      "scraped_at": "2026-12-22T10:02:08+00:00",
+      "theme": "Soil maps and natural-resource themes",
+      "coverage": "India; application-specific",
+      "map_type": "Map discovery portal",
+      "access_note": "Linked applications have separate coverage and terms.",
+      "scraped_at": "2026-12-22T10:47:35+00:00",
       "http_status": 200,
       "page_title": "Know Your Resources - Bhuvan, ISRO",
       "meta_description": "Lite Version of Bhuvan to Visualize Earth Observations Capabilities",
+      "discovered_service_links": [],
+      "scrape_status": "ok"
+    },
+    {
+      "name": "NATMO India Soils",
+      "agency": "NATMO",
+      "url": "https://www.geoportal.natmo.gov.in/dataset/india-soils",
+      "theme": "National soil thematic vector map; metadata lists WMS resource",
+      "coverage": "India",
+      "map_type": "Dataset metadata / map service",
+      "access_note": "Open the resource record and verify endpoint and licence before use.",
+      "scraped_at": "2026-12-22T10:47:37+00:00",
+      "http_status": null,
+      "page_title": "",
+      "meta_description": "",
+      "discovered_service_links": [],
+      "scrape_status": "fetch_error",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1081)>"
+    },
+    {
+      "name": "NATMO Soil Types",
+      "agency": "NATMO",
+      "url": "https://geoportal.natmo.gov.in/dataset/soil-types",
+      "theme": "Soil type reference map",
+      "coverage": "India",
+      "map_type": "Dataset metadata / atlas",
+      "access_note": "Confirm scale, date and reuse terms in source metadata.",
+      "scraped_at": "2026-12-22T10:47:38+00:00",
+      "http_status": null,
+      "page_title": "",
+      "meta_description": "",
+      "discovered_service_links": [],
+      "scrape_status": "fetch_error",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1081)>"
+    },
+    {
+      "name": "NATMO Soil Cover",
+      "agency": "NATMO",
+      "url": "https://geoportal.natmo.gov.in/dataset/soil-cover",
+      "theme": "Soil cover atlas",
+      "coverage": "India",
+      "map_type": "Dataset metadata / atlas",
+      "access_note": "Confirm date and reuse terms in source metadata.",
+      "scraped_at": "2026-12-22T10:47:39+00:00",
+      "http_status": null,
+      "page_title": "",
+      "meta_description": "",
+      "discovered_service_links": [],
+      "scrape_status": "fetch_error",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1081)>"
+    },
+    {
+      "name": "NATMO Soil Texture",
+      "agency": "NATMO",
+      "url": "https://www.geoportal.natmo.gov.in/dataset/soil-texture-2",
+      "theme": "Soil texture reference map",
+      "coverage": "India",
+      "map_type": "Dataset metadata / atlas",
+      "access_note": "Reference map, not sample-level laboratory texture.",
+      "scraped_at": "2026-12-22T10:47:40+00:00",
+      "http_status": null,
+      "page_title": "",
+      "meta_description": "",
+      "discovered_service_links": [],
+      "scrape_status": "fetch_error",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1081)>"
+    },
+    {
+      "name": "NRSC Indian Soil Datasets (NICES)",
+      "agency": "ISRO-NRSC",
+      "url": "https://bhuvan-app3.nrsc.gov.in/data/download/index.php?c=p&g=TS&p=isd&s=NICES",
+      "theme": "Indian soil datasets and carbon-related products",
+      "coverage": "Product-specific",
+      "map_type": "Dataset catalogue",
+      "access_note": "Check product documentation, units, resolution, dates and redistribution terms.",
+      "scraped_at": "2026-12-22T10:47:41+00:00",
+      "http_status": 200,
+      "page_title": "ISRO's Geoportal | Gateway to Indian Earth Observation | Applications | Bhuvan | NRSC Open EO Data Archive | NOEDA | Ortho | DEM | Elevation | AWiFS | LISSIII | HySI | TCHP | OHC | Free GIS Data | Download",
+      "meta_description": "",
+      "discovered_service_links": [
+        {
+          "label": "Shows your Downloaded Tiles",
+          "href": "#"
+        },
+        {
+          "label": "Data Products and Services Available",
+          "href": "https://bhuvan-app1.nrsc.gov.in/2dresources/bhuvanstore.php"
+        },
+        {
+          "label": "Help",
+          "href": "download/help/help.html"
+        }
+      ],
+      "scrape_status": "ok"
+    },
+    {
+      "name": "NRSC Soils Overview",
+      "agency": "ISRO-NRSC",
+      "url": "https://www.nrsc.gov.in/nrscnew/Apps_Soils_Overview.php?lang_code=en",
+      "theme": "Soil resource mapping and soil health mapping programmes",
+      "coverage": "National programmes and selected mapping areas",
+      "map_type": "Official documentation",
+      "access_note": "Documentation page; not itself a live map service.",
+      "scraped_at": "2026-12-22T10:47:42+00:00",
+      "http_status": 200,
+      "page_title": "National Remote Sensing Centre Soils",
+      "meta_description": "Soils",
+      "discovered_service_links": [
+        {
+          "label": "",
+          "href": "services_pnp.php"
+        },
+        {
+          "label": "",
+          "href": "Services_Bhuvan_overview.php"
+        },
+        {
+          "label": "",
+          "href": "Services_AerialServices_Digital_Mapping_overview.php"
+        },
+        {
+          "label": "",
+          "href": "Services_Int_Disaster_Support.php"
+        },
+        {
+          "label": "",
+          "href": "Services_EOCalibrationServices.php"
+        },
+        {
+          "label": "",
+          "href": "Services_Satellite_Ground_Station_Services.php"
+        },
+        {
+          "label": "",
+          "href": "services_pnp.php"
+        },
+        {
+          "label": "",
+          "href": "Services_Bhuvan_overview.php"
+        },
+        {
+          "label": "",
+          "href": "Services_AerialServices_Digital_Mapping_overview.php"
+        },
+        {
+          "label": "",
+          "href": "Services_Int_Disaster_Support.php"
+        },
+        {
+          "label": "",
+          "href": "Services_EOCalibrationServices.php"
+        },
+        {
+          "label": "",
+          "href": "Services_Satellite_Ground_Station_Services.php"
+        }
+      ],
       "scrape_status": "ok"
     }
   ]

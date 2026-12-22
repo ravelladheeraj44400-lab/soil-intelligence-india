@@ -1570,6 +1570,72 @@ elif page == "Map Library":
         "copy protected map tiles or redistribute source datasets."
     )
 
+    # Live official map workspace. The provider remains the authoritative renderer;
+    # the app embeds its public viewer where the provider permits framing.
+    st.markdown("### Live map workspace")
+    live_map_options = {
+        "Indian National Soil Grid — ICAR-NBSS&LUP": {
+            "url": "https://bhoomigeoportal-nbsslup.in/IndianNationalSoilGrid/",
+            "agency": "ICAR–NBSS&LUP",
+            "coverage": "India and selected named regions; available resolutions and properties vary by layer.",
+            "layers": "Soil depth, texture, pH, organic carbon, EC and available macro/micronutrients.",
+            "access": "The portal states that data access is on a payment basis; the public viewer is for discovery/visualisation.",
+        },
+        "Bhuvan — Soil Maps (NBSS&LUP)": {
+            "url": "https://bhuvan-app1.nrsc.gov.in/jsa/",
+            "agency": "ISRO–NRSC / NBSS&LUP",
+            "coverage": "Portal-specific soil-map coverage; inspect the selected layer's metadata.",
+            "layers": "NBSS&LUP soil maps and associated thematic map views.",
+            "access": "Use the official viewer and follow NRSC/licensor terms. Map display is not a substitute for lab observations.",
+        },
+        "Bhuvan — Know Your Resources": {
+            "url": "https://bhuvanlite.nrsc.gov.in/kyrdemo/",
+            "agency": "ISRO–NRSC",
+            "coverage": "India; individual thematic applications have their own coverage.",
+            "layers": "Soil maps, land type, geomorphology, land degradation and other natural-resource themes.",
+            "access": "A map discovery hub linking to separate official applications.",
+        },
+        "NATMO — India Soils metadata and map access": {
+            "url": "https://www.geoportal.natmo.gov.in/dataset/india-soils",
+            "agency": "National Atlas & Thematic Mapping Organisation",
+            "coverage": "National thematic reference map.",
+            "layers": "India Soils vector dataset; portal metadata lists a WMS resource.",
+            "access": "Open the dataset record to inspect map-service availability, metadata and usage terms.",
+        },
+    }
+    selected_live_map = st.selectbox(
+        "Choose an official interactive map", list(live_map_options), key="official_live_map_choice"
+    )
+    live_map = live_map_options[selected_live_map]
+    live_left, live_right = st.columns([1.55, 1], gap="large")
+    with live_left:
+        st.markdown(f"**{selected_live_map}**  ·  {live_map['agency']}")
+        st.caption(live_map["coverage"])
+        st.markdown(f"**Available themes:** {live_map['layers']}")
+        st.info(live_map["access"])
+        st.link_button("Open official map in a new tab", live_map["url"], use_container_width=True)
+    with live_right:
+        st.markdown("**How to use this workspace**")
+        st.markdown(
+            "1. Select an official map above.\n"
+            "2. Explore layers and geography in the provider viewer.\n"
+            "3. Record the layer name, scale/resolution, observation year and licence before using it in analysis."
+        )
+        st.caption("If the provider blocks embedded viewing, use the official open button. The map itself remains hosted and controlled by its source agency.")
+    try:
+        st.components.v1.iframe(live_map["url"], height=720, scrolling=True)
+    except Exception as exc:
+        st.warning(f"The external map cannot be embedded in this session. Open it directly from the official source link. ({exc})")
+
+    st.markdown("### What is connected — and what is not")
+    st.markdown(
+        "The workspace embeds public provider viewers where browser security permits. "
+        "It does **not** pretend that an undocumented endpoint is a live soil layer. "
+        "Bhuvan's published generic WMS/WMTS service catalogue includes land-cover services; "
+        "those are not automatically soil layers. Soil overlays are only labelled as connected "
+        "when the provider publishes a specific service and layer identifier."
+    )
+
     curated_maps = [
         {
             "name": "Bhoomi Geoportal — ICAR-NBSS&LUP",
