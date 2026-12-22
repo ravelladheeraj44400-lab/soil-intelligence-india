@@ -33,6 +33,7 @@ LGD_NATIONAL_CSV = ROOT / "data" / "processed" / "national_geography" / "lgd_vil
 PARAMETER_KNOWLEDGE_FILE = ROOT / "data" / "processed" / "soil_parameter_knowledge.json"
 SOIL_MEASUREMENTS_DB = ROOT / "data" / "processed" / "soil_measurements.sqlite"
 PUBLIC_SOIL_DIR = ROOT / "data" / "processed" / "public_soil_intelligence"
+MAP_CATALOG_FILE = ROOT / "data" / "processed" / "map_catalog.json"
 
 # Telangana Soil Atlas (Khammam district coverage only)
 TELANGANA_ATLAS_DB = (
@@ -729,6 +730,7 @@ page = st.sidebar.radio(
         "District Explorer",
         "Classification Deep Dive",
         "Soil Health Map",
+        "Map Library",
         "Village-level Detail",
         "Evidence Search",
         "Soil Carbon Explorer",
@@ -1551,6 +1553,204 @@ elif page == "Evidence Search":
         "measurements, and the NRSC modelled carbon grid. These evidence types are kept distinct. "
         "Missing values remain missing; the search never invents them."
     )
+
+
+# ============================================================
+# OFFICIAL MAP LIBRARY & SCRAPED MAP CATALOGUE
+# ============================================================
+
+elif page == "Map Library":
+    page_heading(
+        "Maps & Geospatial Intelligence",
+        "A curated gateway to official Indian soil maps, geospatial layers and map services."
+    )
+    st.markdown(
+        "Explore authoritative map portals by theme and geographic coverage. "
+        "The catalogue scraper collects page metadata and source details; it does not "
+        "copy protected map tiles or redistribute source datasets."
+    )
+
+    curated_maps = [
+        {
+            "name": "Bhoomi Geoportal — ICAR-NBSS&LUP",
+            "agency": "ICAR–National Bureau of Soil Survey & Land Use Planning",
+            "theme": "National soil resource maps and thematic layers",
+            "coverage": "India; portal lists national, state, district, block and cadastral geography",
+            "layers": "Soils at 1:1M, 1:250K, 1:50K and 1:10K; soil pH; soil organic carbon; available S, Zn, Fe, Cu, Mn and B; erosion and salt-affected soils",
+            "url": "https://www.bhoomigeoportal-nbsslup.in/",
+            "kind": "Interactive GIS portal",
+            "note": "Primary national soil-map discovery portal. Layer availability and scale vary by theme; check portal metadata before analysis."
+        },
+        {
+            "name": "Bhuvan — Soil Maps (NBSS&LUP)",
+            "agency": "ISRO / National Remote Sensing Centre",
+            "theme": "Soil maps and natural-resource visualisation",
+            "coverage": "India; individual applications may have selected-area coverage",
+            "layers": "NBSS&LUP soil maps; related natural-resource and thematic layers",
+            "url": "https://bhuvan-app1.nrsc.gov.in/jsa/",
+            "kind": "Interactive map",
+            "note": "Use the portal for visual exploration. Bhuvan terms retain ownership with NRSC and data licensors; do not scrape or republish map tiles without permission."
+        },
+        {
+            "name": "NRSC — Soils Overview",
+            "agency": "National Remote Sensing Centre, ISRO",
+            "theme": "Soil resource mapping methods and products",
+            "coverage": "Selected districts and national thematic studies",
+            "layers": "Soil resource maps, land capability, irrigability, suitability, salt-affected and waterlogging areas, erosion",
+            "url": "https://www.nrsc.gov.in/nrscnew/Apps_Soils_Overview.php?lang_code=en",
+            "kind": "Official documentation and map discovery",
+            "note": "NRSC describes mapping at multiple scales, including selected pilot studies at 1:10,000. This is not evidence of complete village coverage nationwide."
+        },
+        {
+            "name": "NRSC / Bhuvan — Indian Soil Datasets",
+            "agency": "National Remote Sensing Centre, ISRO",
+            "theme": "Soil and carbon-related geospatial products",
+            "coverage": "National product catalogue; product-specific coverage applies",
+            "layers": "Soil depth, soil texture and soil-carbon-related products in the NICES catalogue",
+            "url": "https://bhuvan-app3.nrsc.gov.in/data/download/index.php?c=p&g=TS&p=isd&s=NICES",
+            "kind": "Dataset catalogue / map access",
+            "note": "Use product documentation for resolution, dates, units and redistribution conditions. The platform's local carbon grid is kept distinct from village-level lab observations."
+        },
+        {
+            "name": "NATMO — India Soils",
+            "agency": "National Atlas & Thematic Mapping Organisation, Department of Science & Technology",
+            "theme": "National soil thematic map",
+            "coverage": "India",
+            "layers": "India Soils vector dataset / WMS listing; metadata states 1:6,000,000 scale and mapping year 1975",
+            "url": "https://www.geoportal.natmo.gov.in/dataset/india-soils",
+            "kind": "Dataset metadata / map service",
+            "note": "Historical national-scale reference map; do not interpret as current village-level soil test data."
+        },
+        {
+            "name": "NATMO — Soil Types",
+            "agency": "National Atlas & Thematic Mapping Organisation",
+            "theme": "Soil type reference map",
+            "coverage": "India",
+            "layers": "Soil Types raster; portal metadata lists 2020 mapping / digitising information",
+            "url": "https://geoportal.natmo.gov.in/dataset/soil-types",
+            "kind": "Dataset metadata / atlas",
+            "note": "National thematic reference layer. Confirm scale and metadata on the source page before comparing with finer-resolution layers."
+        },
+        {
+            "name": "NATMO — Soil Cover",
+            "agency": "National Atlas & Thematic Mapping Organisation",
+            "theme": "Soil cover atlas",
+            "coverage": "India",
+            "layers": "Soil Cover raster; Revised National Atlas, Volume 4",
+            "url": "https://geoportal.natmo.gov.in/dataset/soil-cover",
+            "kind": "Dataset metadata / atlas",
+            "note": "The portal lists a 2020 mapping / survey date for this dataset. Review the metadata and usage terms."
+        },
+        {
+            "name": "NATMO — Soil Texture",
+            "agency": "National Atlas & Thematic Mapping Organisation",
+            "theme": "Soil texture reference map",
+            "coverage": "India",
+            "layers": "Soil Texture raster in the Hydrological Atlas of India",
+            "url": "https://www.geoportal.natmo.gov.in/dataset/soil-texture-2",
+            "kind": "Dataset metadata / atlas",
+            "note": "A national reference layer; it is not a substitute for a sample-level texture analysis."
+        },
+        {
+            "name": "Bhuvan — Know Your Resources",
+            "agency": "ISRO / National Remote Sensing Centre",
+            "theme": "Natural resources and related thematic map discovery",
+            "coverage": "India; application-specific",
+            "layers": "Soil Maps (NBSS&LUP), land type, geomorphology, land degradation and other resource themes",
+            "url": "https://bhuvanlite.nrsc.gov.in/kyrdemo/",
+            "kind": "Interactive map directory",
+            "note": "Useful as a map discovery hub; each linked application has its own coverage and disclaimer."
+        },
+        {
+            "name": "Telangana Soil Atlas — Khammam layer in this project",
+            "agency": "Telangana Government ArcGIS source; locally ingested project layer",
+            "theme": "Detailed local soil and land-characteristic polygons",
+            "coverage": "Khammam district only in the currently validated local download",
+            "layers": "Soil type, soil description, land capability, rock type and physiography attributes",
+            "url": "https://www.arcgis.com/",
+            "kind": "Local polygon dataset + source portal",
+            "note": "The project copy covers Khammam only. It must not be described as a Telangana-wide soil atlas."
+        }
+    ]
+
+    scraped_catalog = []
+    if MAP_CATALOG_FILE.exists():
+        try:
+            with open(MAP_CATALOG_FILE, "r", encoding="utf-8") as f:
+                payload = json.load(f)
+            if isinstance(payload, dict):
+                scraped_catalog = payload.get("maps", [])
+            elif isinstance(payload, list):
+                scraped_catalog = payload
+        except (OSError, json.JSONDecodeError):
+            scraped_catalog = []
+
+    scraped_by_url = {
+        str(item.get("url", "")): item for item in scraped_catalog
+        if isinstance(item, dict)
+    }
+    total_cols = st.columns(4)
+    total_cols[0].metric("Curated map resources", f"{len(curated_maps):,}")
+    total_cols[1].metric("Official agencies", "4+")
+    total_cols[2].metric("Scraped metadata records", f"{len(scraped_catalog):,}")
+    total_cols[3].metric("Local polygon layer", "Khammam")
+
+    filter_col, type_col = st.columns([1.4, 1])
+    with filter_col:
+        map_query = st.text_input("Find a map or theme", placeholder="Try: soil carbon, texture, pH, erosion")
+    with type_col:
+        map_types = ["All map types"] + sorted({m["kind"] for m in curated_maps})
+        selected_map_type = st.selectbox("Resource type", map_types)
+
+    filtered_maps = []
+    for item in curated_maps:
+        searchable = " ".join(str(item.get(k, "")) for k in ("name", "agency", "theme", "coverage", "layers"))
+        if map_query and map_query.casefold() not in searchable.casefold():
+            continue
+        if selected_map_type != "All map types" and item["kind"] != selected_map_type:
+            continue
+        filtered_maps.append(item)
+
+    st.markdown("### Official map catalogue")
+    for start in range(0, len(filtered_maps), 2):
+        row = st.columns(2, gap="large")
+        for col, item in zip(row, filtered_maps[start:start + 2]):
+            with col:
+                scraped = scraped_by_url.get(item["url"], {})
+                title_from_source = scraped.get("page_title")
+                st.markdown(f"#### {item['name']}")
+                st.caption(f"{item['agency']}  ·  {item['kind']}")
+                st.markdown(f"**Theme:** {item['theme']}")
+                st.markdown(f"**Coverage:** {item['coverage']}")
+                st.markdown(f"**Layers:** {item['layers']}")
+                st.info(item["note"])
+                if title_from_source:
+                    st.caption(f"Scraped page title: {title_from_source}")
+                st.link_button("Open official map / source", item["url"], use_container_width=True)
+                if scraped.get("scraped_at"):
+                    st.caption(f"Metadata last checked: {scraped['scraped_at']}")
+
+    if not filtered_maps:
+        st.info("No map resources match this search.")
+
+    st.divider()
+    st.markdown("### Map services and integration notes")
+    st.markdown(
+        "- **WMS / WMTS:** suitable for displaying permitted remote map layers as visual overlays.\n"
+        "- **WFS / feature services:** may provide queryable vector features when access is public and terms permit.\n"
+        "- **Raster / GeoTIFF / GeoPackage / shapefile:** preferred for reproducible local analysis when download and reuse are authorised.\n"
+        "- **Portal links:** open the original map where service endpoints, authentication or licensing prevent direct embedding."
+    )
+    st.warning(
+        "The scraper is designed to collect public page metadata and catalogue links only. "
+        "It does not download map tiles, bypass logins, defeat anti-bot controls or redistribute "
+        "copyrighted layers. Always check each provider's licence and terms before embedding or downloading data."
+    )
+    with st.expander("Scraped map metadata status"):
+        if scraped_catalog:
+            st.dataframe(pd.DataFrame(scraped_catalog), width="stretch", hide_index=True)
+        else:
+            st.info("No scraped metadata file yet. Run the included map-catalogue scraper locally, then commit the generated JSON if you want the checked metadata visible in the public app.")
 
 
 # ============================================================

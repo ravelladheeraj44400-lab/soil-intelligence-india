@@ -1,0 +1,109 @@
+{
+  "generated_at": "2026-12-22T10:02:10+00:00",
+  "purpose": "Public metadata catalogue for official soil-map portals; not a map-tile or dataset mirror.",
+  "maps": [
+    {
+      "name": "Bhoomi Geoportal — ICAR-NBSS&LUP",
+      "agency": "ICAR-NBSS&LUP",
+      "url": "https://www.bhoomigeoportal-nbsslup.in/",
+      "theme": "National soil maps and thematic layers",
+      "scraped_at": "2026-12-22T10:01:52+00:00",
+      "http_status": 200,
+      "page_title": "Bhoomi Geoportal",
+      "meta_description": "BHOOMI Geoportal - National Geospatial Platform for Soil and Land Resource Information by ICAR-NBSS&LUP, Nagpur",
+      "scrape_status": "ok"
+    },
+    {
+      "name": "Bhuvan — Soil Maps (NBSS&LUP)",
+      "agency": "ISRO-NRSC",
+      "url": "https://bhuvan-app1.nrsc.gov.in/jsa/",
+      "theme": "Interactive soil map",
+      "scraped_at": "2026-12-22T10:01:56+00:00",
+      "http_status": 200,
+      "page_title": "ISRO's Geoportal | Gateway to Indian Earth Observation | Applications | Jal Shakti Abhiyan",
+      "meta_description": "",
+      "scrape_status": "ok"
+    },
+    {
+      "name": "NRSC — Soils Overview",
+      "agency": "ISRO-NRSC",
+      "url": "https://www.nrsc.gov.in/nrscnew/Apps_Soils_Overview.php?lang_code=en",
+      "theme": "Soil resource mapping documentation",
+      "scraped_at": "2026-12-22T10:01:58+00:00",
+      "http_status": 200,
+      "page_title": "National Remote Sensing Centre Soils",
+      "meta_description": "Soils",
+      "scrape_status": "ok"
+    },
+    {
+      "name": "NRSC / Bhuvan — Indian Soil Datasets",
+      "agency": "ISRO-NRSC",
+      "url": "https://bhuvan-app3.nrsc.gov.in/data/download/index.php?c=p&g=TS&p=isd&s=NICES",
+      "theme": "Indian soil datasets catalogue",
+      "scraped_at": "2026-12-22T10:02:00+00:00",
+      "http_status": 200,
+      "page_title": "ISRO's Geoportal | Gateway to Indian Earth Observation | Applications | Bhuvan | NRSC Open EO Data Archive | NOEDA | Ortho | DEM | Elevation | AWiFS | LISSIII | HySI | TCHP | OHC | Free GIS Data | Download",
+      "meta_description": "",
+      "scrape_status": "ok"
+    },
+    {
+      "name": "NATMO — India Soils",
+      "agency": "NATMO",
+      "url": "https://www.geoportal.natmo.gov.in/dataset/india-soils",
+      "theme": "National soil thematic map",
+      "scraped_at": "2026-12-22T10:02:03+00:00",
+      "http_status": null,
+      "page_title": "",
+      "meta_description": "",
+      "scrape_status": "fetch_error",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1081)>"
+    },
+    {
+      "name": "NATMO — Soil Types",
+      "agency": "NATMO",
+      "url": "https://geoportal.natmo.gov.in/dataset/soil-types",
+      "theme": "Soil type reference map",
+      "scraped_at": "2026-12-22T10:02:05+00:00",
+      "http_status": null,
+      "page_title": "",
+      "meta_description": "",
+      "scrape_status": "fetch_error",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1081)>"
+    },
+    {
+      "name": "NATMO — Soil Cover",
+      "agency": "NATMO",
+      "url": "https://geoportal.natmo.gov.in/dataset/soil-cover",
+      "theme": "Soil cover atlas",
+      "scraped_at": "2026-12-22T10:02:06+00:00",
+      "http_status": null,
+      "page_title": "",
+      "meta_description": "",
+      "scrape_status": "fetch_error",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1081)>"
+    },
+    {
+      "name": "NATMO — Soil Texture",
+      "agency": "NATMO",
+      "url": "https://www.geoportal.natmo.gov.in/dataset/soil-texture-2",
+      "theme": "Soil texture reference map",
+      "scraped_at": "2026-12-22T10:02:07+00:00",
+      "http_status": null,
+      "page_title": "",
+      "meta_description": "",
+      "scrape_status": "fetch_error",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1081)>"
+    },
+    {
+      "name": "Bhuvan — Know Your Resources",
+      "agency": "ISRO-NRSC",
+      "url": "https://bhuvanlite.nrsc.gov.in/kyrdemo/",
+      "theme": "Natural resource map directory",
+      "scraped_at": "2026-12-22T10:02:08+00:00",
+      "http_status": 200,
+      "page_title": "Know Your Resources - Bhuvan, ISRO",
+      "meta_description": "Lite Version of Bhuvan to Visualize Earth Observations Capabilities",
+      "scrape_status": "ok"
+    }
+  ]
+}
