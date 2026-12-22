@@ -504,6 +504,13 @@ div[data-baseweb="select"] span,div[data-baseweb="popover"] *,ul[role="listbox"]
 .stButton button:hover,.stDownloadButton button:hover {filter:brightness(1.13);border-color:#E6B96C !important;}
 hr {border-color:#344052 !important;}
 [data-testid="stVegaLiteChart"] {background:linear-gradient(145deg,#1D2633,#171D27);border:1px solid #3B485A;border-radius:17px;padding:13px;box-shadow:0 10px 28px rgba(0,0,0,.17);}
+.donut-legend-heading {color:#9EADBE;font-size:10px;font-weight:800;letter-spacing:1.6px;margin:22px 0 12px;padding-bottom:10px;border-bottom:1px solid #344052;}
+.donut-legend-item {display:flex;align-items:center;gap:11px;min-height:54px;padding:12px 15px;margin:0 0 12px;background:#202A37;border:1px solid #39485B;border-radius:13px;}
+.donut-legend-dot {width:11px;height:11px;min-width:11px;border-radius:50%;box-shadow:0 0 0 4px rgba(255,255,255,.045);}
+.donut-legend-name {color:#E3E8EE;font-size:14px;font-weight:600;flex:1;line-height:1.4;}
+.donut-legend-value {color:#E6C58F;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;}
+.donut-after-space {height:24px;}
+
 [data-testid="stPlotlyChart"] {background:transparent;border:1px solid #3B485A;border-radius:17px;padding:10px;}
 .footer {text-align:center;color:#8F9BAB;font-size:11px;padding:24px 8px;border-top:1px solid #303B4B;margin-top:42px;}
 .platform-masthead {display:flex;align-items:center;gap:13px;padding:2px 0 17px;margin-bottom:15px;border-bottom:1px solid #344052;}
@@ -609,44 +616,88 @@ def page_heading(title, description, kicker="SOIL INTELLIGENCE INDIA"):
     """)
 
 
-def render_donut(frame, category_col, value_col, title, height=310):
-    """Render a compact doughnut chart from source summary counts."""
+def render_donut(frame, category_col, value_col, title, height=430):
+    """Render a spacious doughnut with its legend completely outside the plot.
+
+    Keeping the legend out of the chart canvas prevents the overlap shown in
+    the previous layout and gives the visualisation room to breathe.
+    """
     if frame.empty or category_col not in frame.columns or value_col not in frame.columns:
         st.info("No summary values are available for this chart.")
         return
+
     chart_data = frame[[category_col, value_col]].copy()
+    chart_data[category_col] = chart_data[category_col].fillna("Not specified").astype(str)
     chart_data[value_col] = pd.to_numeric(chart_data[value_col], errors="coerce")
-    chart_data = chart_data.dropna(subset=[category_col, value_col])
+    chart_data = chart_data.dropna(subset=[value_col])
     chart_data = chart_data[chart_data[value_col] > 0]
     if chart_data.empty:
         st.info("No positive summary values are available for this chart.")
         return
-    # A restrained jewel-tone palette keeps classification slices distinct
-    # without repeating the platform's green brand colour in every chart.
+
     donut_palette = [
-        "#E7B96A",  # warm amber
+        "#E7B96A",  # amber
         "#7FA6D8",  # slate blue
-        "#D98B83",  # muted coral
+        "#D98B83",  # coral
         "#B39AD7",  # lavender
-        "#D6DCE4",  # cool silver
+        "#D6DCE4",  # silver
         "#C78FAE",  # rose
-        "#83BFC0",  # soft teal
+        "#83BFC0",  # teal
         "#D6A56F",  # copper
+        "#91A6B8",  # steel
+        "#E5C98F",  # champagne
     ]
+    categories = chart_data[category_col].drop_duplicates().tolist()
+    color_map = {name: donut_palette[i % len(donut_palette)] for i, name in enumerate(categories)}
+    total = float(chart_data[value_col].sum())
+
+    st.markdown(f"### {title}")
+    st.caption(f"{len(chart_data):,} categories · {total:,.0f} imported records represented")
+
+    # The plot has no embedded legend. The chart gets its own generous canvas.
     chart = alt.Chart(chart_data).mark_arc(
-        innerRadius=78, outerRadius=124, cornerRadius=4,
-        stroke="#171D27", strokeWidth=2
+        innerRadius=112,
+        outerRadius=174,
+        cornerRadius=5,
+        padAngle=0.018,
+        stroke="#171D27",
+        strokeWidth=3,
     ).encode(
         theta=alt.Theta(field=value_col, type="quantitative", stack=True),
         color=alt.Color(
-            field=category_col, type="nominal", title="Category",
-            scale=alt.Scale(range=donut_palette),
-            legend=alt.Legend(labelLimit=220, orient="bottom", columns=3)
+            field=category_col,
+            type="nominal",
+            scale=alt.Scale(domain=categories, range=[color_map[x] for x in categories]),
+            legend=None,
         ),
-        tooltip=[alt.Tooltip(category_col, title="Category"),
-                 alt.Tooltip(value_col, title="Records", format=",")]
-    ).properties(title=title, height=height, background="#171D27")
+        tooltip=[
+            alt.Tooltip(category_col, title="Category"),
+            alt.Tooltip(value_col, title="Records", format=","),
+        ],
+    ).properties(
+        width=620,
+        height=height,
+        background="#171D27",
+        padding={"left": 12, "right": 12, "top": 12, "bottom": 12},
+    )
     st.altair_chart(chart, use_container_width=True)
+
+    # A separate, spacious legend below the chart; never overlays the ring.
+    st.markdown("<div class='donut-legend-heading'>CLASSIFICATION CATEGORIES</div>", unsafe_allow_html=True)
+    legend_cols = st.columns(3, gap="large")
+    for index, category in enumerate(categories):
+        count = float(chart_data.loc[chart_data[category_col] == category, value_col].sum())
+        share = (count / total * 100) if total else 0
+        with legend_cols[index % 3]:
+            st.markdown(
+                f"<div class='donut-legend-item'>"
+                f"<span class='donut-legend-dot' style='background:{color_map[category]}'></span>"
+                f"<span class='donut-legend-name'>{category}</span>"
+                f"<span class='donut-legend-value'>{share:.1f}%</span>"
+                f"</div>",
+                unsafe_allow_html=True,
+            )
+    st.markdown("<div class='donut-after-space'></div>", unsafe_allow_html=True)
 
 
 # ============================================================
@@ -756,7 +807,7 @@ if page == "National Dashboard":
             nutrient_chart = alt.Chart(nutrient_totals).mark_bar(cornerRadiusEnd=5).encode(
                 x=alt.X(f"{count_col}:Q", title="Classification records"),
                 y=alt.Y("nutrient_name:N", sort="-x", title=None),
-                color=alt.Color("nutrient_name:N", legend=None, scale=alt.Scale(scheme="greens")),
+                color=alt.Color("nutrient_name:N", legend=None, scale=alt.Scale(range=["#E7B96A", "#7FA6D8", "#D98B83", "#B39AD7", "#83BFC0", "#D6DCE4"])),
                 tooltip=["nutrient_name", alt.Tooltip(f"{count_col}:Q", format=",")]
             ).properties(height=330)
             st.altair_chart(nutrient_chart, use_container_width=True)
@@ -1024,7 +1075,7 @@ elif page == "Nutrient Intelligence":
                 nutrient_chart = alt.Chart(by_nutrient).mark_bar(cornerRadiusEnd=5).encode(
                     x=alt.X(f"{count_col}:Q", title="Classification records"),
                     y=alt.Y("nutrient_name:N", sort="-x", title=None),
-                    color=alt.Color("nutrient_name:N", legend=None, scale=alt.Scale(scheme="greens")),
+                    color=alt.Color("nutrient_name:N", legend=None, scale=alt.Scale(range=["#E7B96A", "#7FA6D8", "#D98B83", "#B39AD7", "#83BFC0", "#D6DCE4"])),
                     tooltip=["nutrient_name", alt.Tooltip(f"{count_col}:Q", format=",")]
                 ).properties(height=330, title="Records by nutrient / parameter")
                 st.altair_chart(nutrient_chart, use_container_width=True)
@@ -1067,7 +1118,7 @@ elif page == "State Intelligence":
             state_chart = alt.Chart(totals.head(20)).mark_bar(cornerRadiusEnd=5).encode(
                 x=alt.X(f"{count_col}:Q", title="Imported classification records"),
                 y=alt.Y("state_name:N", sort="-x", title=None),
-                color=alt.Color(f"{count_col}:Q", scale=alt.Scale(scheme="greens"), legend=None),
+                color=alt.Color(f"{count_col}:Q", scale=alt.Scale(range=["#E7B96A", "#7FA6D8", "#D98B83", "#B39AD7", "#83BFC0", "#D6DCE4"]), legend=None),
                 tooltip=["state_name", alt.Tooltip(f"{count_col}:Q", format=",")]
             ).properties(height=max(360, min(620, len(totals.head(20))*25)), title="Top 20 states / UTs by record coverage")
             st.altair_chart(state_chart, use_container_width=True)
@@ -1119,7 +1170,7 @@ elif page == "District Explorer":
             chart = alt.Chart(totals.head(25)).mark_bar(cornerRadiusEnd=5).encode(
                 x=alt.X(f"{count_col}:Q", title="Imported classification records"),
                 y=alt.Y("district_name:N", sort="-x", title=None),
-                color=alt.Color(f"{count_col}:Q", scale=alt.Scale(scheme="teals"), legend=None),
+                color=alt.Color(f"{count_col}:Q", scale=alt.Scale(range=["#7FA6D8", "#D98B83", "#B39AD7", "#E7B96A", "#83BFC0", "#D6DCE4"]), legend=None),
                 tooltip=["district_name", alt.Tooltip(f"{count_col}:Q", format=",")]
             ).properties(height=max(350, min(650, len(totals.head(25))*24)))
             st.altair_chart(chart, use_container_width=True)
