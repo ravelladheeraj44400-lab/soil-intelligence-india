@@ -422,212 +422,48 @@ def load_telangana_atlas_features(db_path, district, mandal, village, soil_type,
 
 render_html("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
-
-html, body, [class*="css"] {
-    font-family: 'DM Sans', sans-serif;
-}
-
-.stApp {
-    background-color: #f5f8f5;
-}
-
-[data-testid="stSidebar"] {
-    background-color: #123b2a;
-}
-
-[data-testid="stSidebar"] * {
-    color: white !important;
-}
-
-[data-testid="stSidebar"] hr {
-    border-color: #47745b;
-}
-
-h1, h2, h3,
-[data-testid="stMarkdownContainer"] h1,
-[data-testid="stMarkdownContainer"] h2,
-[data-testid="stMarkdownContainer"] h3 {
-    color: #174b31 !important;
-}
-
-[data-testid="stMarkdownContainer"] p {
-    color: #52665a;
-}
-
-.hero {
-    background: linear-gradient(120deg, #123b2a, #236b43);
-    padding: 38px;
-    border-radius: 18px;
-    color: white;
-    margin-bottom: 28px;
-}
-
-.hero h1 {
-    color: white !important;
-    font-size: 36px;
-    font-weight: 800;
-    margin-bottom: 12px;
-}
-
-.hero p {
-    color: #dcefe2 !important;
-    font-size: 15px;
-    margin-bottom: 0;
-}
-
-.metric-card {
-    background: white;
-    padding: 22px;
-    border-radius: 14px;
-    border: 1px solid #e0eae1;
-    min-height: 125px;
-}
-
-.metric-label {
-    color: #65766a;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.metric-value {
-    color: #174b31;
-    font-size: 27px;
-    font-weight: 800;
-    margin-top: 10px;
-}
-
-.section-title {
-    color: #174b31 !important;
-    font-size: 22px;
-    font-weight: 800;
-    margin-top: 25px;
-    margin-bottom: 15px;
-}
-
-.info-card {
-    background: white;
-    border: 1px solid #e0eae1;
-    padding: 22px;
-    border-radius: 14px;
-    min-height: 155px;
-    margin-bottom: 10px;
-}
-
-.info-card h3 {
-    color: #174b31 !important;
-    font-size: 17px;
-    font-weight: 700;
-}
-
-.info-card p {
-    color: #65766a !important;
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.status {
-    display: inline-block;
-    background: #e8f4eb;
-    color: #24653b;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-div[data-testid="stMetric"] {
-    background: white;
-    padding: 18px;
-    border: 1px solid #e0eae1;
-    border-radius: 13px;
-}
-
-div[data-testid="stMetricLabel"] {
-    color: #65766a;
-}
-
-div[data-testid="stMetricValue"] {
-    color: #174b31;
-}
-
-.stDownloadButton button {
-    background-color: #174b31;
-    color: white;
-    border-radius: 8px;
-}
-
-.stDownloadButton button:hover {
-    background-color: #236b43;
-    color: white;
-}
-
-.footer {
-    text-align: center;
-    color: #819086;
-    font-size: 12px;
-    padding: 15px;
-}
-
-
-/* Readability fixes for Streamlit widgets and notices */
-.stApp, [data-testid="stAppViewContainer"] {
-    color: #24382b !important;
-}
-[data-testid="stMarkdownContainer"] p,
-[data-testid="stMarkdownContainer"] li,
-[data-testid="stCaptionContainer"] {
-    color: #405548 !important;
-}
-.hero p {
-    color: #dcefe2 !important;
-}
-.stSelectbox label, .stMultiSelect label, .stTextInput label,
-.stTextArea label, .stNumberInput label, .stDateInput label,
-.stRadio label, .stCheckbox label, .stSlider label {
-    color: #234832 !important;
-    font-weight: 600 !important;
-}
-div[data-baseweb="select"] > div {
-    background-color: #ffffff !important;
-    border-color: #b8cbbd !important;
-}
-div[data-baseweb="select"] *,
-[data-baseweb="popover"] *,
-ul[role="listbox"] *,
-input, textarea {
-    color: #20392a !important;
-}
-input, textarea {
-    background-color: #ffffff !important;
-    border-color: #b8cbbd !important;
-}
-[data-testid="stAlert"] {
-    background-color: #f0f7f1 !important;
-}
-[data-testid="stAlert"] p,
-[data-testid="stAlert"] li,
-[data-testid="stAlert"] [data-testid="stMarkdownContainer"] {
-    color: #294b35 !important;
-}
-[data-testid="stExpander"] summary,
-[data-testid="stExpander"] summary p {
-    color: #234832 !important;
-}
-[data-testid="stDataFrame"], [data-testid="stTable"] {
-    color: #24382b !important;
-}
-[data-testid="stTabs"] button {
-    color: #315b40 !important;
-}
-.stButton button, .stDownloadButton button {
-    color: #ffffff !important;
-}
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
-[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
-    color: #e6f1e9 !important;
-}
-
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
+:root { --forest:#123b2a; --leaf:#2d7650; --mint:#eaf3ec; --ink:#1d3025; --muted:#637468; --line:#dce7de; }
+html, body, [class*="css"] { font-family:'DM Sans',sans-serif; }
+.stApp { background:linear-gradient(180deg,#f7faf7 0%,#f1f6f1 100%); color:var(--ink); }
+[data-testid="stHeader"] { background:rgba(247,250,247,.92); }
+.block-container { max-width:1500px; padding-top:2.1rem; padding-bottom:3rem; }
+[data-testid="stSidebar"] { background:linear-gradient(180deg,#102f23 0%,#174b34 100%); border-right:1px solid #2b5b43; }
+[data-testid="stSidebar"] * { color:#f2f7f3 !important; }
+[data-testid="stSidebar"] hr { border-color:#426b53; margin:1rem 0; }
+[data-testid="stSidebar"] [data-testid="stRadio"] label { padding:7px 10px; border-radius:9px; margin:2px 0; }
+[data-testid="stSidebar"] [data-testid="stRadio"] label:hover { background:rgba(255,255,255,.09); }
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h1 { font-family:Manrope,sans-serif; font-size:1.35rem; letter-spacing:-.4px; }
+h1,h2,h3,[data-testid="stMarkdownContainer"] h1,[data-testid="stMarkdownContainer"] h2,[data-testid="stMarkdownContainer"] h3 { color:var(--forest) !important; font-family:Manrope,'DM Sans',sans-serif; letter-spacing:-.35px; }
+[data-testid="stMarkdownContainer"] p,[data-testid="stMarkdownContainer"] li,[data-testid="stCaptionContainer"] { color:#526458; line-height:1.65; }
+.hero { background:radial-gradient(circle at 85% 15%,rgba(164,211,176,.22),transparent 30%),linear-gradient(118deg,#102f23,#246a46); padding:36px 40px; border-radius:20px; color:#fff; margin:0 0 25px; box-shadow:0 14px 36px rgba(19,65,42,.13); }
+.hero h1 { color:#fff !important; font-size:clamp(27px,3vw,39px); font-weight:800; margin:0 0 10px; }
+.hero p { color:#dcefe2 !important; font-size:15px; max-width:850px; margin:0; }
+.page-kicker { color:#43805a; text-transform:uppercase; letter-spacing:1.5px; font-size:11px; font-weight:800; margin-bottom:5px; }
+.section-title { color:var(--forest) !important; font-size:21px; font-weight:800; margin:25px 0 13px; }
+.metric-card,.info-card { background:#fff; border:1px solid var(--line); border-radius:15px; box-shadow:0 4px 16px rgba(23,65,40,.035); }
+.metric-card { padding:21px; min-height:120px; }
+.metric-label { color:#68796d; font-size:12px; font-weight:700; letter-spacing:.35px; text-transform:uppercase; }
+.metric-value { color:var(--forest); font-size:27px; font-weight:800; margin-top:10px; font-family:Manrope,sans-serif; }
+.info-card { padding:21px; min-height:145px; margin-bottom:10px; }
+.info-card h3 { color:var(--forest) !important; font-size:16px; font-weight:800; }
+.info-card p { color:#637468 !important; font-size:13px; line-height:1.65; }
+.status { display:inline-block; background:#e4f2e7; color:#24653b; padding:6px 12px; border-radius:20px; font-size:11px; font-weight:800; }
+div[data-testid="stMetric"] { background:#fff; padding:17px 18px; border:1px solid var(--line); border-radius:14px; box-shadow:0 3px 14px rgba(23,65,40,.035); }
+div[data-testid="stMetricLabel"] { color:#68796d; }
+div[data-testid="stMetricValue"] { color:var(--forest); font-family:Manrope,sans-serif; }
+[data-testid="stTabs"] [role="tab"] { font-weight:700; }
+[data-testid="stTabs"] [aria-selected="true"] { color:#1e6b42 !important; }
+[data-testid="stDataFrame"], [data-testid="stTable"] { border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+[data-testid="stAlert"] { border-radius:12px; border:1px solid #dce9de; }
+[data-testid="stAlert"] p,[data-testid="stAlert"] li { color:#294b35 !important; }
+.stSelectbox label,.stMultiSelect label,.stTextInput label,.stTextArea label,.stNumberInput label,.stDateInput label,.stRadio label,.stCheckbox label,.stSlider label { color:#234832 !important; font-weight:700 !important; }
+div[data-baseweb="select"]>div,input,textarea { background:#fff !important; border-color:#cbd9ce !important; color:#20392a !important; border-radius:9px !important; }
+.stButton button,.stDownloadButton button,.stLinkButton a { border-radius:9px !important; font-weight:700 !important; }
+.stButton button[kind="primary"] { background:linear-gradient(110deg,#174b31,#2d7650) !important; border:0 !important; }
+.stDownloadButton button { background:#174b31; color:#fff; }
+.footer { text-align:center; color:#819086; font-size:11px; padding:22px 8px; border-top:1px solid #dfe9e0; margin-top:30px; }
+@media (max-width:800px) { .block-container { padding:1rem .8rem 2rem; } .hero { padding:25px 22px; } }
 </style>
 """)
 
@@ -716,9 +552,12 @@ def format_source_evidence(value):
     return "\n\n".join(lines)
 
 
-def page_heading(title, description):
-    st.markdown(f"## {title}")
-    st.caption(description)
+def page_heading(title, description, kicker="SOIL INTELLIGENCE INDIA"):
+    render_html(f"""
+    <div class="page-kicker">{kicker}</div>
+    <h2 style="margin:0 0 5px 0;font-size:29px;">{title}</h2>
+    <p style="margin:0 0 20px 0;color:#637468;max-width:1050px;">{description}</p>
+    """)
 
 
 def render_donut(frame, category_col, value_col, title, height=310):
@@ -755,15 +594,19 @@ page = st.sidebar.radio(
     "NAVIGATION",
     [
         "National Dashboard",
-        "Soil Health Map",
-        "Evidence Search",
         "Nutrient Intelligence",
+        "State Intelligence",
+        "District Explorer",
+        "Classification Deep Dive",
+        "Soil Health Map",
         "Village-level Detail",
+        "Evidence Search",
         "Soil Carbon Explorer",
         "Soil Parameters",
         "Agency Directory",
         "Research Explorer",
         "Data Sources",
+        "Data Quality & Methodology",
         "About the Project"
     ]
 )
@@ -780,6 +623,8 @@ st.sidebar.markdown(
 st.sidebar.caption(
     "Building India's national soil intelligence database."
 )
+st.sidebar.markdown("---")
+st.sidebar.caption("Explore national summaries, state and district analytics, village classifications, carbon resources, research institutions and data methodology in separate workspaces.")
 
 
 # ============================================================
@@ -1112,48 +957,144 @@ elif page == "Nutrient Intelligence":
         else:
             st.dataframe(nview, width="stretch", hide_index=True)
 
-        st.markdown("### 2. Compare states")
-        if not states.empty and "state_name" in states.columns:
-            state_options = sorted(states["state_name"].dropna().astype(str).unique())
-            chosen_states = st.multiselect("States / UTs to compare", state_options, default=state_options[:5], max_selections=12)
-            sv = states[states["state_name"].astype(str).isin(chosen_states)].copy()
-            if chosen_nutrient != "All nutrients" and "nutrient_name" in sv:
-                sv = sv[sv["nutrient_name"].astype(str) == chosen_nutrient]
-            if state_count_col and "nutrient_level" in sv:
-                state_mix = sv.groupby(["state_name", "nutrient_level"], as_index=False)[state_count_col].sum()
-                state_chart = alt.Chart(state_mix).mark_bar().encode(
-                    x=alt.X("state_name:N", title=None, axis=alt.Axis(labelAngle=-35)),
-                    y=alt.Y(f"{state_count_col}:Q", title="Classification records"),
-                    color=alt.Color("nutrient_level:N", title="Classification", scale=alt.Scale(scheme="greens")),
-                    tooltip=["state_name", "nutrient_level", alt.Tooltip(f"{state_count_col}:Q", format=",")]
-                ).properties(height=330)
-                st.altair_chart(state_chart, use_container_width=True)
-            elif state_count_col:
-                state_totals = sv.groupby("state_name", as_index=False)[state_count_col].sum().sort_values(state_count_col, ascending=False)
-                st.bar_chart(state_totals.set_index("state_name")[[state_count_col]], horizontal=True)
-            st.caption("State comparisons show record volumes and source classification labels, not comparable soil-health scores.")
-        else:
-            st.info("State summary is unavailable.")
-
-        st.markdown("### 3. District-level distribution")
-        if not districts.empty and "state_name" in districts.columns:
-            district_state = st.selectbox("Choose a state for district comparison", sorted(districts["state_name"].dropna().astype(str).unique()), key="district_chart_state")
-            dv = districts[districts["state_name"].astype(str) == district_state].copy()
-            if chosen_nutrient != "All nutrients" and "nutrient_name" in dv:
-                dv = dv[dv["nutrient_name"].astype(str) == chosen_nutrient]
-            if district_count_col and "district_name" in dv:
-                district_totals = dv.groupby("district_name", as_index=False)[district_count_col].sum().sort_values(district_count_col, ascending=False).head(20)
-                st.bar_chart(district_totals.set_index("district_name")[[district_count_col]], horizontal=True)
-                st.caption("Top 20 districts by imported record volume for the selected state.")
-            st.dataframe(dv, width="stretch", hide_index=True)
-        else:
-            st.info("District summary is unavailable.")
+        st.markdown("### Continue into geographic analysis")
+        st.info(
+            "State comparisons and district-level exploration have dedicated workspaces in the sidebar. "
+            "Use **State Intelligence** for state-by-state coverage and **District Explorer** "
+            "for district-level drill-down. This page stays focused on the national nutrient profile."
+        )
 
         with st.expander("View underlying summary tables and download data"):
             st.dataframe(national, width="stretch", hide_index=True)
             st.download_button("Download national summary CSV", national.to_csv(index=False).encode("utf-8"), "national_nutrient_distribution.csv", "text/csv")
             st.download_button("Download state summary CSV", states.to_csv(index=False).encode("utf-8"), "state_nutrient_distribution.csv", "text/csv")
             st.download_button("Download district summary CSV", districts.to_csv(index=False).encode("utf-8"), "district_nutrient_distribution.csv", "text/csv")
+
+
+elif page == "State Intelligence":
+    page_heading("State Intelligence", "Explore the geographic footprint and classification profile of each state and Union Territory.", "GEOGRAPHIC ANALYTICS / STATE VIEW")
+    state_path = PUBLIC_SOIL_DIR / "state_nutrient_distribution.csv"
+    if not state_path.exists():
+        st.warning("State-level summary data are not present in this deployment.")
+    else:
+        states = pd.read_csv(state_path)
+        count_col = next((c for c in ("records", "record_count", "classification_records", "count", "total_records") if c in states.columns), None)
+        if not count_col or "state_name" not in states.columns:
+            st.error("The state summary does not contain the expected state and record-count fields.")
+        else:
+            states[count_col] = pd.to_numeric(states[count_col], errors="coerce").fillna(0)
+            totals = states.groupby("state_name", as_index=False)[count_col].sum().sort_values(count_col, ascending=False)
+            total_records = int(totals[count_col].sum())
+            a,b,c = st.columns(3)
+            a.metric("States / UTs represented", f"{totals['state_name'].nunique():,}")
+            b.metric("Imported classification records", f"{total_records:,}")
+            c.metric("Highest record coverage", str(totals.iloc[0]['state_name']) if not totals.empty else "—")
+            st.markdown("### National state coverage")
+            state_chart = alt.Chart(totals.head(20)).mark_bar(cornerRadiusEnd=5).encode(
+                x=alt.X(f"{count_col}:Q", title="Imported classification records"),
+                y=alt.Y("state_name:N", sort="-x", title=None),
+                color=alt.Color(f"{count_col}:Q", scale=alt.Scale(scheme="greens"), legend=None),
+                tooltip=["state_name", alt.Tooltip(f"{count_col}:Q", format=",")]
+            ).properties(height=max(360, min(620, len(totals.head(20))*25)), title="Top 20 states / UTs by record coverage")
+            st.altair_chart(state_chart, use_container_width=True)
+            st.caption("Coverage volume is not a soil-health score. Higher record counts may reflect data availability or source collection intensity.")
+            st.markdown("### State-level classification composition")
+            selected = st.selectbox("Select a state / UT", totals["state_name"].tolist(), key="state_intel_choice")
+            detail = states[states["state_name"].astype(str) == selected].copy()
+            if "nutrient_name" in detail:
+                nutrient_options = sorted(detail["nutrient_name"].dropna().astype(str).unique())
+                nutrient = st.selectbox("Parameter", ["All parameters"] + nutrient_options, key="state_intel_parameter")
+                if nutrient != "All parameters": detail = detail[detail["nutrient_name"].astype(str) == nutrient]
+            if "nutrient_level" in detail:
+                level_mix = detail.groupby("nutrient_level", as_index=False)[count_col].sum().sort_values(count_col, ascending=False)
+                left,right = st.columns([1,1.25])
+                with left: render_donut(level_mix, "nutrient_level", count_col, f"{selected}: classification mix")
+                with right:
+                    st.dataframe(level_mix, width="stretch", hide_index=True)
+            st.markdown("### State summary records")
+            st.dataframe(detail, width="stretch", hide_index=True)
+            st.download_button("Download selected state summary", detail.to_csv(index=False).encode("utf-8-sig"), "state_intelligence_summary.csv", "text/csv")
+
+
+elif page == "District Explorer":
+    page_heading("District Explorer", "Move from state-level coverage to district-level classification patterns and inspect the available source summaries.", "GEOGRAPHIC ANALYTICS / DISTRICT VIEW")
+    district_path = PUBLIC_SOIL_DIR / "district_nutrient_distribution.csv"
+    if not district_path.exists():
+        st.warning("District-level summary data are not present in this deployment.")
+    else:
+        districts = pd.read_csv(district_path)
+        count_col = next((c for c in ("records", "record_count", "classification_records", "count", "total_records") if c in districts.columns), None)
+        required = {"state_name", "district_name"}
+        if not required.issubset(districts.columns) or not count_col:
+            st.error("The district summary is missing required state, district or record-count fields.")
+        else:
+            districts[count_col] = pd.to_numeric(districts[count_col], errors="coerce").fillna(0)
+            states = sorted(districts["state_name"].dropna().astype(str).unique())
+            state = st.selectbox("State / Union Territory", states, key="district_explorer_state")
+            view = districts[districts["state_name"].astype(str) == state].copy()
+            if "nutrient_name" in view:
+                nutrients = sorted(view["nutrient_name"].dropna().astype(str).unique())
+                nutrient = st.selectbox("Nutrient / parameter", ["All parameters"] + nutrients, key="district_explorer_nutrient")
+                if nutrient != "All parameters": view = view[view["nutrient_name"].astype(str) == nutrient]
+            totals = view.groupby("district_name", as_index=False)[count_col].sum().sort_values(count_col, ascending=False)
+            a,b,c = st.columns(3)
+            a.metric("Districts in selected state", f"{totals['district_name'].nunique():,}")
+            b.metric("Classification records", f"{int(totals[count_col].sum()):,}")
+            c.metric("District with most records", str(totals.iloc[0]["district_name"]) if not totals.empty else "—")
+            st.markdown(f"### District coverage — {state}")
+            chart = alt.Chart(totals.head(25)).mark_bar(cornerRadiusEnd=5).encode(
+                x=alt.X(f"{count_col}:Q", title="Imported classification records"),
+                y=alt.Y("district_name:N", sort="-x", title=None),
+                color=alt.Color(f"{count_col}:Q", scale=alt.Scale(scheme="teals"), legend=None),
+                tooltip=["district_name", alt.Tooltip(f"{count_col}:Q", format=",")]
+            ).properties(height=max(350, min(650, len(totals.head(25))*24)))
+            st.altair_chart(chart, use_container_width=True)
+            st.caption("District record volumes indicate the distribution of imported records, not relative soil condition or verified deficiency prevalence.")
+            if "nutrient_level" in view:
+                st.markdown("### Classification mix across selected state's districts")
+                mix = view.groupby("nutrient_level", as_index=False)[count_col].sum().sort_values(count_col, ascending=False)
+                left,right = st.columns([1,1.2])
+                with left: render_donut(mix, "nutrient_level", count_col, "Classification composition")
+                with right: st.dataframe(mix, width="stretch", hide_index=True)
+            with st.expander("View complete district summary table"):
+                st.dataframe(view, width="stretch", hide_index=True)
+                st.download_button("Download district summary", view.to_csv(index=False).encode("utf-8-sig"), "district_explorer_summary.csv", "text/csv")
+
+
+elif page == "Classification Deep Dive":
+    page_heading("Classification Deep Dive", "Inspect the national source classification dataset by parameter and classification label, with transparent record-level proportions.", "NUTRIENT ANALYTICS / CLASSIFICATION DETAIL")
+    national_path = PUBLIC_SOIL_DIR / "national_nutrient_distribution.csv"
+    if not national_path.exists():
+        st.warning("National classification summary is not available in this deployment.")
+    else:
+        national = pd.read_csv(national_path)
+        count_col = next((c for c in ("records", "record_count", "classification_records", "count", "total_records") if c in national.columns), None)
+        if not count_col or not {"nutrient_name", "nutrient_level"}.issubset(national.columns):
+            st.error("The national summary does not contain nutrient, classification and record-count fields.")
+        else:
+            national[count_col] = pd.to_numeric(national[count_col], errors="coerce").fillna(0)
+            nutrients = sorted(national["nutrient_name"].dropna().astype(str).unique())
+            selected = st.selectbox("Choose nutrient / parameter", nutrients, key="deep_dive_nutrient")
+            view = national[national["nutrient_name"].astype(str) == selected].copy()
+            totals = view.groupby("nutrient_level", as_index=False)[count_col].sum().sort_values(count_col, ascending=False)
+            total = int(totals[count_col].sum())
+            totals["share_of_selected_parameter_records"] = totals[count_col] / total if total else 0
+            a,b,c = st.columns(3)
+            a.metric("Parameter", selected)
+            b.metric("Classification records", f"{total:,}")
+            c.metric("Classification labels", f"{len(totals):,}")
+            left,right = st.columns([1,1.2])
+            with left: render_donut(totals, "nutrient_level", count_col, f"{selected}: record composition")
+            with right:
+                display = totals.copy()
+                display["Share of records"] = display["share_of_selected_parameter_records"].map(lambda x: f"{x:.1%}")
+                st.dataframe(display[["nutrient_level", count_col, "Share of records"]], width="stretch", hide_index=True)
+            st.caption("Percentages are proportions of imported records for this parameter only. They are not percentages of farms, fields, samples, or verified deficient soils.")
+            st.markdown("### Interpretation notes")
+            st.info("Classification labels retain the source's terminology (for example, Low / Medium / High, Deficient / Sufficient, or Acidic / Neutral / Alkaline). The underlying value semantics remain unverified; no concentration or unit is inferred here.")
+            st.markdown("### Underlying national records")
+            st.dataframe(view, width="stretch", hide_index=True)
+            st.download_button("Download parameter classification summary", view.to_csv(index=False).encode("utf-8-sig"), f"{selected.lower().replace(' ','_')}_classification_summary.csv", "text/csv")
 
 
 elif page == "Evidence Search":
@@ -2076,6 +2017,31 @@ elif page == "Data Sources":
 # ============================================================
 # ABOUT THE PROJECT
 # ============================================================
+
+elif page == "Data Quality & Methodology":
+    page_heading("Data Quality & Methodology", "Understand what each dataset represents, how it is aggregated, and what conclusions can and cannot be drawn.", "GOVERNANCE / METHODS & LIMITATIONS")
+    st.markdown("### Evidence layers are kept separate")
+    cols = st.columns(3)
+    with cols[0]: info_card("Source classifications", "Imported nutrient and soil-parameter labels such as Low, Medium, High, Deficient or Sufficient. These are not treated as independently verified laboratory concentrations.")
+    with cols[1]: info_card("Administrative geography", "LGD state, district, sub-district and village identifiers support geographic browsing. A directory entry does not prove that a soil observation exists at that location.")
+    with cols[2]: info_card("Modelled / gridded products", "NRSC soil-carbon grid values and soil-atlas polygons are separate geospatial evidence products. They are not silently converted into village-level lab measurements.")
+    st.markdown("### Classification dataset: interpretation rules")
+    st.markdown("- The classification database contains source-provided records and is marked `unverified_classification_statistic`.\n- Record totals describe imported rows, not unique farms, fields, samples or individual soil tests.\n- A village code count describes represented codes in the dataset, not a count of tested villages.\n- Percentages in charts, where shown, describe shares of imported records within the selected aggregation only.\n- The source's numeric `original_value` semantics and units are not assumed unless independently documented.\n- Missing values remain missing; the platform does not impute soil measurements.")
+    st.markdown("### Dataset coverage snapshot")
+    summary = load_json(PUBLIC_SOIL_DIR / "summary.json") or {}
+    geo = summary.get("geography", {}) if isinstance(summary, dict) else {}
+    a,b,c,d = st.columns(4)
+    a.metric("Classification rows", f"{int(summary.get('classification_records', classification_meta.get('total',0)) or 0):,}")
+    b.metric("States / UTs", f"{int(geo.get('states_or_uts',0) or 0):,}")
+    c.metric("Districts", f"{int(geo.get('districts',0) or 0):,}")
+    d.metric("Village codes", f"{int(geo.get('village_codes',0) or 0):,}")
+    st.markdown("### Source and processing traceability")
+    st.markdown("The platform is designed to retain original source URLs, source identifiers, publication / collection dates, geographic resolution, parameter names, source terminology and supporting evidence. Research extraction records are not automatically treated as laboratory observations.")
+    st.markdown("### Coverage limitations")
+    st.markdown("- The national LGD directory is administrative reference data, not a soil map.\n- The available Telangana Soil Atlas layer covers Khammam district only.\n- The NRSC carbon grid is approximately 5 km and has not been joined to official village boundaries.\n- NRSC raw carbon values are displayed without unit conversion because the source specifications are inconsistent.\n- The sample-level `soil_measurements` table may be empty even when classification records are available.")
+    st.markdown("### Responsible interpretation")
+    st.success("Use this platform to explore data availability, source classifications and research evidence. Do not use the current unverified classifications alone to make farm-level fertilizer prescriptions or official soil-health claims.")
+
 
 elif page == "About the Project":
 
