@@ -4,3 +4,8 @@ huggingface_hub
 pyarrow
 
 altair>=5.5,<7
+folium>=0.19,<1
+streamlit-folium>=0.25,<1
+requests>=2.32,<3
+beautifulsoup4>=4.12,<5
+huggingface-hub>=0.27

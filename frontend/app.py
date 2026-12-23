@@ -8,6 +8,14 @@ from datetime import datetime
 import streamlit as st
 import pandas as pd
 import altair as alt
+import math
+
+try:
+    import folium
+    from streamlit_folium import st_folium
+except ImportError:
+    folium = None
+    st_folium = None
 
 
 # ============================================================
@@ -731,6 +739,7 @@ page = st.sidebar.radio(
         "Classification Deep Dive",
         "Soil Health Map",
         "Map Library",
+        "Government Source Intelligence",
         "Village-level Detail",
         "Evidence Search",
         "Soil Carbon Explorer",
@@ -798,7 +807,7 @@ if page == "National Dashboard":
     st.warning("Classification data are source-provided and marked unverified. They are not independently verified laboratory measurements or official deficiency rates.")
 
     def _count_column(frame):
-        for candidate in ("records", "record_count", "classification_records", "count", "total_records"):
+        for candidate in ("records", "record_count", "classification_records", "classification_record_count", "total_records", "count"):
             if candidate in frame.columns:
                 return candidate
         return None
@@ -856,7 +865,7 @@ elif page == "Soil Health Map":
     districts = pd.read_csv(district_path) if district_path.exists() else pd.DataFrame()
 
     def _geo_count_col(frame):
-        for candidate in ("records", "record_count", "classification_records", "count", "total_records"):
+        for candidate in ("records", "record_count", "classification_records", "classification_record_count", "total_records", "count"):
             if candidate in frame.columns:
                 return candidate
         return None
@@ -1047,7 +1056,7 @@ elif page == "Nutrient Intelligence":
         districts = pd.read_csv(district_path)
 
         def _count_column(frame):
-            for candidate in ("records", "record_count", "classification_records", "count", "total_records"):
+            for candidate in ("records", "record_count", "classification_records", "classification_record_count", "total_records", "count"):
                 if candidate in frame.columns:
                     return candidate
             return None
@@ -1110,7 +1119,7 @@ elif page == "State Intelligence":
         st.warning("State-level summary data are not present in this deployment.")
     else:
         states = pd.read_csv(state_path)
-        count_col = next((c for c in ("records", "record_count", "classification_records", "count", "total_records") if c in states.columns), None)
+        count_col = next((c for c in ("records", "record_count", "classification_records", "classification_record_count", "total_records", "count") if c in states.columns), None)
         if not count_col or "state_name" not in states.columns:
             st.error("The state summary does not contain the expected state and record-count fields.")
         else:
@@ -1155,7 +1164,7 @@ elif page == "District Explorer":
         st.warning("District-level summary data are not present in this deployment.")
     else:
         districts = pd.read_csv(district_path)
-        count_col = next((c for c in ("records", "record_count", "classification_records", "count", "total_records") if c in districts.columns), None)
+        count_col = next((c for c in ("records", "record_count", "classification_records", "classification_record_count", "total_records", "count") if c in districts.columns), None)
         required = {"state_name", "district_name"}
         if not required.issubset(districts.columns) or not count_col:
             st.error("The district summary is missing required state, district or record-count fields.")
@@ -1200,7 +1209,7 @@ elif page == "Classification Deep Dive":
         st.warning("National classification summary is not available in this deployment.")
     else:
         national = pd.read_csv(national_path)
-        count_col = next((c for c in ("records", "record_count", "classification_records", "count", "total_records") if c in national.columns), None)
+        count_col = next((c for c in ("records", "record_count", "classification_records", "classification_record_count", "total_records", "count") if c in national.columns), None)
         if not count_col or not {"nutrient_name", "nutrient_level"}.issubset(national.columns):
             st.error("The national summary does not contain nutrient, classification and record-count fields.")
         else:
@@ -1561,263 +1570,219 @@ elif page == "Evidence Search":
 
 elif page == "Map Library":
     page_heading(
-        "Maps & Geospatial Intelligence",
-        "A curated gateway to official Indian soil maps, geospatial layers and map services."
-    )
-    st.markdown(
-        "Explore authoritative map portals by theme and geographic coverage. "
-        "The catalogue scraper collects page metadata and source details; it does not "
-        "copy protected map tiles or redistribute source datasets."
+        "India Soil Atlas",
+        "An interactive map workspace built inside Soil Intelligence India. Explore the national classification footprint and available local soil polygons without relying on third-party iframe embeds.",
+        "GEOSPATIAL INTELLIGENCE / LIVE MAP"
     )
 
-    # Live official map workspace. The provider remains the authoritative renderer;
-    # the app embeds its public viewer where the provider permits framing.
-    st.markdown("### Live map workspace")
-    live_map_options = {
-        "Indian National Soil Grid — ICAR-NBSS&LUP": {
-            "url": "https://bhoomigeoportal-nbsslup.in/IndianNationalSoilGrid/",
-            "agency": "ICAR–NBSS&LUP",
-            "coverage": "India and selected named regions; available resolutions and properties vary by layer.",
-            "layers": "Soil depth, texture, pH, organic carbon, EC and available macro/micronutrients.",
-            "access": "The portal states that data access is on a payment basis; the public viewer is for discovery/visualisation.",
-        },
-        "Bhuvan — Soil Maps (NBSS&LUP)": {
-            "url": "https://bhuvan-app1.nrsc.gov.in/jsa/",
-            "agency": "ISRO–NRSC / NBSS&LUP",
-            "coverage": "Portal-specific soil-map coverage; inspect the selected layer's metadata.",
-            "layers": "NBSS&LUP soil maps and associated thematic map views.",
-            "access": "Use the official viewer and follow NRSC/licensor terms. Map display is not a substitute for lab observations.",
-        },
-        "Bhuvan — Know Your Resources": {
-            "url": "https://bhuvanlite.nrsc.gov.in/kyrdemo/",
-            "agency": "ISRO–NRSC",
-            "coverage": "India; individual thematic applications have their own coverage.",
-            "layers": "Soil maps, land type, geomorphology, land degradation and other natural-resource themes.",
-            "access": "A map discovery hub linking to separate official applications.",
-        },
-        "NATMO — India Soils metadata and map access": {
-            "url": "https://www.geoportal.natmo.gov.in/dataset/india-soils",
-            "agency": "National Atlas & Thematic Mapping Organisation",
-            "coverage": "National thematic reference map.",
-            "layers": "India Soils vector dataset; portal metadata lists a WMS resource.",
-            "access": "Open the dataset record to inspect map-service availability, metadata and usage terms.",
-        },
-    }
-    selected_live_map = st.selectbox(
-        "Choose an official interactive map", list(live_map_options), key="official_live_map_choice"
-    )
-    live_map = live_map_options[selected_live_map]
-    live_left, live_right = st.columns([1.55, 1], gap="large")
-    with live_left:
-        st.markdown(f"**{selected_live_map}**  ·  {live_map['agency']}")
-        st.caption(live_map["coverage"])
-        st.markdown(f"**Available themes:** {live_map['layers']}")
-        st.info(live_map["access"])
-        st.link_button("Open official map in a new tab", live_map["url"], use_container_width=True)
-    with live_right:
-        st.markdown("**How to use this workspace**")
-        st.markdown(
-            "1. Select an official map above.\n"
-            "2. Explore layers and geography in the provider viewer.\n"
-            "3. Record the layer name, scale/resolution, observation year and licence before using it in analysis."
+    # A Leaflet map is rendered by this application, not by embedding another
+    # agency's web page. OSM/Carto basemaps provide cartography; project datasets
+    # provide the overlays. State markers are record-coverage indicators only.
+    if folium is None or st_folium is None:
+        st.error("Map dependencies are missing. Install folium and streamlit-folium from requirements.txt.")
+    else:
+        st.markdown("### Explore the map")
+        map_tab, data_tab, sources_tab = st.tabs(
+            ["Interactive map", "Map data & coverage", "Official map sources"]
         )
-        st.caption("If the provider blocks embedded viewing, use the official open button. The map itself remains hosted and controlled by its source agency.")
-    try:
-        st.components.v1.iframe(live_map["url"], height=720, scrolling=True)
-    except Exception as exc:
-        st.warning(f"The external map cannot be embedded in this session. Open it directly from the official source link. ({exc})")
 
-    st.markdown("### What is connected — and what is not")
-    st.markdown(
-        "The workspace embeds public provider viewers where browser security permits. "
-        "It does **not** pretend that an undocumented endpoint is a live soil layer. "
-        "Bhuvan's published generic WMS/WMTS service catalogue includes land-cover services; "
-        "those are not automatically soil layers. Soil overlays are only labelled as connected "
-        "when the provider publishes a specific service and layer identifier."
-    )
+        # Read compact published summaries. Never load the 10.8m-row SQLite
+        # classification table into the map renderer.
+        state_csv = PUBLIC_SOIL_DIR / "state_nutrient_distribution.csv"
+        state_df = pd.read_csv(state_csv) if state_csv.exists() else pd.DataFrame()
+        count_col = next((c for c in ("records", "record_count", "classification_records", "classification_record_count", "total_records", "count") if c in state_df.columns), None)
 
-    curated_maps = [
-        {
-            "name": "Bhoomi Geoportal — ICAR-NBSS&LUP",
-            "agency": "ICAR–National Bureau of Soil Survey & Land Use Planning",
-            "theme": "National soil resource maps and thematic layers",
-            "coverage": "India; portal lists national, state, district, block and cadastral geography",
-            "layers": "Soils at 1:1M, 1:250K, 1:50K and 1:10K; soil pH; soil organic carbon; available S, Zn, Fe, Cu, Mn and B; erosion and salt-affected soils",
-            "url": "https://www.bhoomigeoportal-nbsslup.in/",
-            "kind": "Interactive GIS portal",
-            "note": "Primary national soil-map discovery portal. Layer availability and scale vary by theme; check portal metadata before analysis."
-        },
-        {
-            "name": "Bhuvan — Soil Maps (NBSS&LUP)",
-            "agency": "ISRO / National Remote Sensing Centre",
-            "theme": "Soil maps and natural-resource visualisation",
-            "coverage": "India; individual applications may have selected-area coverage",
-            "layers": "NBSS&LUP soil maps; related natural-resource and thematic layers",
-            "url": "https://bhuvan-app1.nrsc.gov.in/jsa/",
-            "kind": "Interactive map",
-            "note": "Use the portal for visual exploration. Bhuvan terms retain ownership with NRSC and data licensors; do not scrape or republish map tiles without permission."
-        },
-        {
-            "name": "NRSC — Soils Overview",
-            "agency": "National Remote Sensing Centre, ISRO",
-            "theme": "Soil resource mapping methods and products",
-            "coverage": "Selected districts and national thematic studies",
-            "layers": "Soil resource maps, land capability, irrigability, suitability, salt-affected and waterlogging areas, erosion",
-            "url": "https://www.nrsc.gov.in/nrscnew/Apps_Soils_Overview.php?lang_code=en",
-            "kind": "Official documentation and map discovery",
-            "note": "NRSC describes mapping at multiple scales, including selected pilot studies at 1:10,000. This is not evidence of complete village coverage nationwide."
-        },
-        {
-            "name": "NRSC / Bhuvan — Indian Soil Datasets",
-            "agency": "National Remote Sensing Centre, ISRO",
-            "theme": "Soil and carbon-related geospatial products",
-            "coverage": "National product catalogue; product-specific coverage applies",
-            "layers": "Soil depth, soil texture and soil-carbon-related products in the NICES catalogue",
-            "url": "https://bhuvan-app3.nrsc.gov.in/data/download/index.php?c=p&g=TS&p=isd&s=NICES",
-            "kind": "Dataset catalogue / map access",
-            "note": "Use product documentation for resolution, dates, units and redistribution conditions. The platform's local carbon grid is kept distinct from village-level lab observations."
-        },
-        {
-            "name": "NATMO — India Soils",
-            "agency": "National Atlas & Thematic Mapping Organisation, Department of Science & Technology",
-            "theme": "National soil thematic map",
-            "coverage": "India",
-            "layers": "India Soils vector dataset / WMS listing; metadata states 1:6,000,000 scale and mapping year 1975",
-            "url": "https://www.geoportal.natmo.gov.in/dataset/india-soils",
-            "kind": "Dataset metadata / map service",
-            "note": "Historical national-scale reference map; do not interpret as current village-level soil test data."
-        },
-        {
-            "name": "NATMO — Soil Types",
-            "agency": "National Atlas & Thematic Mapping Organisation",
-            "theme": "Soil type reference map",
-            "coverage": "India",
-            "layers": "Soil Types raster; portal metadata lists 2020 mapping / digitising information",
-            "url": "https://geoportal.natmo.gov.in/dataset/soil-types",
-            "kind": "Dataset metadata / atlas",
-            "note": "National thematic reference layer. Confirm scale and metadata on the source page before comparing with finer-resolution layers."
-        },
-        {
-            "name": "NATMO — Soil Cover",
-            "agency": "National Atlas & Thematic Mapping Organisation",
-            "theme": "Soil cover atlas",
-            "coverage": "India",
-            "layers": "Soil Cover raster; Revised National Atlas, Volume 4",
-            "url": "https://geoportal.natmo.gov.in/dataset/soil-cover",
-            "kind": "Dataset metadata / atlas",
-            "note": "The portal lists a 2020 mapping / survey date for this dataset. Review the metadata and usage terms."
-        },
-        {
-            "name": "NATMO — Soil Texture",
-            "agency": "National Atlas & Thematic Mapping Organisation",
-            "theme": "Soil texture reference map",
-            "coverage": "India",
-            "layers": "Soil Texture raster in the Hydrological Atlas of India",
-            "url": "https://www.geoportal.natmo.gov.in/dataset/soil-texture-2",
-            "kind": "Dataset metadata / atlas",
-            "note": "A national reference layer; it is not a substitute for a sample-level texture analysis."
-        },
-        {
-            "name": "Bhuvan — Know Your Resources",
-            "agency": "ISRO / National Remote Sensing Centre",
-            "theme": "Natural resources and related thematic map discovery",
-            "coverage": "India; application-specific",
-            "layers": "Soil Maps (NBSS&LUP), land type, geomorphology, land degradation and other resource themes",
-            "url": "https://bhuvanlite.nrsc.gov.in/kyrdemo/",
-            "kind": "Interactive map directory",
-            "note": "Useful as a map discovery hub; each linked application has its own coverage and disclaimer."
-        },
-        {
-            "name": "Telangana Soil Atlas — Khammam layer in this project",
-            "agency": "Telangana Government ArcGIS source; locally ingested project layer",
-            "theme": "Detailed local soil and land-characteristic polygons",
-            "coverage": "Khammam district only in the currently validated local download",
-            "layers": "Soil type, soil description, land capability, rock type and physiography attributes",
-            "url": "https://www.arcgis.com/",
-            "kind": "Local polygon dataset + source portal",
-            "note": "The project copy covers Khammam only. It must not be described as a Telangana-wide soil atlas."
+        # Approximate state centroids are used solely to place record-coverage
+        # markers. They do not represent soil measurements or boundaries.
+        state_centres = {
+            "Andhra Pradesh": (15.9129, 79.7400), "Arunachal Pradesh": (28.2180, 94.7278),
+            "Assam": (26.2006, 92.9376), "Bihar": (25.0961, 85.3131),
+            "Chhattisgarh": (21.2787, 81.8661), "Goa": (15.2993, 74.1240),
+            "Gujarat": (22.2587, 71.1924), "Haryana": (29.0588, 76.0856),
+            "Himachal Pradesh": (31.1048, 77.1734), "Jharkhand": (23.6102, 85.2799),
+            "Karnataka": (15.3173, 75.7139), "Kerala": (10.8505, 76.2711),
+            "Madhya Pradesh": (22.9734, 78.6569), "Maharashtra": (19.7515, 75.7139),
+            "Manipur": (24.6637, 93.9063), "Meghalaya": (25.4670, 91.3662),
+            "Mizoram": (23.1645, 92.9376), "Nagaland": (26.1584, 94.5624),
+            "Odisha": (20.9517, 85.0985), "Punjab": (31.1471, 75.3412),
+            "Rajasthan": (27.0238, 74.2179), "Sikkim": (27.5330, 88.5122),
+            "Tamil Nadu": (11.1271, 78.6569), "Telangana": (18.1124, 79.0193),
+            "Tripura": (23.9408, 91.9882), "Uttar Pradesh": (26.8467, 80.9462),
+            "Uttarakhand": (30.0668, 79.0193), "West Bengal": (22.9868, 87.8550),
+            "Delhi": (28.6139, 77.2090), "Jammu And Kashmir": (33.7782, 76.5762),
+            "Ladakh": (34.1526, 77.5771), "Puducherry": (11.9416, 79.8083),
+            "Andaman And Nicobar Islands": (11.7401, 92.6586)
         }
-    ]
 
-    scraped_catalog = []
-    if MAP_CATALOG_FILE.exists():
-        try:
-            with open(MAP_CATALOG_FILE, "r", encoding="utf-8") as f:
-                payload = json.load(f)
-            if isinstance(payload, dict):
-                scraped_catalog = payload.get("maps", [])
-            elif isinstance(payload, list):
-                scraped_catalog = payload
-        except (OSError, json.JSONDecodeError):
-            scraped_catalog = []
+        with map_tab:
+            m1, m2, m3 = st.columns([1.1, 1.1, 1.2])
+            with m1:
+                basemap_choice = st.selectbox(
+                    "Basemap style",
+                    ["OpenStreetMap", "CartoDB Positron", "CartoDB dark_matter"],
+                    key="soil_map_basemap"
+                )
+            with m2:
+                show_state_coverage = st.checkbox("Show state record coverage", True, key="soil_map_states")
+            with m3:
+                show_khammam = st.checkbox("Show available Khammam soil polygons", True, key="soil_map_khammam")
 
-    scraped_by_url = {
-        str(item.get("url", "")): item for item in scraped_catalog
-        if isinstance(item, dict)
-    }
-    total_cols = st.columns(4)
-    total_cols[0].metric("Curated map resources", f"{len(curated_maps):,}")
-    total_cols[1].metric("Official agencies", "4+")
-    total_cols[2].metric("Scraped metadata records", f"{len(scraped_catalog):,}")
-    total_cols[3].metric("Local polygon layer", "Khammam")
+            tiles = {
+                "OpenStreetMap": "OpenStreetMap",
+                "CartoDB Positron": "CartoDB positron",
+                "CartoDB dark_matter": "CartoDB dark_matter"
+            }
+            fmap = folium.Map(
+                location=[22.8, 79.0],
+                zoom_start=5,
+                tiles=tiles[basemap_choice],
+                control_scale=True,
+                prefer_canvas=True
+            )
+            # Fix tuple literal after source generation
+            if show_state_coverage and not state_df.empty and count_col and "state_name" in state_df.columns:
+                coverage = state_df.groupby("state_name", as_index=False)[count_col].sum()
+                maximum = max(pd.to_numeric(coverage[count_col], errors="coerce").fillna(0).max(), 1)
+                state_layer = folium.FeatureGroup(name="Classification record coverage (state marker)", show=True)
+                for _, row in coverage.iterrows():
+                    name = str(row["state_name"])
+                    if name not in state_centres:
+                        continue
+                    value = float(pd.to_numeric(pd.Series([row[count_col]]), errors="coerce").fillna(0).iloc[0])
+                    radius = 5 + 15 * math.sqrt(value / maximum)
+                    folium.CircleMarker(
+                        location=state_centres[name],
+                        radius=radius,
+                        color="#E7B96A",
+                        weight=1.5,
+                        fill=True,
+                        fill_color="#D98B83",
+                        fill_opacity=0.72,
+                        tooltip=f"{name}: {value:,.0f} imported classification records",
+                        popup=folium.Popup(
+                            f"<b>{name}</b><br>{value:,.0f} imported classification records<br><small>Coverage marker only; not a soil-health score.</small>",
+                            max_width=280
+                        )
+                    ).add_to(state_layer)
+                state_layer.add_to(fmap)
 
-    filter_col, type_col = st.columns([1.4, 1])
-    with filter_col:
-        map_query = st.text_input("Find a map or theme", placeholder="Try: soil carbon, texture, pH, erosion")
-    with type_col:
-        map_types = ["All map types"] + sorted({m["kind"] for m in curated_maps})
-        selected_map_type = st.selectbox("Resource type", map_types)
+            if show_khammam:
+                try:
+                    atlas_features, atlas_total = load_telangana_atlas_features(
+                        str(TELANGANA_ATLAS_DB), "All", "All", "All", "All", limit=1800
+                    )
+                    if atlas_features:
+                        polygon_layer = folium.FeatureGroup(name="Khammam soil atlas polygons", show=True)
+                        folium.GeoJson(
+                            {"type": "FeatureCollection", "features": atlas_features},
+                            name="Khammam soil atlas",
+                            style_function=lambda feature: {
+                                "fillColor": "#7FA6D8", "color": "#E7B96A",
+                                "weight": 0.7, "fillOpacity": 0.35
+                            },
+                            tooltip=folium.GeoJsonTooltip(
+                                fields=["Village", "Mandal", "District", "Soil_Type"],
+                                aliases=["Village", "Mandal", "District", "Soil type"], sticky=True
+                            )
+                        ).add_to(polygon_layer)
+                        polygon_layer.add_to(fmap)
+                        st.caption(f"Khammam local atlas: {atlas_total:,} source features; map renders up to 1,800 polygons for responsiveness.")
+                    else:
+                        st.caption("Khammam polygon database is not bundled or not available in this deployment. The national basemap and state coverage markers remain available.")
+                except Exception as exc:
+                    st.caption(f"Khammam polygon overlay unavailable; base map remains available ({type(exc).__name__}).")
 
-    filtered_maps = []
-    for item in curated_maps:
-        searchable = " ".join(str(item.get(k, "")) for k in ("name", "agency", "theme", "coverage", "layers"))
-        if map_query and map_query.casefold() not in searchable.casefold():
-            continue
-        if selected_map_type != "All map types" and item["kind"] != selected_map_type:
-            continue
-        filtered_maps.append(item)
+            folium.LayerControl(collapsed=False).add_to(fmap)
+            st_folium(
+                fmap,
+                height=690,
+                use_container_width=True,
+                returned_objects=[],
+                key="soil_intelligence_leaflet_map"
+            )
+            st.caption(
+                "The map is rendered inside this application using Leaflet. Basemap tiles are served by the selected tile provider. "
+                "State circles represent imported classification-record coverage, not measured soil quality. "
+                "The only local soil polygon overlay currently validated in this project is Khammam."
+            )
 
-    st.markdown("### Official map catalogue")
-    for start in range(0, len(filtered_maps), 2):
-        row = st.columns(2, gap="large")
-        for col, item in zip(row, filtered_maps[start:start + 2]):
-            with col:
-                scraped = scraped_by_url.get(item["url"], {})
-                title_from_source = scraped.get("page_title")
-                st.markdown(f"#### {item['name']}")
-                st.caption(f"{item['agency']}  ·  {item['kind']}")
-                st.markdown(f"**Theme:** {item['theme']}")
-                st.markdown(f"**Coverage:** {item['coverage']}")
-                st.markdown(f"**Layers:** {item['layers']}")
-                st.info(item["note"])
-                if title_from_source:
-                    st.caption(f"Scraped page title: {title_from_source}")
-                st.link_button("Open official map / source", item["url"], use_container_width=True)
-                if scraped.get("scraped_at"):
-                    st.caption(f"Metadata last checked: {scraped['scraped_at']}")
+        with data_tab:
+            st.markdown("#### What the map currently represents")
+            d1, d2, d3 = st.columns(3)
+            d1.metric("State / UT coverage markers", f"{state_df['state_name'].nunique():,}" if not state_df.empty and "state_name" in state_df else "—")
+            d2.metric("Classification records", f"{int(pd.to_numeric(state_df[count_col], errors='coerce').sum()):,}" if count_col and not state_df.empty else "—")
+            d3.metric("Local polygon coverage", "Khammam only")
+            st.warning(
+                "State markers show the distribution of imported classification records. They are not state-level soil scores, "
+                "deficiency rates, or a substitute for administrative boundary choropleths."
+            )
+            if not state_df.empty:
+                st.dataframe(state_df, width="stretch", hide_index=True)
+                st.download_button(
+                    "Download state map coverage table",
+                    state_df.to_csv(index=False).encode("utf-8-sig"),
+                    "soil_state_map_coverage.csv",
+                    "text/csv"
+                )
+            st.markdown("#### Map layers planned from verified government services")
+            st.markdown(
+                "- Soil pH, organic carbon and available nutrient layers from ICAR–NBSS&LUP BHOOMI, subject to published service access and licence.\n"
+                "- NRSC/Bhuvan soil, erosion, salt-affected and land-degradation themes where a public OGC service is documented.\n"
+                "- NATMO soil type, soil cover and soil texture services where the metadata exposes a usable public endpoint.\n"
+                "- Soil Health Card geospatial outputs only where official access and permitted reuse are confirmed."
+            )
 
-    if not filtered_maps:
-        st.info("No map resources match this search.")
+        with sources_tab:
+            st.markdown("#### Official map and data portals")
+            official_sources = [
+                ("ICAR–NBSS&LUP BHOOMI Geoportal", "https://www.bhoomigeoportal-nbsslup.in/", "National soil grid and thematic soil properties; map viewer and access conditions are controlled by ICAR."),
+                ("NRSC Soil Applications", "https://www.nrsc.gov.in/nrscnew/Apps_Soils_Apps.php", "Soil Health Card, erosion, salt-affected and waterlogging mapping applications."),
+                ("NRSC / Bhuvan Indian Soil Datasets", "https://bhuvan-app3.nrsc.gov.in/data/download/index.php?c=p&g=TS&p=isd&s=NICES", "Official Indian soil datasets catalogue."),
+                ("NATMO India Soils", "https://www.geoportal.natmo.gov.in/dataset/india-soils", "National thematic soil dataset metadata; inspect WMS resource and usage conditions."),
+                ("NATMO Soil Types", "https://geoportal.natmo.gov.in/dataset/soil-types", "National soil type thematic reference dataset."),
+                ("NATMO Soil Cover", "https://geoportal.natmo.gov.in/dataset/soil-cover", "National soil cover thematic map."),
+                ("NATMO Soil Texture", "https://www.geoportal.natmo.gov.in/dataset/soil-texture-2", "Soil texture reference map."),
+                ("National Spatial Data Infrastructure", "https://www.nsdi.gov.in/", "National geospatial data registry and policy gateway."),
+                ("Bharat Maps / NIC", "https://mapservice.gov.in/gismapserviceMVC", "Government map services and department GIS application directory."),
+                ("Survey of India Online Maps", "https://onlinemaps.surveyofindia.gov.in/AboutPortal.aspx", "Official topographic and geospatial data products."),
+                ("Soil Health Card Portal", "https://soilhealth.dac.gov.in/", "National Soil Health Card scheme portal; access and data reuse may be restricted.")
+            ]
+            for title, url, description in official_sources:
+                with st.container(border=True):
+                    st.markdown(f"**{title}**")
+                    st.write(description)
+                    st.link_button("Open official source", url)
 
-    st.divider()
-    st.markdown("### Map services and integration notes")
-    st.markdown(
-        "- **WMS / WMTS:** suitable for displaying permitted remote map layers as visual overlays.\n"
-        "- **WFS / feature services:** may provide queryable vector features when access is public and terms permit.\n"
-        "- **Raster / GeoTIFF / GeoPackage / shapefile:** preferred for reproducible local analysis when download and reuse are authorised.\n"
-        "- **Portal links:** open the original map where service endpoints, authentication or licensing prevent direct embedding."
+            st.caption("A source is not treated as a live map layer until its exact public service endpoint, layer name, coordinate reference system and terms have been validated.")
+
+
+elif page == "Government Source Intelligence":
+    page_heading(
+        "Government Source Intelligence",
+        "A traceable catalogue of official soil, agriculture, land and geospatial information sources across India.",
+        "RESEARCH NETWORK / SOURCE MONITOR"
     )
-    st.warning(
-        "The scraper is designed to collect public page metadata and catalogue links only. "
-        "It does not download map tiles, bypass logins, defeat anti-bot controls or redistribute "
-        "copyrighted layers. Always check each provider's licence and terms before embedding or downloading data."
-    )
-    with st.expander("Scraped map metadata status"):
-        if scraped_catalog:
-            st.dataframe(pd.DataFrame(scraped_catalog), width="stretch", hide_index=True)
-        else:
-            st.info("No scraped metadata file yet. Run the included map-catalogue scraper locally, then commit the generated JSON if you want the checked metadata visible in the public app.")
-
+    source_catalog_path = ROOT / "data" / "processed" / "government_source_catalog.json"
+    source_payload = load_json(source_catalog_path) or {}
+    source_items = source_payload.get("sources", []) if isinstance(source_payload, dict) else []
+    if source_items:
+        sf = pd.DataFrame(source_items)
+        x1, x2, x3 = st.columns(3)
+        x1.metric("Registered government portals", f"{len(sf):,}")
+        x2.metric("Successfully checked", f"{int((sf.get('status', pd.Series(dtype=str)) == 'ok').sum()):,}")
+        x3.metric("Detected document / service links", f"{int(sf.get('resource_count', pd.Series(dtype=int)).fillna(0).sum()):,}")
+        search_sources = st.text_input("Search source, agency, theme or extracted text", key="gov_source_search")
+        if search_sources:
+            mask = sf.astype(str).apply(lambda col: col.str.contains(search_sources, case=False, regex=False, na=False)).any(axis=1)
+            sf = sf[mask]
+        st.dataframe(sf, width="stretch", hide_index=True)
+        st.download_button("Download government source catalogue", sf.to_csv(index=False).encode("utf-8-sig"), "government_source_catalog.csv", "text/csv")
+    else:
+        st.info("The source catalogue has not been collected yet. Run scripts/scrape_government_sources.py locally and deploy the generated JSON.")
+    st.markdown("### Collection policy")
+    st.write("The collector checks only curated public government and research portals, respects robots.txt where available, uses a low request rate, and records metadata and document/service links. It does not bypass authentication, anti-bot controls or access restrictions, and it does not claim that a page's links are verified datasets until reviewed.")
+    st.markdown("### Priority source families")
+    st.markdown("- ICAR and NBSS&LUP: soil resource mapping, soil grids, research publications and regional centres.\n- Ministry of Agriculture & Farmers Welfare: Soil Health Card and scheme information.\n- NRSC / ISRO / Bhuvan: soil, land degradation, erosion, land cover and geospatial services.\n- NATMO / DST / NSDI / Survey of India: thematic maps, geospatial metadata and base geography.\n- State agriculture, soil conservation, land records and agricultural university portals.\n- data.gov.in: open datasets and API catalogues, subject to dataset-specific terms and API access.")
 
 # ============================================================
 # SOIL CARBON EXPLORER
@@ -2645,7 +2610,7 @@ render_html(f"""
 <div class="footer">
     Soil Intelligence India |
     National Soil Research Platform |
-    Development Version |
+    Research Preview |
     {datetime.now().strftime("%d %B %Y")}
 </div>
 """)

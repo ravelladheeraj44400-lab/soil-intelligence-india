@@ -1,0 +1,1492 @@
+{
+  "generated_at": "2026-12-23T10:58:48.544619+00:00",
+  "collector": "Soil Intelligence India Government Source Collector 1.0",
+  "scope": "Curated public government and research portal metadata; not exhaustive.",
+  "sources": [
+    {
+      "agency": "ICAR–NBSS&LUP",
+      "name": "BHOOMI Geoportal",
+      "theme": "Soil grids, pH, organic carbon, available nutrients, erosion, salinity",
+      "url": "https://www.bhoomigeoportal-nbsslup.in/",
+      "priority": "critical",
+      "checked_at": "2026-12-23T10:56:49.709877+00:00",
+      "status": "skipped_robots",
+      "page_title": "",
+      "description": "",
+      "h1": "",
+      "resource_count": 0,
+      "resources": [],
+      "error": "",
+      "robots_status": "robots.txt unavailable (403); skipped conservatively"
+    },
+    {
+      "agency": "ICAR–NBSS&LUP",
+      "name": "BHOOMI services overview",
+      "theme": "Soil geospatial services and national soil information system",
+      "url": "https://bhoomigeoportal-nbsslup.in/BHOOMI_Geoportal/Menu/about_bhoomi_services.html",
+      "priority": "critical",
+      "checked_at": "2026-12-23T10:56:52.578877+00:00",
+      "status": "skipped_robots",
+      "page_title": "",
+      "description": "",
+      "h1": "",
+      "resource_count": 0,
+      "resources": [],
+      "error": "",
+      "robots_status": "robots.txt unavailable (403); skipped conservatively"
+    },
+    {
+      "agency": "ICAR–NBSS&LUP",
+      "name": "Indian National Soil Grid",
+      "theme": "National and regional digital soil mapping",
+      "url": "https://bhoomigeoportal-nbsslup.in/IndianNationalSoilGrid/",
+      "priority": "critical",
+      "checked_at": "2026-12-23T10:56:55.246220+00:00",
+      "status": "skipped_robots",
+      "page_title": "",
+      "description": "",
+      "h1": "",
+      "resource_count": 0,
+      "resources": [],
+      "error": "",
+      "robots_status": "robots.txt unavailable (403); skipped conservatively"
+    },
+    {
+      "agency": "ICAR",
+      "name": "ICAR institutional portal",
+      "theme": "Agricultural research, institutes, publications",
+      "url": "https://icar.org.in/",
+      "priority": "high",
+      "checked_at": "2026-12-23T10:56:57.867870+00:00",
+      "status": "ok",
+      "page_title": "Home | Indian Council of Agricultural Research Krishi Bhavan",
+      "description": "Indian Council of Agricultural Research Krishi Bhavan",
+      "h1": "",
+      "resource_count": 3,
+      "resources": [
+        {
+          "label": "Guidelines for follow-up action on performance assessment of incumbents holding Research Management Positions (RMPs) in Pay Level-14 in ICAR",
+          "url": "https://icar.org.in/sites/default/files/Circulars/Guidelines_1.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "",
+          "url": "https://icar.org.in/sites/default/files/2026-11/Annual_Account_2024-25_ENG.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "",
+          "url": "https://icar.org.in/sites/default/files/2026-11/ICAR%20Annual%20Report%202025-26%20English.pdf",
+          "resource_type": "candidate"
+        }
+      ],
+      "error": "",
+      "robots_status": "robots.txt checked",
+      "http_status": 200,
+      "page_text_excerpt": "Home | Indian Council of Agricultural Research Krishi Bhavan Skip to main content Indian Council of Agricultural Research कृषि अनुसंधान एवं शिक्षा विभाग कृषि एवं किसान कल्याण मंत्रालय Skip to Main Content Accessibility - A A + A Language English हिंदी Home About Us Our Team Our Organization Offerings Awards Tenders Vacancies Notification Documents Circulars Annual Reports Publications ICAR e-Book Online Submission Open access journal of ICAR Books Official Language Magazines Hindi Magazines Kheti Phal Phool Reports Newsletter ICAR News ICAR Reporter Indian Horticulture Annual Accounts Divisions Crop Science Horticultural Science Natural Resource Management (NRM) Animal Science Fisheries Science Agricultural Education Agricultural Extension Agricultural Engineering Division Knowledge Management IP&TM and PME National Agricultural Science Fund (NASF) International Relations Administration Connect Contact Circulars/RTI She-Box Employee Corner Women Helpline Official Languages Parliament Questions Search ❮ Pause ❯ Research Technologies Discover innovations Farmers Corner Explore Farmers Corner Student Corner Courses Resources Gender Platform Agri-Food System Agri-Business Startups Discover innovations ICAR Global Network Partnership News Flash Guidelines for follow-up action on performance assessment of incumbents holding Research Management Positions (RMPs) in Pay Level-14 in ICAR Proceedings and Recommendations: Global Conference on Women in Agri-Food Systems (GCWAS-2026) ICAR मुख्यालय, नई दिल्ली में हिंदी अनुवादक के 03 पदों के लिए विज्ञापन “ विकसित भारत का निर्माण खेती को विकसित किए बिना, खेती को और SMART बनाए बिना, किसान को सशक्त किए बिना संभव ही नहीं है। Shri Narendra Modi, Hon'ble Prime Minister Bharat Agriculture Conference 12-11-2026 Shri Shivraj Singh Chouhan Union"
+    },
+    {
+      "agency": "Ministry of Agriculture & Farmers Welfare",
+      "name": "Soil Health Card Portal",
+      "theme": "Soil health cards, soil testing and recommendations",
+      "url": "https://soilhealth.dac.gov.in/",
+      "priority": "critical",
+      "checked_at": "2026-12-23T10:57:01.087445+00:00",
+      "status": "ok",
+      "page_title": "Soil Health",
+      "description": "",
+      "h1": "",
+      "resource_count": 0,
+      "resources": [],
+      "error": "",
+      "robots_status": "robots.txt checked",
+      "http_status": 200,
+      "page_text_excerpt": "Soil Health"
+    },
+    {
+      "agency": "NRSC / ISRO",
+      "name": "NRSC Soil Applications",
+      "theme": "Soil Health Card, erosion, salt affected and waterlogging",
+      "url": "https://www.nrsc.gov.in/nrscnew/Apps_Soils_Apps.php",
+      "priority": "critical",
+      "checked_at": "2026-12-23T10:57:04.205489+00:00",
+      "status": "ok",
+      "page_title": "National Remote Sensing Centre",
+      "description": "National Remote Sensing Centre - Indian Space Research Organisation, Department of Space, Government of India",
+      "h1": "Soils",
+      "resource_count": 2,
+      "resources": [
+        {
+          "label": "WhatsApp (opens in a new tab)",
+          "url": "https://api.whatsapp.com/send?text=National%20Remote%20Sensing%20Centre%20https%3A%2F%2Fwww.nrsc.gov.in%2Fnrscnew%2FApps_Soils_Apps.php",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "NRSC Calendar - 2026",
+          "url": "https://www.nrsc.gov.in/nrscnew/assets/pdf/calendar/NRSC%20Desktop%20Calendar%202026.pdf",
+          "resource_type": "candidate"
+        }
+      ],
+      "error": "",
+      "robots_status": "robots.txt not found (404)",
+      "http_status": 200,
+      "page_text_excerpt": "National Remote Sensing Centre Skip to main content Menu Contact Us RTI Career Tenders Internal Committee Accessibility settings Text size A- A A+ Current text size: 100% Display Off High contrast Off Grayscale Off Highlight links Off Strong focus outline Reading Off Readable font Off Line spacing Off Letter spacing Off Reading guide Off Pause animations Reset all Your choices are saved on this device. Shortcut: Alt+0 resets. Share this page Page link WhatsApp (opens in a new tab) X (Twitter) (opens in a new tab) Facebook (opens in a new tab) Email Copy link More options English हिंदी Government of India · Department of Space राष्ट्रीय सुदूर संवेदन केंद्र National Remote Sensing Centre Government of India · Department of Space Home About Organisation About Us Organisation Structure Our Founder Our Chairman Our Director Former Directors NRSC Vision ISO Certification Achievements & Awards Campuses Contact Us Data Products Indian Missions Geo Physical Thematic Maps Services Data Dissemination Planning and Programming Archived Data Order Bhuvan Services NICES Services Aerial Services & Data Management International Disaster Support EO Calibration Services Satellite Ground Station Services Types of Data Products Applications Agriculture Disaster Management Support Forestry & Ecology Geosciences Land Use-Land Cover RURAL DEVELOPMENT Soils Urban and Infrastructure Water Resources Earth and Climatic Studies Resources Satellite Handbooks Atlas Intellectual Property E-books Utility Software NICES NewsLetter NewsLetters Technology Transfers Brochures NRSC Calendar - 2026 R & D Activities Applications Respond Projects Training & Outreach Training Courses Outreach Student Projects/Internships UN-CSSTEAP@NRSC Search this site Home About Organisation About Us Organisation Structure Ou"
+    },
+    {
+      "agency": "NRSC / ISRO",
+      "name": "NRSC Indian Soil Datasets",
+      "theme": "Soil depth, texture and soil carbon products",
+      "url": "https://bhuvan-app3.nrsc.gov.in/data/download/index.php?c=p&g=TS&p=isd&s=NICES",
+      "priority": "critical",
+      "checked_at": "2026-12-23T10:57:08.534744+00:00",
+      "status": "ok",
+      "page_title": "ISRO's Geoportal | Gateway to Indian Earth Observation | Applications | Bhuvan | NRSC Open EO Data Archive | NOEDA | Ortho | DEM | Elevation | AWiFS | LISSIII | HySI | TCHP | OHC | Free GIS Data | Download",
+      "description": "",
+      "h1": "Select a location",
+      "resource_count": 2,
+      "resources": [
+        {
+          "label": "Login",
+          "url": "https://bhuvan-app3.nrsc.gov.in/data/download/index.php?c=p&g=TS&p=isd&s=NICES#",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Help",
+          "url": "https://bhuvan-app3.nrsc.gov.in/data/download/download/help/help.html",
+          "resource_type": "candidate"
+        }
+      ],
+      "error": "",
+      "robots_status": "robots.txt not found (404)",
+      "http_status": 200,
+      "page_text_excerpt": "ISRO's Geoportal | Gateway to Indian Earth Observation | Applications | Bhuvan | NRSC Open EO Data Archive | NOEDA | Ortho | DEM | Elevation | AWiFS | LISSIII | HySI | TCHP | OHC | Free GIS Data | Download Login Welcome User Open Data Archive | Backlog | Download List | Tools | Updates | Bhuvan Store | Help | Home FAQ Policy Disclaimer Feedback Select a location We couldn't find exact match for your search. Did you mean :"
+    },
+    {
+      "agency": "NRSC / ISRO",
+      "name": "Bhuvan Thematic Services",
+      "theme": "Land use, land degradation and natural resources",
+      "url": "https://bhuvan.nrsc.gov.in/",
+      "priority": "high",
+      "checked_at": "2026-12-23T10:57:13.607803+00:00",
+      "status": "ok",
+      "page_title": "Bhuvan-Indian Geoportal of ISRO",
+      "description": "Standard, Thematic, Data Hub, Governance and Disaster",
+      "h1": "",
+      "resource_count": 1,
+      "resources": [
+        {
+          "label": "APIs",
+          "url": "https://bhuvan-app1.nrsc.gov.in/api/",
+          "resource_type": "candidate"
+        }
+      ],
+      "error": "",
+      "robots_status": "robots.txt not found (404)",
+      "http_status": 200,
+      "page_text_excerpt": "Bhuvan-Indian Geoportal of ISRO Loading... EN Admin State District Taluk Village Cadastral Boundary Infrastructure Rail Road Hydrology Drainage Basin Subbasin Watershed WaterBody Label Sat Data Base Map Hybrid Terrain Overlay About Bhuvan Store Mobile Store KYR APIs Updates"
+    },
+    {
+      "agency": "NATMO / DST",
+      "name": "NATMO India Soils",
+      "theme": "National soil thematic dataset and WMS metadata",
+      "url": "https://www.geoportal.natmo.gov.in/dataset/india-soils",
+      "priority": "critical",
+      "checked_at": "2026-12-23T10:57:19.574479+00:00",
+      "status": "skipped_robots",
+      "page_title": "",
+      "description": "",
+      "h1": "",
+      "resource_count": 0,
+      "resources": [],
+      "error": "",
+      "robots_status": "robots.txt check failed; skipped: SSLError"
+    },
+    {
+      "agency": "NATMO / DST",
+      "name": "NATMO Soil Types",
+      "theme": "Soil type thematic reference",
+      "url": "https://geoportal.natmo.gov.in/dataset/soil-types",
+      "priority": "high",
+      "checked_at": "2026-12-23T10:57:24.477562+00:00",
+      "status": "skipped_robots",
+      "page_title": "",
+      "description": "",
+      "h1": "",
+      "resource_count": 0,
+      "resources": [],
+      "error": "",
+      "robots_status": "robots.txt check failed; skipped: SSLError"
+    },
+    {
+      "agency": "NATMO / DST",
+      "name": "NATMO Soil Cover",
+      "theme": "Soil cover thematic atlas",
+      "url": "https://geoportal.natmo.gov.in/dataset/soil-cover",
+      "priority": "high",
+      "checked_at": "2026-12-23T10:57:28.841558+00:00",
+      "status": "skipped_robots",
+      "page_title": "",
+      "description": "",
+      "h1": "",
+      "resource_count": 0,
+      "resources": [],
+      "error": "",
+      "robots_status": "robots.txt check failed; skipped: SSLError"
+    },
+    {
+      "agency": "NATMO / DST",
+      "name": "NATMO Soil Texture",
+      "theme": "Soil texture reference layer",
+      "url": "https://www.geoportal.natmo.gov.in/dataset/soil-texture-2",
+      "priority": "high",
+      "checked_at": "2026-12-23T10:57:31.866491+00:00",
+      "status": "skipped_robots",
+      "page_title": "",
+      "description": "",
+      "h1": "",
+      "resource_count": 0,
+      "resources": [],
+      "error": "",
+      "robots_status": "robots.txt check failed; skipped: SSLError"
+    },
+    {
+      "agency": "National Spatial Data Infrastructure",
+      "name": "NSDI / National Data Registry",
+      "theme": "National geospatial data discovery and standards",
+      "url": "https://www.nsdi.gov.in/",
+      "priority": "high",
+      "checked_at": "2026-12-23T10:57:34.920683+00:00",
+      "status": "skipped_robots",
+      "page_title": "",
+      "description": "",
+      "h1": "",
+      "resource_count": 0,
+      "resources": [],
+      "error": "",
+      "robots_status": "robots.txt check failed; skipped: SSLError"
+    },
+    {
+      "agency": "NIC",
+      "name": "Bharat Maps",
+      "theme": "Government GIS service directory and base geography",
+      "url": "https://mapservice.gov.in/gismapserviceMVC",
+      "priority": "high",
+      "checked_at": "2026-12-23T10:57:39.275042+00:00",
+      "status": "skipped_robots",
+      "page_title": "",
+      "description": "",
+      "h1": "",
+      "resource_count": 0,
+      "resources": [],
+      "error": "",
+      "robots_status": "robots.txt check failed; skipped: SSLError"
+    },
+    {
+      "agency": "Survey of India",
+      "name": "Online Maps Portal",
+      "theme": "Topographic and geospatial reference data",
+      "url": "https://onlinemaps.surveyofindia.gov.in/AboutPortal.aspx",
+      "priority": "high",
+      "checked_at": "2026-12-23T10:57:43.052234+00:00",
+      "status": "skipped_robots",
+      "page_title": "",
+      "description": "",
+      "h1": "",
+      "resource_count": 0,
+      "resources": [],
+      "error": "",
+      "robots_status": "robots.txt check failed; skipped: SSLError"
+    },
+    {
+      "agency": "data.gov.in",
+      "name": "Open Government Data Platform",
+      "theme": "Open datasets and API catalogue",
+      "url": "https://www.data.gov.in/",
+      "priority": "critical",
+      "checked_at": "2026-12-23T10:57:48.554851+00:00",
+      "status": "skipped_robots",
+      "page_title": "",
+      "description": "",
+      "h1": "",
+      "resource_count": 0,
+      "resources": [],
+      "error": "",
+      "robots_status": "robots.txt unavailable (403); skipped conservatively"
+    },
+    {
+      "agency": "Andhra Pradesh Government",
+      "name": "AP Agriculture Department",
+      "theme": "State agriculture programmes and soil-related information",
+      "url": "https://apagri.ap.gov.in/",
+      "priority": "high",
+      "checked_at": "2026-12-23T10:57:53.274632+00:00",
+      "status": "skipped_robots",
+      "page_title": "",
+      "description": "",
+      "h1": "",
+      "resource_count": 0,
+      "resources": [],
+      "error": "",
+      "robots_status": "robots.txt check failed; skipped: ConnectionError"
+    },
+    {
+      "agency": "Andhra Pradesh Government",
+      "name": "AP State Portal",
+      "theme": "Government departments, policies and public resources",
+      "url": "https://www.ap.gov.in/",
+      "priority": "medium",
+      "checked_at": "2026-12-23T10:57:55.396320+00:00",
+      "status": "ok",
+      "page_title": "AP State Portal",
+      "description": "",
+      "h1": "",
+      "resource_count": 0,
+      "resources": [],
+      "error": "",
+      "robots_status": "robots.txt not found (404)",
+      "http_status": 200,
+      "page_text_excerpt": "AP State Portal"
+    },
+    {
+      "agency": "ANGRAU",
+      "name": "Acharya N.G. Ranga Agricultural University",
+      "theme": "Soil science research, extension publications and recommendations",
+      "url": "https://angrau.ac.in/",
+      "priority": "high",
+      "checked_at": "2026-12-23T10:58:25.707023+00:00",
+      "status": "ok",
+      "page_title": "ANGRAU",
+      "description": "",
+      "h1": "",
+      "resource_count": 21,
+      "resources": [
+        {
+          "label": "Click Here",
+          "url": "https://angrau.ac.in/UPLOADS/EventsPDFs/RARSTPT_Sesame.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Click Here",
+          "url": "https://angrau.ac.in/UPLOADS/EventsPDFs/AI_poster_10C_26_27.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Click Here",
+          "url": "https://angrau.ac.in/UPLOADS/EventsPDFs/YS_Award_Fre_Noti.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Click Here",
+          "url": "https://angrau.ac.in/UPLOADS/EventsPDFs/RevisedYS_AwardGuiApp.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Click Here",
+          "url": "https://angrau.ac.in/UPLOADS/EventsPDFs/CAS_NOTI_12Batch.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Click Here",
+          "url": "https://angrau.ac.in/UPLOADS/EventsPDFs/CASapp_ScoreCardLib.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Click Here",
+          "url": "https://angrau.ac.in/UPLOADS/EventsPDFs/ScoreCard_Librarian.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Click Here",
+          "url": "https://angrau.ac.in/UPLOADS/EventsPDFs/CASapplScoreCard_PD.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Click Here",
+          "url": "https://angrau.ac.in/UPLOADS/EventsPDFs/ScoreCard _PD.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Click Here",
+          "url": "https://angrau.ac.in/UPLOADS/EventsPDFs/CASAppl_ANGRAU.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Click Here",
+          "url": "https://angrau.ac.in/UPLOADS/EventsPDFs/Robotic_E_Tractor.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Click Here",
+          "url": "https://angrau.ac.in/UPLOADS/EventsPDFs/ViksitBharat.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Click Here",
+          "url": "https://angrau.ac.in/UPLOADS/CareersPDFs/ITCell_PP.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Anti Ragging Helpline - Click Here",
+          "url": "https://angrau.ac.in/downloads/StudentAffairs/National Anti Ragging Help line.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "RTI act",
+          "url": "https://angrau.ac.in/downloads/Homepage/RTI_2026_modified_13_10_26.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "SC/ST Cell",
+          "url": "https://angrau.ac.in/downloads/Homepage/SC_ST CELL.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Women Protection Cell",
+          "url": "https://angrau.ac.in/downloads/Women_Protection_Cell/WomenProtectioncell.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "IDP",
+          "url": "https://angrau.ac.in/downloads/ANGRAU_IDP%20_Information_converted.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Digilocker - NAD/ABC",
+          "url": "https://angrau.ac.in/downloads/Digilocker/Digilocker1.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Digital Asset - Cyber Security SOPs & Guidelines",
+          "url": "https://angrau.ac.in/downloads/Homepage/Cyber Security SOP and Guidelines.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Click Here",
+          "url": "https://angrau.ac.in/UPLOADS/TendersPDFs/PHTC_Baptla.pdf",
+          "resource_type": "candidate"
+        }
+      ],
+      "error": "",
+      "robots_status": "robots.txt not found (404)",
+      "http_status": 200,
+      "page_text_excerpt": "ANGRAU Previous Next EVENTS/FLASH NEWS CAREERS Click here Availability of NIR facility for oil content estimation in sesame and groundnut and Free Fatty Acid (FFA) analysis in groundnut Click Here ANGRAU POSHAN INCUBATOR: INVITING APPLICATIONS FOR 10TH COHORT AGRI START-UPS AGRIBUSINESS INCUBATION PROGRAMME (SAIP-SEED STAGE FUNDING)- FROM ANDHRA PRADESH STATE.APPLICATION OPENING DATE:11-12-2026. CLOSING DATE: 03-01-2027 Click Here Fresh applications invited for 59th Annual Convocation - Acharya N.G.Ranga Young Scientist Award for the year 2025. Click Here Young Scientist Award Application & Guidelines Click Here Notification for ANGRAU Teachers under the Career Advancement Scheme (CAS) Regulations, 2019 – Calling of Applications for 12th Batch. Last date for submission of application to Associate Deans / Associate Director of Research :06-01-2027. Click Here CAS application of Librarians and Score Card Click Here CAS Score Card of Librarians Click Here CAS application of Physical Directors and Score Card Click Here CAS Score Card of Physical Directors Click Here ANGRAU CAS REGULATIONS – 2019 and Application Click Here ANGRAU Robotic E-Tractor: Technology Transfer Brochure Click Here Viksit Bharat Click Here Applications are now invited under the following category: AGRI INVO – Funding up to ?25 Lakhs for seed stage funding for Agri startups- from prototype to market fit product- https://forms.gle/qmdirLRxAzonA4Vs6 The last date for applications is 3rd-January 2027. Only applicants from ANDHRA PRADESH state are eligible to apply. Further details are updated on www.angraurabitpt.org Click Here Walk-in interview for the positions of Research Associate and Young Professional (II & I) in the Department of IT Cell at ANGRAU, Lam, Guntur, which was scheduled to be held on 18.1"
+    },
+    {
+      "agency": "ICAR–CRIDA",
+      "name": "Central Research Institute for Dryland Agriculture",
+      "theme": "Dryland soil, watershed and climate-resilient agriculture research",
+      "url": "https://www.icar-crida.res.in/",
+      "priority": "high",
+      "checked_at": "2026-12-23T10:58:30.018785+00:00",
+      "status": "ok",
+      "page_title": "ICAR-CRIDA-Home Page",
+      "description": "",
+      "h1": "",
+      "resource_count": 150,
+      "resources": [
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 07 Sep 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/SEP_2026/NAAS-Bulletin-07-September-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 31 Aug 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/AUG_2026/NAAS-Bulletin-31-August-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 24 Aug 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/AUG_2026/NAAS-Bulletin-24-August-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 17 Aug 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/AUG_2026/NAAS-Bulletin-17-August-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 10 Aug 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/AUG_2026/NAAS-Bulletin-10-August-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 03 Aug 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/AUG_2026/NAAS-Bulletin-03-August-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 27 July 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/JULY_2026/NAAS-Bulletin-27-July-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 20 July 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/JULY_2026/NAAS-Bulletin-20-july-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 13 July 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/JULY_2026/NAAS-Bulletin-13-July-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 06 July 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/JULY_2026/NAAS-Bulletin-06-July-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 29 June 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/JUNE_2026/NAAS-Bulletin-29-June-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 22 June 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/JUNE_2026/NAAS-Bulletin-22-June-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 15 June 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/JUNE_2026/NAAS-Bulletin-15-June-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 08 June 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/JUNE_2026/NAAS-Bulletin-08-June-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 01 June 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/JUNE_2026/NAAS-Bulletin-01-June-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 25 May 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/MAY_2026/NAAS-Bulletin-25-May-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 18 May 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/MAY_2026/NAAS-Bulletin-18-May-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 11 May 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/MAY_2026/NAAS-Bulletin-11-May-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 04 May 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/MAY_2026/NAAS-Bulletin-04-May-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 27 Apr 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/APR_2026/NAAS-Bulletin-27-April-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 20 Apr 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/APR_2026/NAAS-Bulletin-20-April-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 13 Apr 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/APR_2026/NAAS-Bulletin-13-April-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 06 Apr 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/APR_2026/NAAS-Bulletin-06-April-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 30 Mar 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/MAR_2026/NAAS-Bulletin-30-March-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 23 Mar 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/MAR_2026/NAAS-Bulletin-23-March-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 16 Mar 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/MAR_2026/NAAS-Bulletin-16-March-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 09 Mar 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/MAR_2026/NAAS-Bulletin-09-March-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 02 Mar 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/MAR_2026/NAAS-Bulletin-02-March-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 23 Feb 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/FEB_2026/NAAS-Bulletin-23-February-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 16 Feb 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/FEB_2026/NAAS-Bulletin-16-February-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 02 Feb 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/FEB_2026/NAAS-Bulletin-02-February-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 27 Jan 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/JAN_2026/NAAS-Bulletin-27-January-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 19 Jan 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/JAN_2026/NAAS-Bulletin-19-January-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 12 Jan 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/JAN_2026/NAAS-Bulletin-12-January-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 05 Jan 2026",
+          "url": "https://www.icar-crida.res.in/WDU/2026/JAN_2026/NAAS-Bulletin-05-January-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 29 Dec 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Dec_2025/NAAS-Bulletin-29-December-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 22 Dec 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Dec_2025/NAAS-Bulletin-22-December-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 15 Dec 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Dec_2025/NAAS-Bulletin-15-December-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 08 Dec 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Dec_2025/NAAS-Bulletin-08-December-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 01 Dec 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Dec_2025/NAAS-Bulletin-01-December-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 25 Nov 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Nov_2025/NAAS-Bulletin-25-November-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 17 Nov 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Nov_2025/NAAS-Bulletin-17-November-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 10 Nov 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Nov_2025/NAAS-Bulletin-10-November-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 04 Nov 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Nov_2025/NAAS-Bulletin-04-November-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 27 Oct 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Oct_2025/NAAS-Bulletin-27-October-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 21 Oct 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Oct_2025/NAAS-Bulletin-21-October-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 13 Oct 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Oct_2025/NAAS-Bulletin-13-October-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 06 Oct 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Oct_2025/NAAS-Bulletin-06-October-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 29 Sep 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Sep_2025/NAAS-Bulletin-29-September-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 24 Sep 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Sep_2025/NAAS-Bulletin-24-September-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 15 Sep 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Sep_2025/NAAS-Bulletin-15-September-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 08 Sep 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Sep_2025/NAAS-Bulletin-08-September-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 01 Sep 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Sep_2025/NAAS-Bulletin-01-September-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 25 Aug 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Aug_2025/NAAS-Bulletin-25-August-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 19 Aug 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Aug_2025/NAAS-Bulletin-19-August-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 12 Aug 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Aug_2025/NAAS-Bulletin-12-August-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 04 Aug 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Aug_2025/NAAS-Bulletin-04-August-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 29 July 2025",
+          "url": "https://www.icar-crida.res.in/WDU/July_2025/NAAS-Bulletin-29-July-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 22 July 2025",
+          "url": "https://www.icar-crida.res.in/WDU/July_2025/NAAS-Bulletin-22-July-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 14 July 2025",
+          "url": "https://www.icar-crida.res.in/WDU/July_2025/NAAS-Bulletin-14-July-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 07 July 2025",
+          "url": "https://www.icar-crida.res.in/WDU/July_2025/NAAS-Bulletin-07-July-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 30 June 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Jun_2025/NAAS%20Bulletin-30-June-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 16 June 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Jun_2025/NAAS-Bulletin-16-June-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 10 June 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Jun_2025/NAAS-Bulletin-10-June-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 03 June 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Jun_2025/NAAS-Bulletin-03-June-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 27 May 2025",
+          "url": "https://www.icar-crida.res.in/WDU/May_2025/NAAS-Bulletin-27-May-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 14 May 2025",
+          "url": "https://www.icar-crida.res.in/WDU/May_2025/NAAS-Bulletin-14-May-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 06 May 2025",
+          "url": "https://www.icar-crida.res.in/WDU/May_2025/NAAS-Bulletin-06-May-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 29 April 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Apr_2025/NAAS-Bulletin-29-April-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 21 April 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Apr_2025/NAAS-Bulletin-21-April-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 08 April 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Apr_2025/NAAS-Bulletin-08-April-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 24 Mar 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Mar_2025/NAAS-Bulletin-24-March-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 17 Mar 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Mar_2025/NAAS_Bulletin-17-March-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 10 Mar 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Mar_2025/NAAS-Bulletin-10-March-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 03 Mar 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Mar_2025/NAAS-Bulletin-03-March-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 25 Feb 2025",
+          "url": "https://www.icar-crida.res.in/WDU/feb_2025/NAAS-Bulletin-25-February-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 17 Feb 2025",
+          "url": "https://www.icar-crida.res.in/WDU/feb_2025/NAAS-Bulletin-17-February-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 10 Feb 2025",
+          "url": "https://www.icar-crida.res.in/WDU/feb_2025/NAAS-Bulletin-10-February-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 03 Feb 2025",
+          "url": "https://www.icar-crida.res.in/WDU/feb_2025/NAAS-Bulletin-03-February-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 27 Jan 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Jan_2025/NAAS-Bulletin-27-January-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 21 Jan 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Jan_2025/NAAS_Bulletin-21-January-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 13 Jan 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Jan_2025/NAAS%20Bulletin-13-January-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 06 Jan 2025",
+          "url": "https://www.icar-crida.res.in/WDU/Jan_2025/NAAS%20Bulletin-06-January-2025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 30 Dec 2024",
+          "url": "https://www.icar-crida.res.in/WDU/Dec_2024/NAAS%20Bulletin-30-December-2024.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 23 Dec 2024",
+          "url": "https://www.icar-crida.res.in/WDU/Dec_2024/NAAS%20Bulletin-23-December-2024%20.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 16 Dec 2024",
+          "url": "https://www.icar-crida.res.in/WDU/Dec_2024/NAAS%20Bulletin-16-December-2024.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 03 Dec 2024",
+          "url": "https://www.icar-crida.res.in/WDU/Dec_2024/NAAS%20Bulletin-03-December-2024.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 26 Nov 2024",
+          "url": "https://www.icar-crida.res.in/WDU/Nov_2024/NAAS%20Bulletin-26-November-2024.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 19 Nov 2024",
+          "url": "https://www.icar-crida.res.in/WDU/Nov_2024/NAAS%20Bulletin-19-November-2024.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 05 Nov 2024",
+          "url": "https://www.icar-crida.res.in/WDU/Nov_2024/NAAS%20Bulletin-05-November-2024.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 29 Oct 2024",
+          "url": "https://www.icar-crida.res.in/WDU/Oct_2024/NAAS%20Bulletin-29-October-2024.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 22 Oct 2024",
+          "url": "https://www.icar-crida.res.in/WDU/Oct_2024/NAAS%20Bulletin-22-October-2024.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 08 Oct 2024",
+          "url": "https://www.icar-crida.res.in/WDU/Oct_2024/NAAS%20Bulletin-08-Oct-2024.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 30 Sep 2024",
+          "url": "https://www.icar-crida.res.in/WDU/Sep_2024/NAAS Bulletin-30-September-2024.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) -11 Sep 2024",
+          "url": "https://www.icar-crida.res.in/WDU/Sep_2024/NAAS%20Bulletin-11-September-2024%20.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) -03 Sep 2024",
+          "url": "https://www.icar-crida.res.in/WDU/Sep_2024/NAAS%20Bulletin-03-September-2024.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) -27 Aug 2024",
+          "url": "https://www.icar-crida.res.in/WDU/Aug_2024/NAAS Bulletin-27-August-2024.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) -21 Aug 2024",
+          "url": "https://www.icar-crida.res.in/WDU/Aug_2024/NAAS%20Bulletin-21-August-2024.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) -12 Aug 2024",
+          "url": "https://www.icar-crida.res.in/WDU/Aug_2024/NAAS%20Bulletin-12-August-2024.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) -06 Aug 2024",
+          "url": "https://www.icar-crida.res.in/WDU/Aug_2024/NAAS%20Bulletin-05-August-2024.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) -30 July 2024",
+          "url": "https://www.icar-crida.res.in/WDU/NAAS%20Bulletin-30-July-2024.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) -23 July 2024",
+          "url": "https://www.icar-crida.res.in/WDU/NAAS Bulletin-23-July-2024.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) -16 July 2024",
+          "url": "https://www.icar-crida.res.in/WDU/NAAS%20Bulletin-16-July-2024.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) -09 July 2024",
+          "url": "https://www.icar-crida.res.in/WDU/NAAS%20Bulletin-09-July-2024.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) -02 July 2024",
+          "url": "https://www.icar-crida.res.in/WDU/NAAS%20Bulletin-28-June-2024.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) -25 June 2024",
+          "url": "https://www.icar-crida.res.in/WDU/NAAS%20Bulletin-25-June-2024.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) -18 June 2024",
+          "url": "https://www.icar-crida.res.in/WDU/NAAS Bulletin-18-June-2024.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) -11 June 2024",
+          "url": "https://www.icar-crida.res.in/WDU/NAAS Bulletin-11-June-2024.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) -04 June 2024",
+          "url": "https://www.icar-crida.res.in/WDU/NAAS%20Bulletin-04-June-2024.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) -27 May 2024",
+          "url": "https://www.icar-crida.res.in/WDU/NAAS%20Bulletin-27-May-2024.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) -15 May 2024",
+          "url": "https://www.icar-crida.res.in/WDU/NAAS%20Bulletin-15-May-2024.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 29-Sep-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 29-Sep-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Sep_2026/29-Sep-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 27-Sep-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 27-Sep-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Sep_2026/27-Sep-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 24-Sep-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 24-Sep-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Sep_2026/24-Sep-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 23-Sep-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 23-Sep-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Sep_2026/23-Sep-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 22-Sep-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 22-Sep-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Sep_2026/22-Sep-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 21-Sep-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 21-Sep-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Sep_2026/Daily_Rainfall_report_21-Sep-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 16-Sep-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 16-Sep-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Sep_2026/16-Sep-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 15-Sep-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 15-Sep-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Sep_2026/15-Sep-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 10-Sep-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 10-Sep-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Sep_2026/10-Sep-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 08-Sep-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 08-Sep-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Sep_2026/08-Sep-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 07-Sep-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 07-Sep-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Sep_2026/07-Sep-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 03-Sep-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 03-Sep-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Sep_2026/03-Sep-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 02-Sep-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 02-Sep-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Sep_2026/02-Sep-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 01-Sep-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 01-Sep-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Sep_2026/Daily_Rainfall_report_01-Sep-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 31-Aug-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 31-Aug-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Aug_2026/Daily_Rainfall_report_31-Aug-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 30-Aug-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 30-Aug-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Aug_2026/30-Aug-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 26-Aug-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 26-Aug-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Aug_2026/26-Aug-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 24-Aug-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 24-Aug-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Aug_2026/24-Aug-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 23-Aug-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 23-Aug-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Aug_2026/23-Aug-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 20-Aug-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 20-Aug-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Aug_2026/20-Aug-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 19-Aug-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 19-Aug-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Aug_2026/Daily_Rainfall_report_19-Aug-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 18-Aug-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 18-Aug-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Aug_2026/Daily_Rainfall_report_18-Aug-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 17-Aug-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 17-Aug-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Aug_2026/17-Aug-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 16-Aug-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 16-Aug-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Aug_2026/16-Aug-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 13-Aug-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 13-Aug-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Aug_2026/13-Aug-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 12-Aug-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 12-Aug-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Aug_2026/12-Aug-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 11-Aug-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 11-Aug-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Aug_2026/11-Aug-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 10-Aug-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 10-Aug-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Aug_2026/Daily_Rainfall_report_10-Aug-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 09-Aug-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 09-Aug-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Aug_2026/09-Aug-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 06-Aug-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 06-Aug-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Aug_2026/Daily_Rainfall_report_06-Aug-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 05-Aug-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 05-Aug-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Aug_2026/Daily_Rainfall_report_05-Aug-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 04-Aug-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 04-Aug-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Aug_2026/04-Aug-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 03-Aug-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 03-Aug-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Aug_2026/03-Aug-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 02-Aug-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 02-Aug-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/Aug_2026/02-Aug-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 29-July-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 29-July-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/July_2026/29-Jul-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 28-July-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 28-July-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/July_2026/Daily_Rainfall_report_28-Jul-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 27-July-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 27-July-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/July_2026/Daily_Rainfall_report_27-Jul-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 26-July-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 26-July-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/July_2026/26-Jul-2026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Progress of rainfall as on 23-July-2026 in different meteorological sub-divisions of India (Departure from normal in %) [01-June to 23-July-2026](mm)",
+          "url": "https://www.icar-crida.res.in/season_c/July_2026/23-Jul-2026.pdf",
+          "resource_type": "candidate"
+        }
+      ],
+      "error": "",
+      "robots_status": "robots.txt checked",
+      "http_status": 200,
+      "page_text_excerpt": "ICAR-CRIDA-Home Page | e-HRMS | NIC E-mail | SHe-Box | e-office | Circulars | Sparrow | Facilites | Services | Payment QR Code | A+ A -A Home About Us Institute History RTI Cadre Strength Collaborations Vigilance Functional Diagram Institute Committee In-Charges Committee Staff Directors ISO Awards Research INSTITUTE NICRA EduHub IARI MEGA UNIVERSITY Under Graduate Post Graduate Student Corner Admissions Extension Trainings Success Stories Archives Technologies List Risk Indices Rainfed Indices Crops Grown Publications Annual Reports Newsletters Journal Articles Popular articles Review Articles Books/Reports Technical Bulletins Policy Papers Weather Agromet Advisory Seasonal Rainfall Rainfall Archives Announcement Tenders Recruitment Results Archives Media Center CRIDA In News CRIDA News In ICAR Press Release Gallery Archives Contingency Crop Contingency Plan IPR Copyrights ISDA National Conference 2027,scheduled for 17–19 January 2027 Word of the Day: Allegation - आरोप / अभिकथन Prime Minister Dhan-Dhaanya Krishi Yojana Cyber Crime Awareness R FLAGSHIP PROGRAMS AICRPAM AICRPDA Research In-house Contract External Consultancy Weather Agroment Advisory National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 07 Sep 2026 National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 31 Aug 2026 National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 24 Aug 2026 National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 17 Aug 2026 National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 10 Aug 2026 National Agromet Advisory Service Bulletin based on Extended Range Weather Forecast (ERFS) - 03 Aug 2026 Na"
+    },
+    {
+      "agency": "ICAR–IISS",
+      "name": "Indian Institute of Soil Science",
+      "theme": "Soil health, fertility, carbon and soil biology research",
+      "url": "https://iiss.icar.gov.in/",
+      "priority": "high",
+      "checked_at": "2026-12-23T10:58:33.546646+00:00",
+      "status": "skipped_robots",
+      "page_title": "",
+      "description": "",
+      "h1": "",
+      "resource_count": 0,
+      "resources": [],
+      "error": "",
+      "robots_status": "robots.txt check failed; skipped: ConnectionError"
+    },
+    {
+      "agency": "ICAR–IARI",
+      "name": "Indian Agricultural Research Institute",
+      "theme": "Soil science research and publications",
+      "url": "https://www.iari.res.in/",
+      "priority": "medium",
+      "checked_at": "2026-12-23T10:58:35.655730+00:00",
+      "status": "ok",
+      "page_title": "ICAR-indian agricultural research institute",
+      "description": "",
+      "h1": "",
+      "resource_count": 39,
+      "resources": [
+        {
+          "label": "Undergraduate",
+          "url": "https://www.iari.res.in/files/PG-School/UG_faculty_01112023.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Postgraduate",
+          "url": "https://www.iari.res.in/files/PG-School/Significant_Post_Graduate_Student's_Research_07022025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "PhD",
+          "url": "https://www.iari.res.in/files/PG-School/IARI-WSU_Dual_Degree_PhD_program_09052024.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "PG PhD 68th Academic Term Calander",
+          "url": "https://www.iari.res.in/files/PG-School/PG_PhD_68th_Academic_Term_Calander_17122025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "UG 68th Academic Term Calander",
+          "url": "https://www.iari.res.in/files/PG-School/UG_68th_Academic_Term_Calander_17122025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Anti-Ragging ARC & ARC",
+          "url": "https://www.iari.res.in/files/Latest-News/Anti-Ragging_Committee_26082025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Academic Calendar",
+          "url": "https://www.iari.res.in/files/PG-School/67th_Academic_Term_Calander_07022025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "ICAR-IARI Commemorates Birth Centenary of Eminent Microbiologist Dr. N. S. Subba\r\nRao",
+          "url": "https://www.iari.res.in/files/Latest-News/Commemorates_Birth_Centenary_Eminent_Microbiologist_22122026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "प्रेस विज्ञप्ति : भा.कृ.अनु.सं.-भा.कृ.अनु.सं. द्वारा गुलदाउदी पर किसान खेत दिवस का आयोजन",
+          "url": "https://www.iari.res.in/files/Latest-News/Organizes_Chrysanthemum_Field_Day_21122026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Bioinformatics for Agri-Tech Innovations: A Hands-On Workshop from 7–11 December 2026",
+          "url": "https://www.iari.res.in/files/Latest-News/Bioinformatics_for_Agri_Tech_Innovations_14122026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Result Notification for admission to Ph.D. degree programme at IARI, New Delhi under National Fellowship Holders Scheme for the Academic Session 2026-27",
+          "url": "https://www.iari.res.in/files/Latest-News/Result_Notification_National_Fellowship_Holders_22122026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Result Notification for Admission Against Vacant PG and Ph.D. Seats under Different Schemes for the Academic Session 2026–27",
+          "url": "https://www.iari.res.in/files/Latest-News/Result_Notification_vacant_seats_different_schemes_22122026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Guidelines and Application Proforma for the Dr. R. C. Gautam Young Agronomist Award 2026",
+          "url": "https://www.iari.res.in/files/Latest-News/Dr_R_C_Gautam_Young_Agronomist_Award_22122026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Guidelines governing the Hooker Award for agricultural research\r\nleading to increase in food production",
+          "url": "https://www.iari.res.in/files/Latest-News/Guideline_for_award_15122026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Young Professional-II (YP-II)",
+          "url": "https://www.iari.res.in/files/jobs/YPII_Genetics_jobs_23122026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Junior Research Fellow (JRF)",
+          "url": "https://www.iari.res.in/files/jobs/JRF_SST_Pulse_mission_16122026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Junior Research Fellow (JRF)",
+          "url": "https://www.iari.res.in/files/jobs/JRF_SST_DBT_16122026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Research Associate (RA), Senior Research Fellows (SRFs) and Young Professional-II (YP-II)",
+          "url": "https://www.iari.res.in/files/jobs/Advertiesement_SRF_Div_of_Genetics_21122026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Young Professional - II (YP-II) and Young Professional-I (YP-I)",
+          "url": "https://www.iari.res.in/files/jobs/Kumar_durgesh_18122026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Tender notice for supply of high speed refrigerated centrifuge",
+          "url": "https://www.iari.res.in/files/tenders/High_Speed_Refrigerated_Centrifuge_23122026High_Speed_Refrigerated_Centrifuge_23122026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Tender notice for various field job work service on contract basis",
+          "url": "https://www.iari.res.in/files/tenders/Advertisement_letter_tender_18122026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Tender notice for various field job work on contract basis",
+          "url": "https://www.iari.res.in/files/tenders/GeM_Bidding_Variou__field_job_work_18122026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Bid Opening Notice",
+          "url": "https://www.iari.res.in/files/tenders/Financial_Bid_opening_10122026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Tender notice for purchase of Ultrafiltration Unit with Accessories",
+          "url": "https://www.iari.res.in/files/tenders/ULTRAFILTRATION_UNIT_WITH_ACCESSORIES_10122026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Agripreneurship Development Program: Production and End-to-end Processing of Spirulina Biomass Towards Value-added Product Development and Exposure to Commercial Ventures 5 - 8 Jan. 2027",
+          "url": "https://www.iari.res.in/files/trainings/Agripreneurship_Development_Program_17122026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Recent Advances in Diagnosis, Taxonomy and Management of Plant-Parasitic Nematodes the dates are 16 February  9 March 2027",
+          "url": "https://www.iari.res.in/files/trainings/Winter_School_Nematology_17122026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Workshop on Artificial Intelligence for Writing Thesis and Research Papers",
+          "url": "https://www.iari.res.in/files/trainings/Hanova_AI_Workshop_15122026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Winter School on Harnessing Conventional and Molecular Breeding Approaches to Enhance Biotic and Abiotic Stress Resilience in Vegetable Crops 525 January, 2027",
+          "url": "https://www.iari.res.in/files/trainings/Winter_School_18112026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "IARI-NRM-Precision Agriculture Online Training on Emerging Technologies in Precision Agriculture: Sensors, Remote Sensing, Drones and Artificial Intelligence",
+          "url": "https://www.iari.res.in/files/trainings/IARI_NRM_Precision_Agriculture_Training_13112026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Auction of Old Gunny bags",
+          "url": "https://www.iari.res.in/files/auctions/Auction_Notice_Old_gunny_bags_15122026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Auction notice for the Fruits of Amla, Lemon and Kinnow Orchards",
+          "url": "https://www.iari.res.in/files/auctions/auctions_notice_18112026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Auction notice for Farm Produce",
+          "url": "https://www.iari.res.in/files/auctions/Auction_Notice_16102026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Auction notice for Grain Material",
+          "url": "https://www.iari.res.in/files/auctions/Auction_of_Grain_Material28092026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Auction Notice for Grain Materials",
+          "url": "https://www.iari.res.in/files/auctions/Grain_Materials_03082026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "List of MTS Employees",
+          "url": "https://www.iari.res.in/files/Latest-News/List_of_MTS_Employees_Revised_30052025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Honey testing parameters rates",
+          "url": "https://www.iari.res.in/files/Latest-News/Leaflet_regarding_honey_testing_charges_17052023.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Rates for Analysis service of the Instruments",
+          "url": "https://www.iari.res.in/files/Latest-News/Circular_Proceedings_of_Sub_committee_02082023.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "IARI Best Practices",
+          "url": "https://www.iari.res.in/files/Latest-News/best_practice_on_PUSA_DECOMPOSTING_22112022.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "IARI Telephone Directory 2026",
+          "url": "https://www.iari.res.in/files/Revised_ICAR-IARI_Directory_2026_08062026.pdf",
+          "resource_type": "candidate"
+        }
+      ],
+      "error": "",
+      "robots_status": "robots.txt checked",
+      "http_status": 200,
+      "page_text_excerpt": "ICAR-indian agricultural research institute भा.कृ.अ.प. - भारतीय कृषि अनुसंधान संस्थान | ICAR-Indian Agricultural Research Institute ICAR-IARI, New Delhi ☰ Overview About History Vision & Mission IARI Campuses Our Alumni Governance Director's Note Administration Faculty & Staff Divisions Leadership Resources Library Research Labs Currents Events and Announcements List of MoU Research Innovation Our Impact Pusa Varieties Facilities Technologies Developed Publications Schools Crop Improvement Plant Protection Basic Sciences NRM Social Science Horticultural Science Education The Graduate School Mission International Students PGS System Convocation Quality & Standards Programs Undergraduate Postgraduate PhD PG PhD 68th Academic Term Calander UG 68th Academic Term Calander Students Apply for Hostel Grievance Redressal Anti-Ragging ARC & ARC Circulars / Notices Placement Cell Campus Highlights Extension Events Krishi Vigyan Mela Farmers Window Outreach Industry Interface IARI in Media Mobile Apps Our Farmers Our Hero Mera Gaon Mera Gaurav IARI Webmail eHRMS2.0 e-Sparrow e-Office ICAR Samarth Contact Us Search Search IARI Search IARI Search Close Type a query and press Search. Results are limited to iari.res.in. | हिन्दी | | A | | A+ | A- | भा.कृ.अ.प. - भारतीय कृषि अनुसंधान संस्थान ICAR-Indian Agricultural Research Institute ✕ Home Overview ▾ History Vision & Mission IARI Campuses Achievements & Awards Our Alumni Director's Note Administration Faculty & Staff Divisions Leadership Library Research Labs Research ▾ Our Impact Pusa Varieties Facilities Technologies Developed Publications Crop Improvement Plant Protection Basic Sciences NRM Social Science Horticultural Science Academics ▾ Mission International Students PGS System Lectures Convocation Undergraduate Postgraduate PhD A"
+    },
+    {
+      "agency": "Department of Land Resources",
+      "name": "Wasteland / land resources",
+      "theme": "Land degradation, land resources and watershed programmes",
+      "url": "https://dolr.gov.in/",
+      "priority": "medium",
+      "checked_at": "2026-12-23T10:58:43.026712+00:00",
+      "status": "ok",
+      "page_title": "",
+      "description": "",
+      "h1": "",
+      "resource_count": 0,
+      "resources": [],
+      "error": "",
+      "robots_status": "robots.txt checked",
+      "http_status": 200,
+      "page_text_excerpt": ""
+    }
+  ]
+}
