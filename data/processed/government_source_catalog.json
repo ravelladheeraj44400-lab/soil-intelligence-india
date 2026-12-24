@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T10:58:48.544619+00:00",
+  "generated_at": "2026-12-24T17:27:49.511807+00:00",
   "collector": "Soil Intelligence India Government Source Collector 1.0",
   "scope": "Curated public government and research portal metadata; not exhaustive.",
   "sources": [
@@ -9,7 +9,7 @@
       "theme": "Soil grids, pH, organic carbon, available nutrients, erosion, salinity",
       "url": "https://www.bhoomigeoportal-nbsslup.in/",
       "priority": "critical",
-      "checked_at": "2026-12-23T10:56:49.709877+00:00",
+      "checked_at": "2026-12-24T17:25:45.967560+00:00",
       "status": "skipped_robots",
       "page_title": "",
       "description": "",
@@ -25,7 +25,7 @@
       "theme": "Soil geospatial services and national soil information system",
       "url": "https://bhoomigeoportal-nbsslup.in/BHOOMI_Geoportal/Menu/about_bhoomi_services.html",
       "priority": "critical",
-      "checked_at": "2026-12-23T10:56:52.578877+00:00",
+      "checked_at": "2026-12-24T17:25:56.979794+00:00",
       "status": "skipped_robots",
       "page_title": "",
       "description": "",
@@ -41,7 +41,7 @@
       "theme": "National and regional digital soil mapping",
       "url": "https://bhoomigeoportal-nbsslup.in/IndianNationalSoilGrid/",
       "priority": "critical",
-      "checked_at": "2026-12-23T10:56:55.246220+00:00",
+      "checked_at": "2026-12-24T17:26:07.790144+00:00",
       "status": "skipped_robots",
       "page_title": "",
       "description": "",
@@ -57,33 +57,15 @@
       "theme": "Agricultural research, institutes, publications",
       "url": "https://icar.org.in/",
       "priority": "high",
-      "checked_at": "2026-12-23T10:56:57.867870+00:00",
-      "status": "ok",
-      "page_title": "Home | Indian Council of Agricultural Research Krishi Bhavan",
-      "description": "Indian Council of Agricultural Research Krishi Bhavan",
+      "checked_at": "2026-12-24T17:26:18.974981+00:00",
+      "status": "skipped_robots",
+      "page_title": "",
+      "description": "",
       "h1": "",
-      "resource_count": 3,
-      "resources": [
-        {
-          "label": "Guidelines for follow-up action on performance assessment of incumbents holding Research Management Positions (RMPs) in Pay Level-14 in ICAR",
-          "url": "https://icar.org.in/sites/default/files/Circulars/Guidelines_1.pdf",
-          "resource_type": "candidate"
-        },
-        {
-          "label": "",
-          "url": "https://icar.org.in/sites/default/files/2026-11/Annual_Account_2024-25_ENG.pdf",
-          "resource_type": "candidate"
-        },
-        {
-          "label": "",
-          "url": "https://icar.org.in/sites/default/files/2026-11/ICAR%20Annual%20Report%202025-26%20English.pdf",
-          "resource_type": "candidate"
-        }
-      ],
+      "resource_count": 0,
+      "resources": [],
       "error": "",
-      "robots_status": "robots.txt checked",
-      "http_status": 200,
-      "page_text_excerpt": "Home | Indian Council of Agricultural Research Krishi Bhavan Skip to main content Indian Council of Agricultural Research कृषि अनुसंधान एवं शिक्षा विभाग कृषि एवं किसान कल्याण मंत्रालय Skip to Main Content Accessibility - A A + A Language English हिंदी Home About Us Our Team Our Organization Offerings Awards Tenders Vacancies Notification Documents Circulars Annual Reports Publications ICAR e-Book Online Submission Open access journal of ICAR Books Official Language Magazines Hindi Magazines Kheti Phal Phool Reports Newsletter ICAR News ICAR Reporter Indian Horticulture Annual Accounts Divisions Crop Science Horticultural Science Natural Resource Management (NRM) Animal Science Fisheries Science Agricultural Education Agricultural Extension Agricultural Engineering Division Knowledge Management IP&TM and PME National Agricultural Science Fund (NASF) International Relations Administration Connect Contact Circulars/RTI She-Box Employee Corner Women Helpline Official Languages Parliament Questions Search ❮ Pause ❯ Research Technologies Discover innovations Farmers Corner Explore Farmers Corner Student Corner Courses Resources Gender Platform Agri-Food System Agri-Business Startups Discover innovations ICAR Global Network Partnership News Flash Guidelines for follow-up action on performance assessment of incumbents holding Research Management Positions (RMPs) in Pay Level-14 in ICAR Proceedings and Recommendations: Global Conference on Women in Agri-Food Systems (GCWAS-2026) ICAR मुख्यालय, नई दिल्ली में हिंदी अनुवादक के 03 पदों के लिए विज्ञापन “ विकसित भारत का निर्माण खेती को विकसित किए बिना, खेती को और SMART बनाए बिना, किसान को सशक्त किए बिना संभव ही नहीं है। Shri Narendra Modi, Hon'ble Prime Minister Bharat Agriculture Conference 12-11-2026 Shri Shivraj Singh Chouhan Union"
+      "robots_status": "robots.txt unavailable (403); skipped conservatively"
     },
     {
       "agency": "Ministry of Agriculture & Farmers Welfare",
@@ -91,7 +73,7 @@
       "theme": "Soil health cards, soil testing and recommendations",
       "url": "https://soilhealth.dac.gov.in/",
       "priority": "critical",
-      "checked_at": "2026-12-23T10:57:01.087445+00:00",
+      "checked_at": "2026-12-24T17:26:24.393268+00:00",
       "status": "ok",
       "page_title": "Soil Health",
       "description": "",
@@ -109,7 +91,7 @@
       "theme": "Soil Health Card, erosion, salt affected and waterlogging",
       "url": "https://www.nrsc.gov.in/nrscnew/Apps_Soils_Apps.php",
       "priority": "critical",
-      "checked_at": "2026-12-23T10:57:04.205489+00:00",
+      "checked_at": "2026-12-24T17:26:27.184751+00:00",
       "status": "ok",
       "page_title": "National Remote Sensing Centre",
       "description": "National Remote Sensing Centre - Indian Space Research Organisation, Department of Space, Government of India",
@@ -138,7 +120,7 @@
       "theme": "Soil depth, texture and soil carbon products",
       "url": "https://bhuvan-app3.nrsc.gov.in/data/download/index.php?c=p&g=TS&p=isd&s=NICES",
       "priority": "critical",
-      "checked_at": "2026-12-23T10:57:08.534744+00:00",
+      "checked_at": "2026-12-24T17:26:30.790697+00:00",
       "status": "ok",
       "page_title": "ISRO's Geoportal | Gateway to Indian Earth Observation | Applications | Bhuvan | NRSC Open EO Data Archive | NOEDA | Ortho | DEM | Elevation | AWiFS | LISSIII | HySI | TCHP | OHC | Free GIS Data | Download",
       "description": "",
@@ -167,7 +149,7 @@
       "theme": "Land use, land degradation and natural resources",
       "url": "https://bhuvan.nrsc.gov.in/",
       "priority": "high",
-      "checked_at": "2026-12-23T10:57:13.607803+00:00",
+      "checked_at": "2026-12-24T17:26:34.518634+00:00",
       "status": "ok",
       "page_title": "Bhuvan-Indian Geoportal of ISRO",
       "description": "Standard, Thematic, Data Hub, Governance and Disaster",
@@ -191,7 +173,7 @@
       "theme": "National soil thematic dataset and WMS metadata",
       "url": "https://www.geoportal.natmo.gov.in/dataset/india-soils",
       "priority": "critical",
-      "checked_at": "2026-12-23T10:57:19.574479+00:00",
+      "checked_at": "2026-12-24T17:26:39.293540+00:00",
       "status": "skipped_robots",
       "page_title": "",
       "description": "",
@@ -207,7 +189,7 @@
       "theme": "Soil type thematic reference",
       "url": "https://geoportal.natmo.gov.in/dataset/soil-types",
       "priority": "high",
-      "checked_at": "2026-12-23T10:57:24.477562+00:00",
+      "checked_at": "2026-12-24T17:26:41.931806+00:00",
       "status": "skipped_robots",
       "page_title": "",
       "description": "",
@@ -223,7 +205,7 @@
       "theme": "Soil cover thematic atlas",
       "url": "https://geoportal.natmo.gov.in/dataset/soil-cover",
       "priority": "high",
-      "checked_at": "2026-12-23T10:57:28.841558+00:00",
+      "checked_at": "2026-12-24T17:26:44.639097+00:00",
       "status": "skipped_robots",
       "page_title": "",
       "description": "",
@@ -239,7 +221,7 @@
       "theme": "Soil texture reference layer",
       "url": "https://www.geoportal.natmo.gov.in/dataset/soil-texture-2",
       "priority": "high",
-      "checked_at": "2026-12-23T10:57:31.866491+00:00",
+      "checked_at": "2026-12-24T17:26:47.214139+00:00",
       "status": "skipped_robots",
       "page_title": "",
       "description": "",
@@ -255,7 +237,7 @@
       "theme": "National geospatial data discovery and standards",
       "url": "https://www.nsdi.gov.in/",
       "priority": "high",
-      "checked_at": "2026-12-23T10:57:34.920683+00:00",
+      "checked_at": "2026-12-24T17:26:49.915465+00:00",
       "status": "skipped_robots",
       "page_title": "",
       "description": "",
@@ -271,7 +253,7 @@
       "theme": "Government GIS service directory and base geography",
       "url": "https://mapservice.gov.in/gismapserviceMVC",
       "priority": "high",
-      "checked_at": "2026-12-23T10:57:39.275042+00:00",
+      "checked_at": "2026-12-24T17:26:52.686843+00:00",
       "status": "skipped_robots",
       "page_title": "",
       "description": "",
@@ -287,7 +269,7 @@
       "theme": "Topographic and geospatial reference data",
       "url": "https://onlinemaps.surveyofindia.gov.in/AboutPortal.aspx",
       "priority": "high",
-      "checked_at": "2026-12-23T10:57:43.052234+00:00",
+      "checked_at": "2026-12-24T17:26:55.634159+00:00",
       "status": "skipped_robots",
       "page_title": "",
       "description": "",
@@ -303,7 +285,7 @@
       "theme": "Open datasets and API catalogue",
       "url": "https://www.data.gov.in/",
       "priority": "critical",
-      "checked_at": "2026-12-23T10:57:48.554851+00:00",
+      "checked_at": "2026-12-24T17:26:58.672971+00:00",
       "status": "skipped_robots",
       "page_title": "",
       "description": "",
@@ -319,7 +301,7 @@
       "theme": "State agriculture programmes and soil-related information",
       "url": "https://apagri.ap.gov.in/",
       "priority": "high",
-      "checked_at": "2026-12-23T10:57:53.274632+00:00",
+      "checked_at": "2026-12-24T17:27:01.413072+00:00",
       "status": "skipped_robots",
       "page_title": "",
       "description": "",
@@ -335,7 +317,7 @@
       "theme": "Government departments, policies and public resources",
       "url": "https://www.ap.gov.in/",
       "priority": "medium",
-      "checked_at": "2026-12-23T10:57:55.396320+00:00",
+      "checked_at": "2026-12-24T17:27:03.583886+00:00",
       "status": "ok",
       "page_title": "AP State Portal",
       "description": "",
@@ -353,12 +335,12 @@
       "theme": "Soil science research, extension publications and recommendations",
       "url": "https://angrau.ac.in/",
       "priority": "high",
-      "checked_at": "2026-12-23T10:58:25.707023+00:00",
+      "checked_at": "2026-12-24T17:27:32.826914+00:00",
       "status": "ok",
       "page_title": "ANGRAU",
       "description": "",
       "h1": "",
-      "resource_count": 21,
+      "resource_count": 22,
       "resources": [
         {
           "label": "Click Here",
@@ -421,11 +403,6 @@
           "resource_type": "candidate"
         },
         {
-          "label": "Click Here",
-          "url": "https://angrau.ac.in/UPLOADS/CareersPDFs/ITCell_PP.pdf",
-          "resource_type": "candidate"
-        },
-        {
           "label": "National Anti Ragging Helpline - Click Here",
           "url": "https://angrau.ac.in/downloads/StudentAffairs/National Anti Ragging Help line.pdf",
           "resource_type": "candidate"
@@ -462,6 +439,16 @@
         },
         {
           "label": "Click Here",
+          "url": "https://angrau.ac.in/UPLOADS/TendersPDFs/Ten_EO_ANGRAU.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Click Here",
+          "url": "https://angrau.ac.in/UPLOADS/TendersPDFs/PHTC_BPT.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Click Here",
           "url": "https://angrau.ac.in/UPLOADS/TendersPDFs/PHTC_Baptla.pdf",
           "resource_type": "candidate"
         }
@@ -469,7 +456,7 @@
       "error": "",
       "robots_status": "robots.txt not found (404)",
       "http_status": 200,
-      "page_text_excerpt": "ANGRAU Previous Next EVENTS/FLASH NEWS CAREERS Click here Availability of NIR facility for oil content estimation in sesame and groundnut and Free Fatty Acid (FFA) analysis in groundnut Click Here ANGRAU POSHAN INCUBATOR: INVITING APPLICATIONS FOR 10TH COHORT AGRI START-UPS AGRIBUSINESS INCUBATION PROGRAMME (SAIP-SEED STAGE FUNDING)- FROM ANDHRA PRADESH STATE.APPLICATION OPENING DATE:11-12-2026. CLOSING DATE: 03-01-2027 Click Here Fresh applications invited for 59th Annual Convocation - Acharya N.G.Ranga Young Scientist Award for the year 2025. Click Here Young Scientist Award Application & Guidelines Click Here Notification for ANGRAU Teachers under the Career Advancement Scheme (CAS) Regulations, 2019 – Calling of Applications for 12th Batch. Last date for submission of application to Associate Deans / Associate Director of Research :06-01-2027. Click Here CAS application of Librarians and Score Card Click Here CAS Score Card of Librarians Click Here CAS application of Physical Directors and Score Card Click Here CAS Score Card of Physical Directors Click Here ANGRAU CAS REGULATIONS – 2019 and Application Click Here ANGRAU Robotic E-Tractor: Technology Transfer Brochure Click Here Viksit Bharat Click Here Applications are now invited under the following category: AGRI INVO – Funding up to ?25 Lakhs for seed stage funding for Agri startups- from prototype to market fit product- https://forms.gle/qmdirLRxAzonA4Vs6 The last date for applications is 3rd-January 2027. Only applicants from ANDHRA PRADESH state are eligible to apply. Further details are updated on www.angraurabitpt.org Click Here Walk-in interview for the positions of Research Associate and Young Professional (II & I) in the Department of IT Cell at ANGRAU, Lam, Guntur, which was scheduled to be held on 18.1"
+      "page_text_excerpt": "ANGRAU Previous Next EVENTS/FLASH NEWS CAREERS Click here Availability of NIR facility for oil content estimation in sesame and groundnut and Free Fatty Acid (FFA) analysis in groundnut Click Here ANGRAU POSHAN INCUBATOR: INVITING APPLICATIONS FOR 10TH COHORT AGRI START-UPS AGRIBUSINESS INCUBATION PROGRAMME (SAIP-SEED STAGE FUNDING)- FROM ANDHRA PRADESH STATE.APPLICATION OPENING DATE:11-12-2026. CLOSING DATE: 03-01-2027 Click Here Fresh applications invited for 59th Annual Convocation - Acharya N.G.Ranga Young Scientist Award for the year 2025. Click Here Young Scientist Award Application & Guidelines Click Here Notification for ANGRAU Teachers under the Career Advancement Scheme (CAS) Regulations, 2019 – Calling of Applications for 12th Batch. Last date for submission of application to Associate Deans / Associate Director of Research :06-01-2027. Click Here CAS application of Librarians and Score Card Click Here CAS Score Card of Librarians Click Here CAS application of Physical Directors and Score Card Click Here CAS Score Card of Physical Directors Click Here ANGRAU CAS REGULATIONS – 2019 and Application Click Here ANGRAU Robotic E-Tractor: Technology Transfer Brochure Click Here Viksit Bharat Click Here Applications are now invited under the following category: AGRI INVO – Funding up to ?25 Lakhs for seed stage funding for Agri startups- from prototype to market fit product- https://forms.gle/qmdirLRxAzonA4Vs6 The last date for applications is 3rd-January 2027. Only applicants from ANDHRA PRADESH state are eligible to apply. Further details are updated on www.angraurabitpt.org Click Here Registration is now open for the certificate courses in Organic Farming(2), and Vermicompost Production & Organic Formulations. The registration deadline has been extended to Decemb"
     },
     {
       "agency": "ICAR–CRIDA",
@@ -477,7 +464,7 @@
       "theme": "Dryland soil, watershed and climate-resilient agriculture research",
       "url": "https://www.icar-crida.res.in/",
       "priority": "high",
-      "checked_at": "2026-12-23T10:58:30.018785+00:00",
+      "checked_at": "2026-12-24T17:27:36.214572+00:00",
       "status": "ok",
       "page_title": "ICAR-CRIDA-Home Page",
       "description": "",
@@ -1246,7 +1233,7 @@
       "theme": "Soil health, fertility, carbon and soil biology research",
       "url": "https://iiss.icar.gov.in/",
       "priority": "high",
-      "checked_at": "2026-12-23T10:58:33.546646+00:00",
+      "checked_at": "2026-12-24T17:27:39.277216+00:00",
       "status": "skipped_robots",
       "page_title": "",
       "description": "",
@@ -1262,12 +1249,12 @@
       "theme": "Soil science research and publications",
       "url": "https://www.iari.res.in/",
       "priority": "medium",
-      "checked_at": "2026-12-23T10:58:35.655730+00:00",
+      "checked_at": "2026-12-24T17:27:41.472300+00:00",
       "status": "ok",
       "page_title": "ICAR-indian agricultural research institute",
       "description": "",
       "h1": "",
-      "resource_count": 39,
+      "resource_count": 41,
       "resources": [
         {
           "label": "Undergraduate",
@@ -1302,6 +1289,16 @@
         {
           "label": "Academic Calendar",
           "url": "https://www.iari.res.in/files/PG-School/67th_Academic_Term_Calander_07022025.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "ICAR-IARI Concludes Eight-Day Virtual Training Programme on Emerging Technologies in Precision Agriculture",
+          "url": "https://www.iari.res.in/files/Latest-News/Virtual_Training_Programme_Emerging_Technologies_24122026.pdf",
+          "resource_type": "candidate"
+        },
+        {
+          "label": "Exposure Visit-cum-Training Programme for Women Farmers Organised at ICAR-IARI, New Delhi",
+          "url": "https://www.iari.res.in/files/Latest-News/Women_Farmers_organised_24122026.pdf",
           "resource_type": "candidate"
         },
         {
@@ -1365,8 +1362,13 @@
           "resource_type": "candidate"
         },
         {
+          "label": "Tender notice for purchase of High Performance Liquid Chromatography (HPLC)",
+          "url": "https://www.iari.res.in/files/tenders/HPLC_Tender_24122026.pdf",
+          "resource_type": "candidate"
+        },
+        {
           "label": "Tender notice for supply of high speed refrigerated centrifuge",
-          "url": "https://www.iari.res.in/files/tenders/High_Speed_Refrigerated_Centrifuge_23122026High_Speed_Refrigerated_Centrifuge_23122026.pdf",
+          "url": "https://www.iari.res.in/files/tenders/High_Speed_Refrigerated_Centrifuge_23122026.pdf",
           "resource_type": "candidate"
         },
         {
@@ -1382,11 +1384,6 @@
         {
           "label": "Bid Opening Notice",
           "url": "https://www.iari.res.in/files/tenders/Financial_Bid_opening_10122026.pdf",
-          "resource_type": "candidate"
-        },
-        {
-          "label": "Tender notice for purchase of Ultrafiltration Unit with Accessories",
-          "url": "https://www.iari.res.in/files/tenders/ULTRAFILTRATION_UNIT_WITH_ACCESSORIES_10122026.pdf",
           "resource_type": "candidate"
         },
         {
@@ -1476,7 +1473,7 @@
       "theme": "Land degradation, land resources and watershed programmes",
       "url": "https://dolr.gov.in/",
       "priority": "medium",
-      "checked_at": "2026-12-23T10:58:43.026712+00:00",
+      "checked_at": "2026-12-24T17:27:45.602297+00:00",
       "status": "ok",
       "page_title": "",
       "description": "",

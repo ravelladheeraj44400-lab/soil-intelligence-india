@@ -1,0 +1,3 @@
+location_id,state_name,district_name,village_name,land_use,nutrient_name,nutrient_level,value,unit,observation_year,test_method,sampling_depth_cm,source_name,source_url
+forest-site-001,Example state,Example district,Example village,Forest,Nitrogen,High,,kg/ha,2025,Enter method,0-15,Enter source,https://example.gov.in/dataset
+agri-site-001,Example state,Example district,Example village,Agricultural,Nitrogen,Low,,kg/ha,2025,Enter method,0-15,Enter source,https://example.gov.in/dataset

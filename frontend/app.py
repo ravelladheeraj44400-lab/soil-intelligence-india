@@ -426,6 +426,69 @@ def load_telangana_atlas_features(db_path, district, mandal, village, soil_type,
 
 
 # ============================================================
+# INTERACTIVE VILLAGE STATUS JOIN + LAND-USE ANALYTICS
+# ============================================================
+
+@st.cache_data(show_spinner="Joining selected nutrient classifications to atlas villages...")
+def load_village_status_join(db_path, district_name, nutrient_name):
+    """Aggregate imported classifications by village for map display.
+
+    These are source classifications (currently flagged unverified), not
+    laboratory-confirmed measurements or land-area-weighted estimates.
+    """
+    if not Path(db_path).exists() or not nutrient_name:
+        return {}
+    try:
+        with sqlite3.connect(db_path) as conn:
+            rows = conn.execute(
+                """SELECT LOWER(TRIM(COALESCE(village_name,''))) AS village_key,
+                          nutrient_level, COUNT(*) AS record_count
+                   FROM soil_nutrient_classification
+                   WHERE LOWER(TRIM(COALESCE(state_name,''))) = 'telangana'
+                     AND LOWER(TRIM(COALESCE(district_name,''))) = LOWER(?)
+                     AND LOWER(TRIM(COALESCE(nutrient_name,''))) = LOWER(?)
+                   GROUP BY village_key, nutrient_level""",
+                (district_name, nutrient_name)
+            ).fetchall()
+        grouped = {}
+        for village_key, level, count in rows:
+            if not village_key:
+                continue
+            item = grouped.setdefault(village_key, {"levels": {}, "records": 0})
+            item["levels"][str(level or "Not specified")] = int(count)
+            item["records"] += int(count)
+        for item in grouped.values():
+            item["status"] = max(item["levels"], key=item["levels"].get)
+        return grouped
+    except Exception:
+        return {}
+
+
+def _normalise_land_use(value):
+    value = str(value or "").strip().lower()
+    aliases = {
+        "forest land": "Forest", "forest": "Forest", "forests": "Forest",
+        "agriculture": "Agricultural", "agricultural land": "Agricultural",
+        "cropland": "Agricultural", "crop land": "Agricultural", "cultivated": "Agricultural",
+        "fallow": "Fallow", "fallow land": "Fallow", "grassland": "Grassland",
+        "plantation": "Plantation", "scrub": "Scrub", "other": "Other"
+    }
+    return aliases.get(value, str(value).strip().title())
+
+
+LAND_USE_TEMPLATE = pd.DataFrame([
+    {"location_id":"sample-forest-001", "state_name":"Example state", "district_name":"Example district",
+     "village_name":"Example village", "land_use":"Forest", "nutrient_name":"Nitrogen",
+     "nutrient_level":"High", "value":None, "unit":"kg/ha", "observation_year":"2025",
+     "source_name":"Enter source", "source_url":"https://example.gov.in/dataset"},
+    {"location_id":"sample-agri-001", "state_name":"Example state", "district_name":"Example district",
+     "village_name":"Example village", "land_use":"Agricultural", "nutrient_name":"Nitrogen",
+     "nutrient_level":"Low", "value":None, "unit":"kg/ha", "observation_year":"2025",
+     "source_name":"Enter source", "source_url":"https://example.gov.in/dataset"}
+])
+
+
+# ============================================================
 # DESIGN
 # ============================================================
 
@@ -738,6 +801,8 @@ page = st.sidebar.radio(
         "District Explorer",
         "Classification Deep Dive",
         "Soil Health Map",
+        "Land-use Comparison",
+        "Soil Solutions Assistant",
         "Map Library",
         "Government Source Intelligence",
         "Village-level Detail",
@@ -819,7 +884,8 @@ if page == "National Dashboard":
         level_totals = national.groupby("nutrient_level", as_index=False)[count_col].sum().sort_values(count_col, ascending=False)
         left, right = st.columns([1.15, 1])
         with left:
-            st.markdown("**Classification records by nutrient**")
+            st.markdown("**Overall analysis — imported classification records by nutrient**")
+            st.caption("Each bar is the number of source classification records in the national aggregate, grouped by nutrient. It is not a count of unique farms or laboratory samples.")
             nutrient_chart = alt.Chart(nutrient_totals).mark_bar(cornerRadiusEnd=5).encode(
                 x=alt.X(f"{count_col}:Q", title="Classification records"),
                 y=alt.Y("nutrient_name:N", sort="-x", title=None),
@@ -836,8 +902,10 @@ if page == "National Dashboard":
     state_count_col = _count_column(states)
     if not states.empty and "state_name" in states.columns and state_count_col:
         state_totals = states.groupby("state_name", as_index=False)[state_count_col].sum().sort_values(state_count_col, ascending=False).head(15)
+        st.markdown("**Overall analysis — classification-record coverage by state / UT**")
+        st.caption("This chart compares the number of imported records represented in each state aggregate. It does not rank soil quality or deficiency.")
         st.bar_chart(state_totals.set_index("state_name")[[state_count_col]], horizontal=True)
-        st.caption("Top 15 states / UTs by number of imported classification records. This is data coverage, not a soil-health ranking.")
+        st.caption("Top 15 states / UTs by imported classification-record volume; coverage only, not a soil-health ranking.")
     else:
         st.info("State-level aggregate data are not available.")
 
@@ -956,11 +1024,51 @@ elif page == "Soil Health Map":
                 key="atlas_soil_type_v1"
             )
 
+        map_nutrient_options = ["No nutrient overlay"] + (classification_meta.get("nutrients", []) if classification_meta.get("available") else [])
+        map_nutrient = st.selectbox(
+            "Colour polygons by nutrient classification",
+            map_nutrient_options,
+            help="When available, this joins village-name classifications to the Khammam atlas polygons. The joined labels are source classifications, not verified lab results.",
+            key="atlas_nutrient_overlay_v2"
+        )
         atlas_features, atlas_total = load_telangana_atlas_features(
             str(TELANGANA_ATLAS_DB), atlas_district, atlas_mandal,
             atlas_village, atlas_soil_type, limit=2500
         )
+        village_status = {}
+        if map_nutrient != "No nutrient overlay" and atlas_district not in ("All", ""):
+            village_status = load_village_status_join(
+                str(SOIL_MEASUREMENTS_DB), atlas_district, map_nutrient
+            )
+        status_palette = {
+            "sufficient": [83, 174, 145, 190], "high": [83, 174, 145, 190],
+            "deficient": [220, 112, 112, 205], "low": [220, 112, 112, 205],
+            "medium": [226, 185, 108, 195], "neutral": [126, 164, 211, 190],
+            "acidic": [183, 160, 217, 190], "alkaline": [217, 141, 131, 190],
+            "not available": [105, 119, 137, 100]
+        }
+        for feature in atlas_features:
+            props = feature.get("properties", {})
+            key = str(props.get("Village", "")).strip().lower()
+            joined = village_status.get(key)
+            if joined:
+                props["Nutrient"] = map_nutrient
+                props["Classification"] = joined["status"]
+                props["Classification records"] = joined["records"]
+                props["Classification breakdown"] = " | ".join(
+                    f"{k}: {v:,}" for k, v in joined["levels"].items()
+                )
+                props["fill_color"] = status_palette.get(joined["status"].strip().lower(), [126, 164, 211, 175])
+            else:
+                props["Nutrient"] = map_nutrient if map_nutrient != "No nutrient overlay" else "Not selected"
+                props["Classification"] = "No matching village record"
+                props["Classification records"] = 0
+                props["Classification breakdown"] = "No joined record"
+                props["fill_color"] = status_palette["not available"]
         st.write(f"Matching features: **{atlas_total:,}**")
+        if map_nutrient != "No nutrient overlay":
+            matched = sum(1 for f in atlas_features if f["properties"].get("Classification records", 0) > 0)
+            st.caption(f"{matched:,} of {len(atlas_features):,} displayed atlas features matched a village-name classification for {map_nutrient}. Match is by normalized village name within the selected district; check the record table before drawing conclusions.")
         if atlas_total > 2500:
             st.caption("Map displays the first 2,500 matching polygons for performance. Narrow filters to inspect a smaller area.")
 
@@ -971,8 +1079,8 @@ elif page == "Soil Health Map":
                 layer = pdk.Layer(
                     "GeoJsonLayer", data=geojson, opacity=0.72,
                     stroked=True, filled=True, extruded=False,
-                    get_fill_color=[75, 145, 92, 150],
-                    get_line_color=[27, 77, 48, 220],
+                    get_fill_color="properties.fill_color",
+                    get_line_color=[52, 67, 86, 220],
                     get_line_width=1, line_width_min_pixels=1,
                     pickable=True, auto_highlight=True
                 )
@@ -985,19 +1093,42 @@ elif page == "Soil Health Map":
                         "html": (
                             "<b>{Village}</b><br/>Mandal: {Mandal}<br/>"
                             "District: {District}<br/>Soil type: {Soil_Type}<br/>"
-                            "Soil description: {Soil_Descr}<br/>"
-                            "Land capability: {Land_capab}<br/>Rock type: {ROCK_TYPE}"
+                            "Land capability: {Land_capab}<br/>"
+                            "Selected nutrient: {Nutrient}<br/>"
+                            "Classification: {Classification}<br/>"
+                            "Imported classification records: {Classification records}<br/>"
+                            "Breakdown: {Classification breakdown}"
                         ),
                         "style": {"backgroundColor": "#173f2b", "color": "white"}
                     },
                     map_style=None
                 )
-                st.pydeck_chart(deck, width="stretch")
+                map_event = st.pydeck_chart(
+                    deck, width="stretch", on_select="rerun",
+                    selection_mode="single-object"
+                )
+                try:
+                    selected_objects = map_event.selection.get("objects", {})
+                    for layer_name, selected_rows in selected_objects.items():
+                        if selected_rows:
+                            selected_props = selected_rows[0].get("properties", selected_rows[0])
+                            st.markdown("#### Selected map feature")
+                            st.json({k: selected_props.get(k) for k in (
+                                "Village", "Mandal", "District", "Soil_Type", "Soil_Descr",
+                                "Land_capab", "Nutrient", "Classification",
+                                "Classification records", "Classification breakdown"
+                            ) if k in selected_props})
+                except Exception:
+                    pass
             except ImportError:
                 st.warning("PyDeck is required for polygon rendering. Install with: py -m pip install pydeck")
             except Exception as exc:
                 st.error(f"Polygon map could not be rendered: {exc}")
 
+            if map_nutrient != "No nutrient overlay":
+                st.markdown("**Map legend — selected nutrient classification**")
+                st.markdown("<span style='color:#53AE91'>● Sufficient / High</span> &nbsp;&nbsp; <span style='color:#DC7070'>● Deficient / Low</span> &nbsp;&nbsp; <span style='color:#E2B96C'>● Medium</span> &nbsp;&nbsp; <span style='color:#697789'>● No matching record", unsafe_allow_html=True)
+            st.caption("Pan and zoom the map, hover for a feature summary, or select a polygon to inspect its attributes. Nutrient labels are joined by village name and remain source-classification evidence, not verified lab measurements.")
             table_rows = [{
                 "FID": f["properties"]["FID"],
                 "District": f["properties"]["District"],
@@ -1007,7 +1138,11 @@ elif page == "Soil Health Map":
                 "Soil_Descr": f["properties"]["Soil_Descr"],
                 "Land_capab": f["properties"]["Land_capab"],
                 "ROCK_TYPE": f["properties"]["ROCK_TYPE"],
-                "Area": f["properties"]["Area"]
+                "Area": f["properties"]["Area"],
+                "Nutrient": f["properties"].get("Nutrient", "Not selected"),
+                "Classification": f["properties"].get("Classification", "Not joined"),
+                "Classification records": f["properties"].get("Classification records", 0),
+                "Classification breakdown": f["properties"].get("Classification breakdown", "")
             } for f in atlas_features]
             atlas_df = pd.DataFrame(table_rows)
             st.markdown("#### Polygon records")
@@ -1787,6 +1922,188 @@ elif page == "Government Source Intelligence":
 # ============================================================
 # SOIL CARBON EXPLORER
 # ============================================================
+
+elif page == "Land-use Comparison":
+    page_heading(
+        "Forest & Agricultural Soil Comparison",
+        "Compare nutrient patterns across land-use classes using matched, source-traceable observations. Upload a land-use-tagged dataset to enable a defensible comparison."
+    )
+    st.info("The existing national classification table does not contain a verified forest-versus-agricultural land-use field. This workspace will not infer land use from village names or assume that forest soil is richer. Upload observations with explicit land-use labels and source provenance.")
+    st.markdown("### 1 · Download the data template")
+    st.download_button(
+        "Download land-use comparison CSV template",
+        LAND_USE_TEMPLATE.to_csv(index=False).encode("utf-8-sig"),
+        file_name="soil_land_use_comparison_template.csv", mime="text/csv",
+        key="land_use_template_download"
+    )
+    st.markdown("### 2 · Upload your dataset")
+    st.caption("Required columns: land_use, nutrient_name, nutrient_level. Strongly recommended: location_id, state_name, district_name, village_name, observation_year, source_name and source_url. Numeric value and unit are required for comparing actual concentrations; categories alone support classification-record comparisons only.")
+    upload = st.file_uploader("Upload CSV with forest / agricultural / other land observations", type=["csv"], key="land_use_compare_upload")
+    if upload is not None:
+        try:
+            land = pd.read_csv(upload, low_memory=False)
+            required = {"land_use", "nutrient_name", "nutrient_level"}
+            missing = sorted(required - set(land.columns))
+            if missing:
+                st.error("Missing required columns: " + ", ".join(missing))
+            else:
+                land = land.copy()
+                land["land_use_clean"] = land["land_use"].map(_normalise_land_use)
+                land["nutrient_name"] = land["nutrient_name"].astype(str).str.strip()
+                land["nutrient_level"] = land["nutrient_level"].astype(str).str.strip()
+                if "source_url" not in land.columns:
+                    land["source_url"] = ""
+                if "observation_year" not in land.columns:
+                    land["observation_year"] = ""
+                if "value" in land.columns:
+                    land["value_numeric"] = pd.to_numeric(land["value"], errors="coerce")
+                else:
+                    land["value_numeric"] = pd.NA
+                p1, p2, p3 = st.columns(3)
+                p1.metric("Uploaded rows", f"{len(land):,}")
+                p2.metric("Land-use classes", f"{land['land_use_clean'].nunique():,}")
+                p3.metric("Nutrients", f"{land['nutrient_name'].nunique():,}")
+                nutrients = sorted(land["nutrient_name"].dropna().unique().tolist())
+                chosen_nutrient = st.selectbox("Nutrient to compare", nutrients, key="land_use_nutrient_choice")
+                chosen = land[land["nutrient_name"] == chosen_nutrient].copy()
+                classes = sorted(chosen["land_use_clean"].dropna().unique().tolist())
+                if len(classes) < 2:
+                    st.warning("At least two land-use classes are required for comparison.")
+                else:
+                    summary = chosen.groupby(["land_use_clean", "nutrient_level"], dropna=False).size().reset_index(name="classification_records")
+                    st.markdown(f"### Classification distribution — {chosen_nutrient}")
+                    st.caption("This chart compares uploaded classification-record counts by land-use class. It is not a nutrient concentration comparison and is not area-weighted.")
+                    chart = alt.Chart(summary).mark_bar(cornerRadiusEnd=4).encode(
+                        x=alt.X("land_use_clean:N", title="Land-use class"),
+                        y=alt.Y("classification_records:Q", title="Uploaded classification records"),
+                        color=alt.Color("nutrient_level:N", title="Source classification", scale=alt.Scale(range=["#D98D83", "#E6B96C", "#83BFC0", "#86AEE0", "#B7A0D9"])),
+                        xOffset="nutrient_level:N",
+                        tooltip=["land_use_clean", "nutrient_level", alt.Tooltip("classification_records:Q", format=",")]
+                    ).properties(height=390)
+                    st.altair_chart(chart, use_container_width=True)
+                    st.markdown("### Share of records within each land-use class")
+                    pct = summary.copy()
+                    pct["class_total"] = pct.groupby("land_use_clean")["classification_records"].transform("sum")
+                    pct["share_pct"] = pct["classification_records"] / pct["class_total"] * 100
+                    pct_chart = alt.Chart(pct).mark_bar().encode(
+                        x=alt.X("land_use_clean:N", title="Land-use class"),
+                        y=alt.Y("share_pct:Q", stack="normalize", axis=alt.Axis(format="%"), title="Share within class"),
+                        color=alt.Color("nutrient_level:N", title="Source classification", scale=alt.Scale(range=["#D98D83", "#E6B96C", "#83BFC0", "#86AEE0", "#B7A0D9"])),
+                        tooltip=["land_use_clean", "nutrient_level", alt.Tooltip("share_pct:Q", format=".1f")]
+                    ).properties(height=340)
+                    st.altair_chart(pct_chart, use_container_width=True)
+                    if chosen["value_numeric"].notna().any():
+                        units = chosen["unit"].dropna().astype(str).unique().tolist() if "unit" in chosen.columns else []
+                        if len(units) > 1:
+                            st.warning("Multiple measurement units found. Filter/convert to one unit before comparing numeric concentrations.")
+                        else:
+                            numeric_summary = chosen.dropna(subset=["value_numeric"]).groupby("land_use_clean")["value_numeric"].agg(["count", "mean", "median", "std"]).reset_index()
+                            st.markdown("### Numeric concentration comparison")
+                            st.caption("Descriptive statistics for uploaded numeric values. Interpret only after confirming the same sampling method, depth, season, unit and comparable locations.")
+                            st.dataframe(numeric_summary, width="stretch", hide_index=True)
+                            if len(units) == 1:
+                                st.caption(f"Unit: {units[0]}")
+                    else:
+                        st.caption("No numeric concentration column is available. Add measured values and a consistent unit to compare abundance rather than category frequencies.")
+                    st.markdown("### Evidence quality checks")
+                    q1, q2, q3 = st.columns(3)
+                    q1.metric("Rows with source URL", f"{chosen['source_url'].astype(str).str.startswith(('http://','https://')).sum():,}")
+                    q2.metric("Distinct years", f"{chosen['observation_year'].replace('', pd.NA).nunique():,}")
+                    q3.metric("Locations", f"{chosen['location_id'].nunique():,}" if "location_id" in chosen.columns else "Not supplied")
+                    st.dataframe(chosen.head(1000), width="stretch", hide_index=True)
+                    st.download_button("Download filtered comparison data", chosen.to_csv(index=False).encode("utf-8-sig"), file_name=f"{chosen_nutrient.lower().replace(' ','_')}_land_use_comparison.csv", mime="text/csv", key="land_use_filtered_download")
+                    if chosen["source_url"].astype(str).str.startswith(("http://", "https://")).any():
+                        with st.expander("Open source references"):
+                            for u in sorted(chosen.loc[chosen["source_url"].astype(str).str.startswith(("http://", "https://")), "source_url"].unique())[:50]:
+                                st.markdown(f"- {u}")
+        except Exception as exc:
+            st.error("The uploaded CSV could not be analysed. Check its encoding and column names.")
+            st.code(str(exc))
+    st.markdown("### Research interpretation to test")
+    st.markdown("A forest-versus-agriculture nutrient difference can reflect parent material, soil depth, slope, rainfall, erosion, crop removal, residue management, fertilizer inputs, irrigation, fire history, vegetation type and sampling season. Treat these as candidate explanatory variables—not conclusions—until the dataset contains matched sites and the variables are measured.")
+
+
+elif page == "Soil Solutions Assistant":
+    page_heading(
+        "Soil Solutions Assistant",
+        "A transparent, evidence-led advisory workspace that turns a selected nutrient issue into practical questions, management options and source references."
+    )
+    st.info("This first version is a local rule-and-evidence assistant, not a generative AI bot. It does not invent fertilizer doses. For field application rates, use a current soil test and crop-specific Soil Health Card / local agricultural university recommendation.")
+    nutrient = st.selectbox("Nutrient or soil issue", ["Nitrogen", "Phosphorus", "Potassium", "Organic Carbon", "Sulphur", "Zinc", "Iron", "Boron", "Copper", "Manganese", "Soil pH", "Electrical Conductivity"], key="advisor_nutrient")
+    status = st.selectbox("Observed classification", ["Deficient / Low", "Medium", "Sufficient / High", "Excess / Saline", "Unknown"], key="advisor_status")
+    land_type = st.selectbox("Land-use context", ["Agricultural", "Forest", "Fallow", "Grassland", "Plantation", "Other / unknown"], key="advisor_land_use")
+    context = st.text_area("Describe the location and what you want to understand", placeholder="Example: nitrogen is classified high in nearby forest observations but low in agricultural plots; same district, different sampling years...", height=110, key="advisor_context")
+    ask = st.button("Generate evidence-led assessment", type="primary", key="advisor_generate")
+    if ask:
+        st.session_state["soil_advisor_result"] = {"nutrient": nutrient, "status": status, "land": land_type, "context": context}
+    result = st.session_state.get("soil_advisor_result")
+    if result:
+        n, stt, land = result["nutrient"], result["status"], result["land"]
+        st.markdown("### Assessment")
+        if stt == "Unknown":
+            st.write("The available information is insufficient to classify this site. Obtain a representative soil sample and confirm the laboratory method, depth, date and units before choosing an intervention.")
+        elif stt in ("Deficient / Low", "Excess / Saline"):
+            st.write(f"The selected dataset flags **{n}** as **{stt}** for **{land.lower()}** context. First confirm this with a current, site-specific laboratory test; source labels in the platform may be unverified.")
+        else:
+            st.write(f"The selected status for **{n}** is **{stt}**. Avoid adding inputs solely to increase a nutrient that is already classified sufficient/high. Check crop demand and other limiting factors.")
+        st.markdown("### Management options to investigate")
+        options = {
+            "Nitrogen": ["Use soil-test and crop-demand-based nitrogen planning; avoid blanket application.", "Consider split timing and placement matched to crop uptake; reduce avoidable losses.", "Evaluate compost, green manures, legumes and suitable biofertilizers as components of integrated nutrient management."],
+            "Phosphorus": ["Confirm available-P method, pH and fixation context before selecting a P source or rate.", "Use soil-test-based placement and crop-specific recommendations; avoid repeated excess application.", "Assess organic matter and erosion/runoff controls to retain applied nutrients."],
+            "Potassium": ["Confirm exchangeable/available K method and crop removal before prescribing K.", "Use balanced, crop-specific nutrient planning and monitor residue removal.", "Check texture, leaching risk and moisture regime when interpreting low/high status."],
+            "Organic Carbon": ["Retain suitable crop residues and add locally appropriate compost or farmyard manure.", "Use cover crops, green manures and reduced soil disturbance where agronomically suitable.", "Control erosion and avoid burning residues; monitor organic carbon using consistent sampling methods."],
+            "Sulphur": ["Confirm available sulphur with a recognized lab method and account for crop demand.", "Select an S-containing nutrient source only after checking the full NPK-S balance.", "Track organic matter and irrigation/water quality as relevant to sulphur cycling."],
+            "Zinc": ["Confirm DTPA-extractable Zn or the locally prescribed test method before treatment.", "Check soil pH and crop sensitivity; use state/SAU recommendations for source, rate and timing.", "Avoid applying micronutrients by guesswork; reassess after treatment."],
+            "Iron": ["Confirm extractable iron and soil pH; chlorosis can also be caused by waterlogging or root stress.", "Check drainage, bicarbonate/irrigation water and crop-specific symptoms.", "Use locally validated foliar/soil correction only after diagnosis."],
+            "Boron": ["Confirm hot-water-soluble/locally recommended B test and crop sensitivity.", "Boron has a narrow range between deficiency and toxicity; do not apply without a soil test and extension recommendation.", "Check irrigation water and avoid extrapolating a rate from another soil or crop."],
+            "Copper": ["Confirm extractable Cu and organic matter/pH context.", "Check for interactions with other micronutrients and crop-specific symptoms.", "Use only a locally recommended correction after lab confirmation."],
+            "Manganese": ["Confirm extractable Mn and soil pH/redox conditions.", "Check waterlogging, drainage and crop-specific symptoms before attributing them to Mn.", "Use extension-approved correction only after diagnosis."],
+            "Soil pH": ["Confirm pH using a consistent soil:water ratio and lab method.", "For acidic soils, assess lime requirement by buffer/lab method; for alkaline/sodic soils, distinguish salinity from sodicity before amendment.", "Improve organic matter and water management as supporting measures."],
+            "Electrical Conductivity": ["Confirm EC method and units (for example, saturated-paste extract) before interpreting salinity.", "Test irrigation water and drainage; manage salt balance rather than adding fertilizer blindly.", "Select salt-tolerant crops and leaching/drainage interventions only where water availability and soil conditions permit."],
+        }
+        for item in options[n]:
+            st.markdown(f"- {item}")
+        if land == "Forest":
+            st.markdown("**Forest-specific safeguards:** prioritize conservation, native vegetation, litter cycling, erosion control and minimal disturbance. Do not recommend agricultural fertilizer regimes or forest nutrient additions without a forest-soil specialist and ecological assessment.")
+        elif land == "Agricultural":
+            st.markdown("**Agricultural checks:** identify crop, season, irrigation, yield target, soil depth, sampling date and previous fertilizer/manure history before deciding a dose.")
+        st.markdown("### Why might forest soil show higher nitrogen than nearby agricultural soil?")
+        st.markdown("Candidate mechanisms to investigate include continuous litter inputs, perennial root turnover, lower harvest removal, different soil organic matter, erosion/topsoil loss, tillage, residue removal or burning, fertilizer history, irrigation and differences in soil depth or sampling season. These are hypotheses; this dataset alone cannot establish the cause.")
+        st.markdown("### Evidence base")
+        st.markdown("- ICAR recommends soil-test-based balanced and integrated nutrient management, combining inorganic and organic nutrient sources, and location-specific soil and water conservation.")
+        st.markdown("- ICAR guidance also discusses split application, placement, slow-release options and neem-coated urea to improve nitrogen-use efficiency and reduce losses.")
+        st.markdown("- Soil Health Cards provide nutrient status and crop-specific fertilizer / amendment recommendations; use the relevant card and local extension advice for actual rates.")
+        st.markdown("Sources: [PIB / Ministry of Agriculture — ICAR nutrient-management guidance](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2037422), [PIB — Soil Health Card overview](https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=155036&lang=1&reg=3), [Soil Health Card portal](https://soilhealth.dac.gov.in/).")
+        if result["context"].strip():
+            st.markdown("### Your research question")
+            st.write(result["context"])
+            st.caption("The context is retained for this session only. The assistant does not claim a causal explanation without matched observations.")
+    st.markdown("### Ask a follow-up")
+    if "soil_advisor_chat" not in st.session_state:
+        st.session_state["soil_advisor_chat"] = []
+    for chat_item in st.session_state["soil_advisor_chat"][-8:]:
+        with st.chat_message(chat_item["role"]):
+            st.markdown(chat_item["content"])
+    question = st.chat_input("Ask about possible causes, what data to collect, or management options...")
+    if question:
+        st.session_state["soil_advisor_chat"].append({"role": "user", "content": question})
+        q = question.lower()
+        if any(word in q for word in ("forest", "agri", "agricultural", "difference", "why")):
+            answer = ("To explain a forest–agriculture difference, compare matched sites and record soil depth, slope, parent material, season, texture, pH, organic carbon, rainfall, erosion, crop/residue removal, tillage, fertilizer/manure history and irrigation. "
+                      "Litter return and perennial roots may increase organic inputs in some forest soils, while harvest removal and disturbance may reduce stocks in some croplands; neither pattern is universal. The current classification dataset does not by itself establish causation.")
+        elif any(word in q for word in ("nitrogen", "urea", "n loss", "leaching")):
+            answer = ("For nitrogen, first verify the test method and whether the field is classified using available N or an organic-carbon proxy. Investigate crop demand, timing, irrigation and loss pathways. ICAR guidance supports soil-test-based balanced nutrient management, split application and appropriate placement; actual rates must come from crop- and location-specific recommendations.")
+        elif any(word in q for word in ("solution", "treat", "improve", "manage", "remedy")):
+            answer = ("Start with a representative soil test and confirm the method, depth, date and units. Then select a crop- or ecosystem-specific intervention: balanced nutrient management, organic inputs where suitable, erosion control, residue/cover management and water/drainage management. For forests, prioritise conservation and avoid agricultural fertilizer prescriptions without an ecological assessment.")
+        elif any(word in q for word in ("data", "sample", "compare", "collect", "research")):
+            answer = ("For a defensible comparison, collect georeferenced observations with land-use class, nutrient value and unit, nutrient test method, sampling depth, date/season, soil texture, pH, organic carbon, slope, crop/vegetation, management history and source URL. Match forest and agricultural sites by soil type, terrain and sampling period where possible.")
+        else:
+            answer = (f"For {nutrient} in {land_type.lower()} context with selected status '{status}', first validate the source classification against a current lab result. Please specify the location, crop or vegetation, test method, depth, year and unit so the assessment can be narrowed. I will distinguish measured evidence from possible explanations.")
+        st.session_state["soil_advisor_chat"].append({"role": "assistant", "content": answer})
+        st.rerun()
+    with st.expander("How to turn this into a conversational AI bot"):
+        st.markdown("A production bot can be added on top of this evidence layer using your local Ollama model (Qwen / Llama) with retrieval over the CEEW knowledge records, official ICAR / Soil Health Card documents and your validated land-use comparison dataset. It should cite retrieved passages, state uncertainty, and refuse to produce fertilizer doses without crop, soil-test method, units and location-specific recommendations.")
+
 
 elif page == "Soil Carbon Explorer":
 
