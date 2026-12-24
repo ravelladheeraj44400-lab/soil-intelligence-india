@@ -430,38 +430,106 @@ def load_telangana_atlas_features(db_path, district, mandal, village, soil_type,
 # ============================================================
 
 @st.cache_data(show_spinner="Joining selected nutrient classifications to atlas villages...")
-def load_village_status_join(db_path, district_name, nutrient_name):
-    """Aggregate imported classifications by village for map display.
+def load_village_status_join(db_path, district_name, nutrient_name, mandal_name="All", state_name="Telangana"):
+    """Aggregate source classifications at village/mandal level for polygon colouring.
 
-    These are source classifications (currently flagged unverified), not
-    laboratory-confirmed measurements or land-area-weighted estimates.
+    Uses exact administrative context where present. The output is a mode of
+    source classification labels and record counts, not a measured soil score.
     """
     if not Path(db_path).exists() or not nutrient_name:
         return {}
+    where = [
+        "LOWER(TRIM(COALESCE(state_name,''))) = LOWER(?)",
+        "LOWER(TRIM(COALESCE(district_name,''))) = LOWER(?)",
+        "LOWER(TRIM(COALESCE(nutrient_name,''))) = LOWER(?)",
+        "TRIM(COALESCE(village_name,'')) <> ''",
+    ]
+    params = [state_name, district_name, nutrient_name]
+    if mandal_name and mandal_name not in ("All", ""):
+        where.append("LOWER(TRIM(COALESCE(block_name,''))) = LOWER(?)")
+        params.append(mandal_name)
     try:
         with sqlite3.connect(db_path) as conn:
             rows = conn.execute(
                 """SELECT LOWER(TRIM(COALESCE(village_name,''))) AS village_key,
+                          LOWER(TRIM(COALESCE(block_name,''))) AS mandal_key,
                           nutrient_level, COUNT(*) AS record_count
-                   FROM soil_nutrient_classification
-                   WHERE LOWER(TRIM(COALESCE(state_name,''))) = 'telangana'
-                     AND LOWER(TRIM(COALESCE(district_name,''))) = LOWER(?)
-                     AND LOWER(TRIM(COALESCE(nutrient_name,''))) = LOWER(?)
-                   GROUP BY village_key, nutrient_level""",
-                (district_name, nutrient_name)
+                   FROM soil_nutrient_classification WHERE """ + " AND ".join(where) +
+                " GROUP BY village_key, mandal_key, nutrient_level",
+                params
             ).fetchall()
         grouped = {}
-        for village_key, level, count in rows:
+        for village_key, mandal_key, level, count in rows:
             if not village_key:
                 continue
-            item = grouped.setdefault(village_key, {"levels": {}, "records": 0})
-            item["levels"][str(level or "Not specified")] = int(count)
+            key = (village_key, mandal_key)
+            item = grouped.setdefault(key, {"levels": {}, "records": 0})
+            label = str(level or "Not specified").strip()
+            item["levels"][label] = item["levels"].get(label, 0) + int(count)
             item["records"] += int(count)
         for item in grouped.values():
             item["status"] = max(item["levels"], key=item["levels"].get)
-        return grouped
+        # Also retain village-only aggregates as a fallback where atlas mandal
+        # labels do not match the classification source's block naming.
+        by_village = {}
+        for (village, _mandal), item in grouped.items():
+            target = by_village.setdefault(village, {"levels": {}, "records": 0})
+            target["records"] += item["records"]
+            for level, count in item["levels"].items():
+                target["levels"][level] = target["levels"].get(level, 0) + count
+        for item in by_village.values():
+            item["status"] = max(item["levels"], key=item["levels"].get)
+        return {"by_village_mandal": grouped, "by_village": by_village}
     except Exception:
         return {}
+
+
+@st.cache_data(show_spinner="Checking whether land-use labels exist in the classification database...")
+def inspect_land_use_schema(db_path):
+    """Check schema before attempting forest/agriculture comparisons."""
+    if not Path(db_path).exists():
+        return {"available": False, "columns": [], "table": None}
+    try:
+        with sqlite3.connect(db_path) as conn:
+            cols = conn.execute("PRAGMA table_info(soil_nutrient_classification)").fetchall()
+        names = [str(row[1]) for row in cols]
+        candidates = [c for c in names if c.lower().replace("_", "") in
+                      {"landuse", "landusetype", "landcover", "landcovertype", "landclass"}]
+        return {"available": bool(candidates), "columns": candidates, "table": "soil_nutrient_classification"}
+    except Exception:
+        return {"available": False, "columns": [], "table": None}
+
+
+@st.cache_data(show_spinner="Comparing forest and agricultural classifications...")
+def compare_existing_land_use_records(db_path, nutrient_name, state_name="All India", district_name="All districts", year="All available years"):
+    schema = inspect_land_use_schema(db_path)
+    if not schema.get("available"):
+        return pd.DataFrame(), schema
+    col = schema["columns"][0]
+    # Column name comes only from PRAGMA schema metadata; quote safely.
+    safe_col = '"' + col.replace('"', '""') + '"'
+    clauses = ["LOWER(TRIM(COALESCE(nutrient_name,''))) = LOWER(?)"]
+    params = [nutrient_name]
+    if state_name != "All India":
+        clauses.append("LOWER(TRIM(COALESCE(state_name,''))) = LOWER(?)")
+        params.append(state_name)
+    if district_name != "All districts":
+        clauses.append("LOWER(TRIM(COALESCE(district_name,''))) = LOWER(?)")
+        params.append(district_name)
+    if year != "All available years":
+        clauses.append("CAST(observation_year AS TEXT) = ?")
+        params.append(year)
+    sql = ("SELECT " + safe_col + " AS land_use, nutrient_level, COUNT(*) AS records "
+           "FROM soil_nutrient_classification WHERE " + " AND ".join(clauses) +
+           " GROUP BY land_use, nutrient_level ORDER BY land_use, records DESC")
+    try:
+        with sqlite3.connect(db_path) as conn:
+            frame = pd.read_sql_query(sql, conn, params=params)
+        if not frame.empty:
+            frame["land_use_clean"] = frame["land_use"].map(_normalise_land_use)
+        return frame, schema
+    except Exception:
+        return pd.DataFrame(), schema
 
 
 def _normalise_land_use(value):
@@ -1038,7 +1106,8 @@ elif page == "Soil Health Map":
         village_status = {}
         if map_nutrient != "No nutrient overlay" and atlas_district not in ("All", ""):
             village_status = load_village_status_join(
-                str(SOIL_MEASUREMENTS_DB), atlas_district, map_nutrient
+                str(SOIL_MEASUREMENTS_DB), atlas_district, map_nutrient,
+                atlas_mandal, "Telangana"
             )
         status_palette = {
             "sufficient": [83, 174, 145, 190], "high": [83, 174, 145, 190],
@@ -1049,8 +1118,10 @@ elif page == "Soil Health Map":
         }
         for feature in atlas_features:
             props = feature.get("properties", {})
-            key = str(props.get("Village", "")).strip().lower()
-            joined = village_status.get(key)
+            village_key = str(props.get("Village", "")).strip().lower()
+            mandal_key = str(props.get("Mandal", "")).strip().lower()
+            composite = village_status.get("by_village_mandal", {}).get((village_key, mandal_key))
+            joined = composite or village_status.get("by_village", {}).get(village_key)
             if joined:
                 props["Nutrient"] = map_nutrient
                 props["Classification"] = joined["status"]
@@ -1068,7 +1139,11 @@ elif page == "Soil Health Map":
         st.write(f"Matching features: **{atlas_total:,}**")
         if map_nutrient != "No nutrient overlay":
             matched = sum(1 for f in atlas_features if f["properties"].get("Classification records", 0) > 0)
-            st.caption(f"{matched:,} of {len(atlas_features):,} displayed atlas features matched a village-name classification for {map_nutrient}. Match is by normalized village name within the selected district; check the record table before drawing conclusions.")
+            st.caption(f"{matched:,} of {len(atlas_features):,} displayed atlas polygons matched {map_nutrient} classifications in {atlas_district}. The join prioritises village + mandal and falls back to village within the selected district. These are source classifications, not lab-verified soil tests.")
+            status_counts = pd.Series([f["properties"].get("Classification", "No matching village record") for f in atlas_features]).value_counts()
+            metric_cols = st.columns(min(4, max(1, len(status_counts))))
+            for idx, (label, count) in enumerate(status_counts.head(4).items()):
+                metric_cols[idx].metric(str(label), f"{int(count):,} polygons")
         if atlas_total > 2500:
             st.caption("Map displays the first 2,500 matching polygons for performance. Narrow filters to inspect a smaller area.")
 
@@ -1087,7 +1162,7 @@ elif page == "Soil Health Map":
                 deck = pdk.Deck(
                     layers=[layer],
                     initial_view_state=pdk.ViewState(
-                        latitude=17.08, longitude=80.18, zoom=10, pitch=0
+                        latitude=17.15, longitude=80.35, zoom=9, pitch=0
                     ),
                     tooltip={
                         "html": (
@@ -1926,9 +2001,39 @@ elif page == "Government Source Intelligence":
 elif page == "Land-use Comparison":
     page_heading(
         "Forest & Agricultural Soil Comparison",
-        "Compare nutrient patterns across land-use classes using matched, source-traceable observations. Upload a land-use-tagged dataset to enable a defensible comparison."
+        "Compare Forest and Agricultural nutrient classifications from the database when land-use labels exist, or load a source-traceable land-use dataset."
     )
     st.info("The existing national classification table does not contain a verified forest-versus-agricultural land-use field. This workspace will not infer land use from village names or assume that forest soil is richer. Upload observations with explicit land-use labels and source provenance.")
+    st.markdown("### Compare using the existing classification database")
+    db_schema = inspect_land_use_schema(str(SOIL_MEASUREMENTS_DB))
+    if db_schema.get("available"):
+        st.success("An explicit land-use field was found in the classification database. You can compare its Forest and Agricultural records directly.")
+        nutrient_options = classification_meta.get("nutrients", []) or ["Nitrogen"]
+        db_nutrient = st.selectbox("Database nutrient", nutrient_options, key="db_landuse_nutrient")
+        db_state = st.selectbox("State", ["All India"] + sorted(lgd_df["state_name"].dropna().astype(str).unique().tolist()) if not lgd_df.empty else ["All India"], key="db_landuse_state")
+        db_district = st.selectbox("District", ["All districts"] + sorted(lgd_df.loc[lgd_df["state_name"].astype(str).str.lower() == db_state.lower(), "district_name"].dropna().astype(str).unique().tolist()) if not lgd_df.empty and db_state != "All India" else ["All districts"], key="db_landuse_district")
+        db_compare, _ = compare_existing_land_use_records(str(SOIL_MEASUREMENTS_DB), db_nutrient, db_state, db_district)
+        if db_compare.empty:
+            st.warning("No matching forest/agricultural classifications were found for this selection.")
+        else:
+            db_compare = db_compare[db_compare["land_use_clean"].isin(["Forest", "Agricultural"])]
+            if db_compare.empty:
+                st.warning("The database has a land-use field, but no Forest and Agricultural rows matched the selected nutrient and geography.")
+            else:
+                st.dataframe(db_compare, width="stretch", hide_index=True)
+                st.caption("Counts are imported classification records by land-use label. They are not nutrient concentration measurements or area-weighted prevalence.")
+                db_chart = alt.Chart(db_compare).mark_bar(cornerRadiusEnd=4).encode(
+                    x=alt.X("land_use_clean:N", title="Land-use class"),
+                    y=alt.Y("records:Q", title="Imported classification records"),
+                    color=alt.Color("nutrient_level:N", title="Source classification"),
+                    xOffset="nutrient_level:N",
+                    tooltip=["land_use_clean", "nutrient_level", alt.Tooltip("records:Q", format=",")]
+                ).properties(height=320, title=f"{db_nutrient}: forest vs agricultural classifications")
+                st.altair_chart(db_chart, use_container_width=True)
+    else:
+        st.warning("Your current soil_nutrient_classification table has no explicit land-use column. The existing database can answer village/district nutrient-status questions, but it cannot identify which records are forest versus agricultural land. We must add a sourced land-use layer or a land-use-tagged sample table before making that comparison.")
+        st.caption("The app will not guess land use from village names, soil type, or nearby forest cover. Once land-use labels are collected, the comparison can use the same nutrient records and show where forest is sufficient while agricultural land is deficient.")
+
     st.markdown("### 1 · Download the data template")
     st.download_button(
         "Download land-use comparison CSV template",
